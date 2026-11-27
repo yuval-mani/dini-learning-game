@@ -1,6 +1,6 @@
 [
   { "id": "sneakers", "emoji": "👟", "name": "נַעֲלַיִם", "hint": "מְסַיְּמִים סִבּוּב רִאשׁוֹן", "courage": true },
-  { "id": "whistle", "emoji": "📣", "name": "שְׁרִיקָה", "hint": "5 כּוֹכָבִים", "needStars": 5 },
+  { "id": "whistle", "emoji": "📣", "name": "מַשְׁרוֹקִית", "hint": "5 כּוֹכָבִים", "needStars": 5 },
   { "id": "soccer_ball", "emoji": "⚽", "name": "כַּדּוּר", "hint": "10 כּוֹכָבִים", "needStars": 10 },
   { "id": "medal", "emoji": "🏅", "name": "מַדְלִיָּה", "hint": "18 כּוֹכָבִים", "needStars": 18 },
   { "id": "basketball", "emoji": "🏀", "name": "כַּדּוּרְסַל", "hint": "28 כּוֹכָבִים", "needStars": 28 },
@@ -15,7 +15,7 @@
   { "id": "treasure", "emoji": "💎", "name": "אוֹצָר", "hint": "320 כּוֹכָבִים", "needStars": 320 },
   { "id": "lighthouse", "emoji": "🗼", "name": "מִגְדַּלּוֹר", "hint": "400 כּוֹכָבִים", "needStars": 400 },
   { "id": "whale", "emoji": "🐋", "name": "לִוְיָתָן", "hint": "500 כּוֹכָבִים", "needStars": 500 },
-  { "id": "jersey", "emoji": "👕", "name": "חוֹלְצָה", "hint": "סִבּוּב בְּאִי הַמִּלִּים", "world": "words", "minStars": 8 },
+  { "id": "jersey", "emoji": "👕", "name": "חֻלְצָה", "hint": "סִבּוּב בְּאִי הַמִּלִּים", "world": "words", "minStars": 8 },
   { "id": "dini_superhero", "emoji": "🦸", "name": "דִּינִי גִּבּוֹר", "hint": "סִבּוּב בְּהַר הַהֲבָרוֹת", "world": "syllables", "minStars": 8 },
   { "id": "planet", "emoji": "🪐", "name": "כּוֹכַב לֶכֶת", "hint": "סִבּוּב בַּחֲלָל", "world": "math", "minStars": 8 }
 ]

@@ -53,8 +53,7 @@
     ],
     "distractors": [
       "dag",
-      "gan",
-      "bayit"
+      "gan"
     ],
     "hardDistractors": [
       {
@@ -64,10 +63,6 @@
       {
         "id": "gan",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "bayit",
-        "type": "visually_similar"
       }
     ]
   },
@@ -197,17 +192,12 @@
     ],
     "distractors": [
       "kad",
-      "kapit",
       "mazleg"
     ],
     "hardDistractors": [
       {
         "id": "kad",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "kapit",
-        "type": "visually_similar"
       },
       {
         "id": "mazleg",
@@ -233,17 +223,12 @@
     ],
     "distractors": [
       "kaf",
-      "kankan",
       "kos"
     ],
     "hardDistractors": [
       {
         "id": "kaf",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "kankan",
-        "type": "visually_similar"
       },
       {
         "id": "kos",
@@ -541,19 +526,19 @@
   },
   {
     "id": "ken",
-    "word": "קַן",
+    "word": "קֵן",
     "plain": "קן",
     "syllables": [
-      "קַן"
+      "קֵן"
     ],
     "syllableCount": 1,
     "emoji": "🌿",
     "category": "nature",
-    "level": 1,
-    "difficulty": 0.5,
+    "level": 4,
+    "difficulty": 4.5,
     "art": "nest",
     "vowelsUsed": [
-      "patach"
+      "tsere"
     ],
     "distractors": [
       "gan",
@@ -1040,17 +1025,12 @@
     ],
     "distractors": [
       "magash",
-      "naal",
       "sandal"
     ],
     "hardDistractors": [
       {
         "id": "magash",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "naal",
-        "type": "same_category"
       },
       {
         "id": "sandal",
@@ -1078,17 +1058,12 @@
     ],
     "distractors": [
       "magaf",
-      "tsalachat",
       "machvat"
     ],
     "hardDistractors": [
       {
         "id": "magaf",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "tsalachat",
-        "type": "visually_similar"
       },
       {
         "id": "machvat",
@@ -1151,13 +1126,13 @@
       "kamatz"
     ],
     "distractors": [
-      "geshem",
+      "yareach",
       "kochav",
       "keshet"
     ],
     "hardDistractors": [
       {
-        "id": "geshem",
+        "id": "yareach",
         "type": "same_category"
       },
       {
@@ -1336,22 +1311,22 @@
       "patach"
     ],
     "distractors": [
-      "sandal",
-      "magaf",
-      "kfafa"
+      "kfafa",
+      "kova",
+      "gerev"
     ],
     "hardDistractors": [
       {
-        "id": "sandal",
-        "type": "same_category"
-      },
-      {
-        "id": "magaf",
-        "type": "same_category"
-      },
-      {
         "id": "kfafa",
-        "type": "same_category"
+        "type": "curated"
+      },
+      {
+        "id": "kova",
+        "type": "curated"
+      },
+      {
+        "id": "gerev",
+        "type": "curated"
       }
     ]
   },
@@ -1631,17 +1606,12 @@
     ],
     "distractors": [
       "chasa",
-      "pita",
       "gvina"
     ],
     "hardDistractors": [
       {
         "id": "chasa",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "pita",
-        "type": "same_category"
       },
       {
         "id": "gvina",
@@ -1917,10 +1887,11 @@
     "word": "נְמָלָה",
     "plain": "נמלה",
     "syllables": [
-      "נְמָ",
+      "נְ",
+      "מָ",
       "לָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🐜",
     "category": "animals",
     "level": 3,
@@ -2028,13 +1999,14 @@
   },
   {
     "id": "machvat",
-    "word": "מַחְבַּת",
+    "word": "מַחֲבַת",
     "plain": "מחבת",
     "syllables": [
-      "מַחְ",
-      "בַּת"
+      "מַ",
+      "חֲ",
+      "בַת"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🍳",
     "category": "kitchen",
     "level": 3,
@@ -2042,7 +2014,7 @@
     "art": "frying pan",
     "vowelsUsed": [
       "patach",
-      "shva"
+      "hataf_patach"
     ],
     "distractors": [
       "sir",
@@ -2083,15 +2055,10 @@
       "patach"
     ],
     "distractors": [
-      "magash",
       "machvat",
       "kos"
     ],
     "hardDistractors": [
-      {
-        "id": "magash",
-        "type": "visually_similar"
-      },
       {
         "id": "machvat",
         "type": "same_category"
@@ -2258,21 +2225,21 @@
   },
   {
     "id": "ananas",
-    "word": "אֲנָנָס",
+    "word": "אָנָנָס",
     "plain": "אננס",
     "syllables": [
-      "אֲנָ",
+      "אָ",
+      "נָ",
       "נָס"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🍎",
     "category": "food",
     "level": 3,
     "difficulty": 4,
     "art": "pineapple",
     "vowelsUsed": [
-      "kamatz",
-      "hataf_patach"
+      "kamatz"
     ],
     "distractors": [
       "tapuach",
@@ -2492,10 +2459,11 @@
     "word": "לְטָאָה",
     "plain": "לטאה",
     "syllables": [
-      "לְטָ",
+      "לְ",
+      "טָ",
       "אָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🐾",
     "category": "animals",
     "level": 3,
@@ -2530,10 +2498,11 @@
     "word": "עֲגָלָה",
     "plain": "עגלה",
     "syllables": [
-      "עֲגָ",
+      "עֲ",
+      "גָ",
       "לָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🚗",
     "category": "vehicles",
     "level": 3,
@@ -2582,15 +2551,10 @@
       "shva"
     ],
     "distractors": [
-      "kad",
       "kos",
       "sir"
     ],
     "hardDistractors": [
-      {
-        "id": "kad",
-        "type": "visually_similar"
-      },
       {
         "id": "kos",
         "type": "same_category"
@@ -2736,15 +2700,10 @@
       "shva"
     ],
     "distractors": [
-      "naal",
       "magaf",
       "kfafa"
     ],
     "hardDistractors": [
-      {
-        "id": "naal",
-        "type": "same_category"
-      },
       {
         "id": "magaf",
         "type": "same_category"
@@ -2923,8 +2882,7 @@
     ],
     "distractors": [
       "ohel",
-      "migdal",
-      "gag"
+      "migdal"
     ],
     "hardDistractors": [
       {
@@ -2934,10 +2892,6 @@
       {
         "id": "migdal",
         "type": "same_category"
-      },
-      {
-        "id": "gag",
-        "type": "visually_similar"
       }
     ]
   },
@@ -2960,22 +2914,22 @@
       "hiriq"
     ],
     "distractors": [
-      "yam",
-      "kos",
-      "nachal"
+      "shemesh",
+      "har",
+      "ets"
     ],
     "hardDistractors": [
       {
-        "id": "yam",
-        "type": "same_category"
+        "id": "shemesh",
+        "type": "curated"
       },
       {
-        "id": "kos",
-        "type": "visually_similar"
+        "id": "har",
+        "type": "curated"
       },
       {
-        "id": "nachal",
-        "type": "same_category"
+        "id": "ets",
+        "type": "curated"
       }
     ]
   },
@@ -3036,22 +2990,22 @@
       "hiriq"
     ],
     "distractors": [
-      "kaf",
-      "mazleg",
+      "sir",
+      "kos",
       "sakin"
     ],
     "hardDistractors": [
       {
-        "id": "kaf",
-        "type": "visually_similar"
+        "id": "sir",
+        "type": "curated"
       },
       {
-        "id": "mazleg",
-        "type": "same_category"
+        "id": "kos",
+        "type": "curated"
       },
       {
         "id": "sakin",
-        "type": "same_category"
+        "type": "curated"
       }
     ]
   },
@@ -3291,9 +3245,10 @@
     "word": "מְעִיל",
     "plain": "מעיל",
     "syllables": [
-      "מְעִיל"
+      "מְ",
+      "עִיל"
     ],
-    "syllableCount": 1,
+    "syllableCount": 2,
     "emoji": "🧥",
     "category": "clothes",
     "level": 3,
@@ -3421,15 +3376,10 @@
       "hiriq"
     ],
     "distractors": [
-      "perach",
       "shemesh",
       "ets"
     ],
     "hardDistractors": [
-      {
-        "id": "perach",
-        "type": "same_category"
-      },
       {
         "id": "shemesh",
         "type": "visually_similar"
@@ -3615,17 +3565,12 @@
     ],
     "distractors": [
       "pitsa",
-      "chala",
       "gvina"
     ],
     "hardDistractors": [
       {
         "id": "pitsa",
         "type": "one_letter_diff"
-      },
-      {
-        "id": "chala",
-        "type": "same_category"
       },
       {
         "id": "gvina",
@@ -3769,22 +3714,22 @@
       "hiriq"
     ],
     "distractors": [
-      "ez",
       "kelev",
-      "para"
+      "para",
+      "sus"
     ],
     "hardDistractors": [
       {
-        "id": "ez",
-        "type": "same_category"
-      },
-      {
         "id": "kelev",
-        "type": "same_category"
+        "type": "curated"
       },
       {
         "id": "para",
-        "type": "same_category"
+        "type": "curated"
+      },
+      {
+        "id": "sus",
+        "type": "curated"
       }
     ]
   },
@@ -3939,10 +3884,11 @@
     "word": "חֲסִידָה",
     "plain": "חסידה",
     "syllables": [
-      "חֲסִי",
+      "חֲ",
+      "סִי",
       "דָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🐾",
     "category": "animals",
     "level": 5,
@@ -3954,13 +3900,13 @@
       "hiriq"
     ],
     "distractors": [
-      "tsipor",
+      "nachash",
       "yanshuf",
       "kanaf"
     ],
     "hardDistractors": [
       {
-        "id": "tsipor",
+        "id": "nachash",
         "type": "same_category"
       },
       {
@@ -3978,10 +3924,11 @@
     "word": "אֲבַטִּיחַ",
     "plain": "אבטיח",
     "syllables": [
-      "אֲבַ",
+      "אֲ",
+      "בַ",
       "טִּיחַ"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🍉",
     "category": "food",
     "level": 6,
@@ -4513,17 +4460,12 @@
     ],
     "distractors": [
       "para",
-      "chamanit",
       "ets"
     ],
     "hardDistractors": [
       {
         "id": "para",
         "type": "confusable_letters"
-      },
-      {
-        "id": "chamanit",
-        "type": "same_category"
       },
       {
         "id": "ets",
@@ -4899,11 +4841,11 @@
   },
   {
     "id": "balon",
-    "word": "בַּלּוֹן",
+    "word": "בָּלוֹן",
     "plain": "בלון",
     "syllables": [
-      "בַּ",
-      "לּוֹן"
+      "בָּ",
+      "לוֹן"
     ],
     "syllableCount": 2,
     "emoji": "🎈",
@@ -4912,7 +4854,7 @@
     "difficulty": 5,
     "art": "balloon",
     "vowelsUsed": [
-      "patach",
+      "kamatz",
       "holam"
     ],
     "distractors": [
@@ -5230,15 +5172,10 @@
       "segol"
     ],
     "distractors": [
-      "anan",
       "keshet",
       "mayim"
     ],
     "hardDistractors": [
-      {
-        "id": "anan",
-        "type": "same_category"
-      },
       {
         "id": "keshet",
         "type": "same_category"
@@ -5266,15 +5203,10 @@
       "tsere"
     ],
     "distractors": [
-      "gdi",
       "para",
       "kelev"
     ],
     "hardDistractors": [
-      {
-        "id": "gdi",
-        "type": "same_category"
-      },
       {
         "id": "para",
         "type": "same_category"
@@ -5607,22 +5539,22 @@
       "holam"
     ],
     "distractors": [
-      "chasida",
-      "yanshuf",
-      "parpar"
+      "parpar",
+      "dvora",
+      "kipod"
     ],
     "hardDistractors": [
       {
-        "id": "chasida",
-        "type": "same_category"
-      },
-      {
-        "id": "yanshuf",
-        "type": "same_category"
-      },
-      {
         "id": "parpar",
-        "type": "same_category"
+        "type": "curated"
+      },
+      {
+        "id": "dvora",
+        "type": "curated"
+      },
+      {
+        "id": "kipod",
+        "type": "curated"
       }
     ]
   },
@@ -5646,14 +5578,9 @@
       "shuruk"
     ],
     "distractors": [
-      "tsipor",
       "chasida"
     ],
     "hardDistractors": [
-      {
-        "id": "tsipor",
-        "type": "same_category"
-      },
       {
         "id": "chasida",
         "type": "same_category"
@@ -5893,10 +5820,11 @@
     "word": "מְכוֹנִית",
     "plain": "מכונית",
     "syllables": [
-      "מְכוֹ",
+      "מְ",
+      "כוֹ",
       "נִית"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🚗",
     "category": "vehicles",
     "level": 6,
@@ -5908,13 +5836,13 @@
       "holam"
     ],
     "distractors": [
-      "masait",
+      "matos",
       "agala",
       "galgal"
     ],
     "hardDistractors": [
       {
-        "id": "masait",
+        "id": "matos",
         "type": "same_category"
       },
       {
@@ -5933,9 +5861,10 @@
     "plain": "תרנגול",
     "syllables": [
       "תַּרְ",
-      "נְגוֹל"
+      "נְ",
+      "גוֹל"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🐓",
     "category": "animals",
     "level": 6,
@@ -6065,8 +5994,7 @@
     ],
     "distractors": [
       "chasida",
-      "tsipor",
-      "efroach"
+      "tsipor"
     ],
     "hardDistractors": [
       {
@@ -6076,10 +6004,6 @@
       {
         "id": "tsipor",
         "type": "same_category"
-      },
-      {
-        "id": "efroach",
-        "type": "visually_similar"
       }
     ]
   },
@@ -6102,13 +6026,13 @@
       "shuruk"
     ],
     "distractors": [
-      "zvuv",
+      "parpar",
       "dvora",
       "nemala"
     ],
     "hardDistractors": [
       {
-        "id": "zvuv",
+        "id": "parpar",
         "type": "same_category"
       },
       {
@@ -6218,13 +6142,13 @@
       "tsere"
     ],
     "distractors": [
-      "kelev",
+      "pil",
       "shual",
       "dov"
     ],
     "hardDistractors": [
       {
-        "id": "kelev",
+        "id": "pil",
         "type": "visually_similar"
       },
       {
@@ -6257,7 +6181,7 @@
     ],
     "distractors": [
       "zeev",
-      "kelev",
+      "tsav",
       "snai"
     ],
     "hardDistractors": [
@@ -6266,7 +6190,7 @@
         "type": "same_category"
       },
       {
-        "id": "kelev",
+        "id": "tsav",
         "type": "visually_similar"
       },
       {
@@ -6432,10 +6356,10 @@
   },
   {
     "id": "meduza",
-    "word": "מֵדוּזָה",
+    "word": "מֶדוּזָה",
     "plain": "מדוזה",
     "syllables": [
-      "מֵ",
+      "מֶ",
       "דוּ",
       "זָה"
     ],
@@ -6446,9 +6370,9 @@
     "difficulty": 7.5,
     "art": "jellyfish",
     "vowelsUsed": [
-      "kamatz",
-      "tsere",
-      "shuruk"
+      "segol",
+      "shuruk",
+      "kamatz"
     ],
     "distractors": [
       "tmanun",
@@ -6785,13 +6709,14 @@
   },
   {
     "id": "metate",
-    "word": "מְטַאטֵא",
+    "word": "מַטְאֲטֵא",
     "plain": "מטאטא",
     "syllables": [
-      "מְטַא",
+      "מַטְ",
+      "אֲ",
       "טֵא"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🏠",
     "category": "home",
     "level": 5,
@@ -6800,6 +6725,7 @@
     "vowelsUsed": [
       "patach",
       "shva",
+      "hataf_patach",
       "tsere"
     ],
     "distractors": [
@@ -6863,21 +6789,22 @@
   },
   {
     "id": "makrer",
-    "word": "מַקְרֵר",
+    "word": "מְקָרֵר",
     "plain": "מקרר",
     "syllables": [
-      "מַקְ",
+      "מְ",
+      "קָ",
       "רֵר"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🏠",
     "category": "home",
     "level": 4,
     "difficulty": 5,
     "art": "refrigerator",
     "vowelsUsed": [
-      "patach",
       "shva",
+      "kamatz",
       "tsere"
     ],
     "distractors": [
@@ -6905,10 +6832,11 @@
     "word": "מְנוֹרָה",
     "plain": "מנורה",
     "syllables": [
-      "מְנוֹ",
+      "מְ",
+      "נוֹ",
       "רָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "💡",
     "category": "home",
     "level": 5,
@@ -7254,10 +7182,11 @@
     "word": "חֲגוֹרָה",
     "plain": "חגורה",
     "syllables": [
-      "חֲגוֹ",
+      "חֲ",
+      "גוֹ",
       "רָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🎗️",
     "category": "clothes",
     "level": 5,
@@ -7410,21 +7339,22 @@
   },
   {
     "id": "machded",
-    "word": "מַחְדֵּד",
+    "word": "מְחַדֵּד",
     "plain": "מחדד",
     "syllables": [
-      "מַחְ",
+      "מְ",
+      "חַ",
       "דֵּד"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "📚",
     "category": "school",
     "level": 5,
     "difficulty": 5.5,
     "art": "pencil sharpener",
     "vowelsUsed": [
-      "patach",
       "shva",
+      "patach",
       "tsere"
     ],
     "distractors": [
@@ -7843,10 +7773,12 @@
     "word": "מְלָפְפוֹן",
     "plain": "מלפפון",
     "syllables": [
-      "מְלָפְ",
+      "מְ",
+      "לָ",
+      "פְ",
       "פוֹן"
     ],
-    "syllableCount": 2,
+    "syllableCount": 4,
     "emoji": "🥒",
     "category": "food",
     "level": 6,
@@ -8129,22 +8061,22 @@
       "segol"
     ],
     "distractors": [
-      "chala",
-      "pita",
-      "gvina"
+      "gvina",
+      "tapuach",
+      "marak"
     ],
     "hardDistractors": [
       {
-        "id": "chala",
-        "type": "same_category"
-      },
-      {
-        "id": "pita",
-        "type": "same_category"
-      },
-      {
         "id": "gvina",
-        "type": "same_category"
+        "type": "curated"
+      },
+      {
+        "id": "tapuach",
+        "type": "curated"
+      },
+      {
+        "id": "marak",
+        "type": "curated"
       }
     ]
   },
@@ -8307,10 +8239,11 @@
     "word": "מְעָרָה",
     "plain": "מערה",
     "syllables": [
-      "מְעָ",
+      "מְ",
+      "עָ",
       "רָה"
     ],
-    "syllableCount": 2,
+    "syllableCount": 3,
     "emoji": "🗺️",
     "category": "places",
     "level": 3,
@@ -9068,13 +9001,13 @@
       "segol"
     ],
     "distractors": [
-      "yad",
+      "af",
       "regel",
       "ozen"
     ],
     "hardDistractors": [
       {
-        "id": "yad",
+        "id": "af",
         "type": "same_category"
       },
       {
@@ -9105,13 +9038,13 @@
       "kamatz"
     ],
     "distractors": [
-      "zakan",
+      "ayin",
       "af",
       "pe"
     ],
     "hardDistractors": [
       {
-        "id": "zakan",
+        "id": "ayin",
         "type": "same_category"
       },
       {
