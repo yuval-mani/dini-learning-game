@@ -1,0 +1,4944 @@
+[
+  {
+    "id": "alef_kamatz_0",
+    "text": "אָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "kamatz",
+    "vowelSound": "a",
+    "soundId": "a",
+    "onset": "א",
+    "homophoneGroup": "a",
+    "homophones": [
+      "אַ",
+      "עָ",
+      "עַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "alef_patach_1",
+    "text": "אַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "patach",
+    "vowelSound": "a",
+    "soundId": "a",
+    "onset": "א",
+    "homophoneGroup": "a",
+    "homophones": [
+      "אָ",
+      "עָ",
+      "עַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "alef_hiriq_2",
+    "text": "אִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "hiriq",
+    "vowelSound": "i",
+    "soundId": "i",
+    "onset": "א",
+    "homophoneGroup": "i",
+    "homophones": [
+      "אִי",
+      "עִ",
+      "עִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "alef_hiriq_male_3",
+    "text": "אִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "hiriq_male",
+    "vowelSound": "i",
+    "soundId": "i",
+    "onset": "א",
+    "homophoneGroup": "i",
+    "homophones": [
+      "אִ",
+      "עִ",
+      "עִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "alef_holam_4",
+    "text": "אֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "holam",
+    "vowelSound": "o",
+    "soundId": "o",
+    "onset": "א",
+    "homophoneGroup": "o",
+    "homophones": [
+      "אוֹ",
+      "עֹ",
+      "עוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "alef_holam_male_5",
+    "text": "אוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "holam_male",
+    "vowelSound": "o",
+    "soundId": "o",
+    "onset": "א",
+    "homophoneGroup": "o",
+    "homophones": [
+      "אֹ",
+      "עֹ",
+      "עוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "alef_tsere_6",
+    "text": "אֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "tsere",
+    "vowelSound": "e",
+    "soundId": "e",
+    "onset": "א",
+    "homophoneGroup": "e",
+    "homophones": [
+      "אֶ",
+      "עֵ",
+      "עֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "alef_segol_7",
+    "text": "אֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "segol",
+    "vowelSound": "e",
+    "soundId": "e",
+    "onset": "א",
+    "homophoneGroup": "e",
+    "homophones": [
+      "אֵ",
+      "עֵ",
+      "עֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "alef_shuruk_8",
+    "text": "אוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "shuruk",
+    "vowelSound": "u",
+    "soundId": "u",
+    "onset": "א",
+    "homophoneGroup": "u",
+    "homophones": [
+      "אֻ",
+      "עוּ",
+      "עֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "alef_kubutz_9",
+    "text": "אֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "א",
+    "letter": "א",
+    "vowel": "kubutz",
+    "vowelSound": "u",
+    "soundId": "u",
+    "onset": "א",
+    "homophoneGroup": "u",
+    "homophones": [
+      "אוּ",
+      "עוּ",
+      "עֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "b_kamatz_10",
+    "text": "בָּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "kamatz",
+    "vowelSound": "ba",
+    "soundId": "ba",
+    "onset": "בּ",
+    "homophoneGroup": "ba",
+    "homophones": [
+      "בַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "b_patach_11",
+    "text": "בַּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "patach",
+    "vowelSound": "ba",
+    "soundId": "ba",
+    "onset": "בּ",
+    "homophoneGroup": "ba",
+    "homophones": [
+      "בָּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "b_shva_12",
+    "text": "בְּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "shva",
+    "vowelSound": "b(ə)",
+    "soundId": "b(ə)",
+    "onset": "בּ",
+    "homophoneGroup": "b(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "b_hiriq_13",
+    "text": "בִּ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "hiriq",
+    "vowelSound": "bi",
+    "soundId": "bi",
+    "onset": "בּ",
+    "homophoneGroup": "bi",
+    "homophones": [
+      "בִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "b_hiriq_male_14",
+    "text": "בִּי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "hiriq_male",
+    "vowelSound": "bi",
+    "soundId": "bi",
+    "onset": "בּ",
+    "homophoneGroup": "bi",
+    "homophones": [
+      "בִּ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "b_holam_15",
+    "text": "בֹּ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "holam",
+    "vowelSound": "bo",
+    "soundId": "bo",
+    "onset": "בּ",
+    "homophoneGroup": "bo",
+    "homophones": [
+      "בּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "b_holam_male_16",
+    "text": "בּוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "holam_male",
+    "vowelSound": "bo",
+    "soundId": "bo",
+    "onset": "בּ",
+    "homophoneGroup": "bo",
+    "homophones": [
+      "בֹּ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "b_tsere_17",
+    "text": "בֵּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "tsere",
+    "vowelSound": "be",
+    "soundId": "be",
+    "onset": "בּ",
+    "homophoneGroup": "be",
+    "homophones": [
+      "בֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "b_segol_18",
+    "text": "בֶּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "segol",
+    "vowelSound": "be",
+    "soundId": "be",
+    "onset": "בּ",
+    "homophoneGroup": "be",
+    "homophones": [
+      "בֵּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "b_shuruk_19",
+    "text": "בּוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "shuruk",
+    "vowelSound": "bu",
+    "soundId": "bu",
+    "onset": "בּ",
+    "homophoneGroup": "bu",
+    "homophones": [
+      "בֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "b_kubutz_20",
+    "text": "בֻּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "בּ",
+    "letter": "בּ",
+    "vowel": "kubutz",
+    "vowelSound": "bu",
+    "soundId": "bu",
+    "onset": "בּ",
+    "homophoneGroup": "bu",
+    "homophones": [
+      "בּוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "v_kamatz_21",
+    "text": "בָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "kamatz",
+    "vowelSound": "va",
+    "soundId": "va",
+    "onset": "ב",
+    "homophoneGroup": "va",
+    "homophones": [
+      "בַ",
+      "וָ",
+      "וַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "v_patach_22",
+    "text": "בַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "patach",
+    "vowelSound": "va",
+    "soundId": "va",
+    "onset": "ב",
+    "homophoneGroup": "va",
+    "homophones": [
+      "בָ",
+      "וָ",
+      "וַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "v_shva_23",
+    "text": "בְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "shva",
+    "vowelSound": "v(ə)",
+    "soundId": "v(ə)",
+    "onset": "ב",
+    "homophoneGroup": "v(ə)",
+    "homophones": [
+      "וְ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "v_hiriq_24",
+    "text": "בִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "hiriq",
+    "vowelSound": "vi",
+    "soundId": "vi",
+    "onset": "ב",
+    "homophoneGroup": "vi",
+    "homophones": [
+      "בִי",
+      "וִ",
+      "וִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "v_hiriq_male_25",
+    "text": "בִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "hiriq_male",
+    "vowelSound": "vi",
+    "soundId": "vi",
+    "onset": "ב",
+    "homophoneGroup": "vi",
+    "homophones": [
+      "בִ",
+      "וִ",
+      "וִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "v_holam_26",
+    "text": "בֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "holam",
+    "vowelSound": "vo",
+    "soundId": "vo",
+    "onset": "ב",
+    "homophoneGroup": "vo",
+    "homophones": [
+      "בוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "v_holam_male_27",
+    "text": "בוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "holam_male",
+    "vowelSound": "vo",
+    "soundId": "vo",
+    "onset": "ב",
+    "homophoneGroup": "vo",
+    "homophones": [
+      "בֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "v_tsere_28",
+    "text": "בֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "tsere",
+    "vowelSound": "ve",
+    "soundId": "ve",
+    "onset": "ב",
+    "homophoneGroup": "ve",
+    "homophones": [
+      "בֶ",
+      "וֵ",
+      "וֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "v_segol_29",
+    "text": "בֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "segol",
+    "vowelSound": "ve",
+    "soundId": "ve",
+    "onset": "ב",
+    "homophoneGroup": "ve",
+    "homophones": [
+      "בֵ",
+      "וֵ",
+      "וֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "v_shuruk_30",
+    "text": "בוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "shuruk",
+    "vowelSound": "vu",
+    "soundId": "vu",
+    "onset": "ב",
+    "homophoneGroup": "vu",
+    "homophones": [
+      "בֻ",
+      "וֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "v_kubutz_31",
+    "text": "בֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ב",
+    "letter": "ב",
+    "vowel": "kubutz",
+    "vowelSound": "vu",
+    "soundId": "vu",
+    "onset": "ב",
+    "homophoneGroup": "vu",
+    "homophones": [
+      "בוּ",
+      "וֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "g_kamatz_32",
+    "text": "גָּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "kamatz",
+    "vowelSound": "ga",
+    "soundId": "ga",
+    "onset": "גּ",
+    "homophoneGroup": "ga",
+    "homophones": [
+      "גַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "g_patach_33",
+    "text": "גַּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "patach",
+    "vowelSound": "ga",
+    "soundId": "ga",
+    "onset": "גּ",
+    "homophoneGroup": "ga",
+    "homophones": [
+      "גָּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "g_shva_34",
+    "text": "גְּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "shva",
+    "vowelSound": "g(ə)",
+    "soundId": "g(ə)",
+    "onset": "גּ",
+    "homophoneGroup": "g(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "g_hiriq_35",
+    "text": "גִּ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "hiriq",
+    "vowelSound": "gi",
+    "soundId": "gi",
+    "onset": "גּ",
+    "homophoneGroup": "gi",
+    "homophones": [
+      "גִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "g_hiriq_male_36",
+    "text": "גִּי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "hiriq_male",
+    "vowelSound": "gi",
+    "soundId": "gi",
+    "onset": "גּ",
+    "homophoneGroup": "gi",
+    "homophones": [
+      "גִּ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "g_holam_37",
+    "text": "גֹּ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "holam",
+    "vowelSound": "go",
+    "soundId": "go",
+    "onset": "גּ",
+    "homophoneGroup": "go",
+    "homophones": [
+      "גּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "g_holam_male_38",
+    "text": "גּוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "holam_male",
+    "vowelSound": "go",
+    "soundId": "go",
+    "onset": "גּ",
+    "homophoneGroup": "go",
+    "homophones": [
+      "גֹּ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "g_tsere_39",
+    "text": "גֵּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "tsere",
+    "vowelSound": "ge",
+    "soundId": "ge",
+    "onset": "גּ",
+    "homophoneGroup": "ge",
+    "homophones": [
+      "גֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "g_segol_40",
+    "text": "גֶּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "segol",
+    "vowelSound": "ge",
+    "soundId": "ge",
+    "onset": "גּ",
+    "homophoneGroup": "ge",
+    "homophones": [
+      "גֵּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "g_shuruk_41",
+    "text": "גּוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "shuruk",
+    "vowelSound": "gu",
+    "soundId": "gu",
+    "onset": "גּ",
+    "homophoneGroup": "gu",
+    "homophones": [
+      "גֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "g_kubutz_42",
+    "text": "גֻּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "גּ",
+    "letter": "גּ",
+    "vowel": "kubutz",
+    "vowelSound": "gu",
+    "soundId": "gu",
+    "onset": "גּ",
+    "homophoneGroup": "gu",
+    "homophones": [
+      "גּוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "d_kamatz_43",
+    "text": "דָּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "kamatz",
+    "vowelSound": "da",
+    "soundId": "da",
+    "onset": "דּ",
+    "homophoneGroup": "da",
+    "homophones": [
+      "דַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "d_patach_44",
+    "text": "דַּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "patach",
+    "vowelSound": "da",
+    "soundId": "da",
+    "onset": "דּ",
+    "homophoneGroup": "da",
+    "homophones": [
+      "דָּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "d_shva_45",
+    "text": "דְּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "shva",
+    "vowelSound": "d(ə)",
+    "soundId": "d(ə)",
+    "onset": "דּ",
+    "homophoneGroup": "d(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "d_hiriq_46",
+    "text": "דִּ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "hiriq",
+    "vowelSound": "di",
+    "soundId": "di",
+    "onset": "דּ",
+    "homophoneGroup": "di",
+    "homophones": [
+      "דִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "d_hiriq_male_47",
+    "text": "דִּי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "hiriq_male",
+    "vowelSound": "di",
+    "soundId": "di",
+    "onset": "דּ",
+    "homophoneGroup": "di",
+    "homophones": [
+      "דִּ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "d_holam_48",
+    "text": "דֹּ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "holam",
+    "vowelSound": "do",
+    "soundId": "do",
+    "onset": "דּ",
+    "homophoneGroup": "do",
+    "homophones": [
+      "דּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "d_holam_male_49",
+    "text": "דּוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "holam_male",
+    "vowelSound": "do",
+    "soundId": "do",
+    "onset": "דּ",
+    "homophoneGroup": "do",
+    "homophones": [
+      "דֹּ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "d_tsere_50",
+    "text": "דֵּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "tsere",
+    "vowelSound": "de",
+    "soundId": "de",
+    "onset": "דּ",
+    "homophoneGroup": "de",
+    "homophones": [
+      "דֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "d_segol_51",
+    "text": "דֶּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "segol",
+    "vowelSound": "de",
+    "soundId": "de",
+    "onset": "דּ",
+    "homophoneGroup": "de",
+    "homophones": [
+      "דֵּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "d_shuruk_52",
+    "text": "דּוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "shuruk",
+    "vowelSound": "du",
+    "soundId": "du",
+    "onset": "דּ",
+    "homophoneGroup": "du",
+    "homophones": [
+      "דֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "d_kubutz_53",
+    "text": "דֻּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "דּ",
+    "letter": "דּ",
+    "vowel": "kubutz",
+    "vowelSound": "du",
+    "soundId": "du",
+    "onset": "דּ",
+    "homophoneGroup": "du",
+    "homophones": [
+      "דּוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "h_kamatz_54",
+    "text": "הָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "kamatz",
+    "vowelSound": "ha",
+    "soundId": "ha",
+    "onset": "ה",
+    "homophoneGroup": "ha",
+    "homophones": [
+      "הַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "h_patach_55",
+    "text": "הַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "patach",
+    "vowelSound": "ha",
+    "soundId": "ha",
+    "onset": "ה",
+    "homophoneGroup": "ha",
+    "homophones": [
+      "הָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "h_hiriq_56",
+    "text": "הִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "hiriq",
+    "vowelSound": "hi",
+    "soundId": "hi",
+    "onset": "ה",
+    "homophoneGroup": "hi",
+    "homophones": [
+      "הִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "h_hiriq_male_57",
+    "text": "הִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "hiriq_male",
+    "vowelSound": "hi",
+    "soundId": "hi",
+    "onset": "ה",
+    "homophoneGroup": "hi",
+    "homophones": [
+      "הִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "h_holam_58",
+    "text": "הֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "holam",
+    "vowelSound": "ho",
+    "soundId": "ho",
+    "onset": "ה",
+    "homophoneGroup": "ho",
+    "homophones": [
+      "הוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "h_holam_male_59",
+    "text": "הוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "holam_male",
+    "vowelSound": "ho",
+    "soundId": "ho",
+    "onset": "ה",
+    "homophoneGroup": "ho",
+    "homophones": [
+      "הֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "h_tsere_60",
+    "text": "הֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "tsere",
+    "vowelSound": "he",
+    "soundId": "he",
+    "onset": "ה",
+    "homophoneGroup": "he",
+    "homophones": [
+      "הֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "h_segol_61",
+    "text": "הֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "segol",
+    "vowelSound": "he",
+    "soundId": "he",
+    "onset": "ה",
+    "homophoneGroup": "he",
+    "homophones": [
+      "הֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "h_shuruk_62",
+    "text": "הוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "shuruk",
+    "vowelSound": "hu",
+    "soundId": "hu",
+    "onset": "ה",
+    "homophoneGroup": "hu",
+    "homophones": [
+      "הֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "h_kubutz_63",
+    "text": "הֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ה",
+    "letter": "ה",
+    "vowel": "kubutz",
+    "vowelSound": "hu",
+    "soundId": "hu",
+    "onset": "ה",
+    "homophoneGroup": "hu",
+    "homophones": [
+      "הוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "v_kamatz_64",
+    "text": "וָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "kamatz",
+    "vowelSound": "va",
+    "soundId": "va",
+    "onset": "ו",
+    "homophoneGroup": "va",
+    "homophones": [
+      "בָ",
+      "בַ",
+      "וַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "v_patach_65",
+    "text": "וַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "patach",
+    "vowelSound": "va",
+    "soundId": "va",
+    "onset": "ו",
+    "homophoneGroup": "va",
+    "homophones": [
+      "בָ",
+      "בַ",
+      "וָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "v_shva_66",
+    "text": "וְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "shva",
+    "vowelSound": "v(ə)",
+    "soundId": "v(ə)",
+    "onset": "ו",
+    "homophoneGroup": "v(ə)",
+    "homophones": [
+      "בְ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "v_hiriq_67",
+    "text": "וִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "hiriq",
+    "vowelSound": "vi",
+    "soundId": "vi",
+    "onset": "ו",
+    "homophoneGroup": "vi",
+    "homophones": [
+      "בִ",
+      "בִי",
+      "וִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "v_hiriq_male_68",
+    "text": "וִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "hiriq_male",
+    "vowelSound": "vi",
+    "soundId": "vi",
+    "onset": "ו",
+    "homophoneGroup": "vi",
+    "homophones": [
+      "בִ",
+      "בִי",
+      "וִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "v_tsere_69",
+    "text": "וֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "tsere",
+    "vowelSound": "ve",
+    "soundId": "ve",
+    "onset": "ו",
+    "homophoneGroup": "ve",
+    "homophones": [
+      "בֵ",
+      "בֶ",
+      "וֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "v_segol_70",
+    "text": "וֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "segol",
+    "vowelSound": "ve",
+    "soundId": "ve",
+    "onset": "ו",
+    "homophoneGroup": "ve",
+    "homophones": [
+      "בֵ",
+      "בֶ",
+      "וֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "v_kubutz_71",
+    "text": "וֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ו",
+    "letter": "ו",
+    "vowel": "kubutz",
+    "vowelSound": "vu",
+    "soundId": "vu",
+    "onset": "ו",
+    "homophoneGroup": "vu",
+    "homophones": [
+      "בוּ",
+      "בֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "z_kamatz_72",
+    "text": "זָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "kamatz",
+    "vowelSound": "za",
+    "soundId": "za",
+    "onset": "ז",
+    "homophoneGroup": "za",
+    "homophones": [
+      "זַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "z_patach_73",
+    "text": "זַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "patach",
+    "vowelSound": "za",
+    "soundId": "za",
+    "onset": "ז",
+    "homophoneGroup": "za",
+    "homophones": [
+      "זָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "z_shva_74",
+    "text": "זְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "shva",
+    "vowelSound": "z(ə)",
+    "soundId": "z(ə)",
+    "onset": "ז",
+    "homophoneGroup": "z(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "z_hiriq_75",
+    "text": "זִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "hiriq",
+    "vowelSound": "zi",
+    "soundId": "zi",
+    "onset": "ז",
+    "homophoneGroup": "zi",
+    "homophones": [
+      "זִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "z_hiriq_male_76",
+    "text": "זִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "hiriq_male",
+    "vowelSound": "zi",
+    "soundId": "zi",
+    "onset": "ז",
+    "homophoneGroup": "zi",
+    "homophones": [
+      "זִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "z_holam_77",
+    "text": "זֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "holam",
+    "vowelSound": "zo",
+    "soundId": "zo",
+    "onset": "ז",
+    "homophoneGroup": "zo",
+    "homophones": [
+      "זוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "z_holam_male_78",
+    "text": "זוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "holam_male",
+    "vowelSound": "zo",
+    "soundId": "zo",
+    "onset": "ז",
+    "homophoneGroup": "zo",
+    "homophones": [
+      "זֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "z_tsere_79",
+    "text": "זֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "tsere",
+    "vowelSound": "ze",
+    "soundId": "ze",
+    "onset": "ז",
+    "homophoneGroup": "ze",
+    "homophones": [
+      "זֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "z_segol_80",
+    "text": "זֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "segol",
+    "vowelSound": "ze",
+    "soundId": "ze",
+    "onset": "ז",
+    "homophoneGroup": "ze",
+    "homophones": [
+      "זֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "z_shuruk_81",
+    "text": "זוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "shuruk",
+    "vowelSound": "zu",
+    "soundId": "zu",
+    "onset": "ז",
+    "homophoneGroup": "zu",
+    "homophones": [
+      "זֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "z_kubutz_82",
+    "text": "זֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ז",
+    "letter": "ז",
+    "vowel": "kubutz",
+    "vowelSound": "zu",
+    "soundId": "zu",
+    "onset": "ז",
+    "homophoneGroup": "zu",
+    "homophones": [
+      "זוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "kh_kamatz_83",
+    "text": "חָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "kamatz",
+    "vowelSound": "kha",
+    "soundId": "kha",
+    "onset": "ח",
+    "homophoneGroup": "kha",
+    "homophones": [
+      "חַ",
+      "כָ",
+      "כַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "kh_patach_84",
+    "text": "חַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "patach",
+    "vowelSound": "kha",
+    "soundId": "kha",
+    "onset": "ח",
+    "homophoneGroup": "kha",
+    "homophones": [
+      "חָ",
+      "כָ",
+      "כַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "kh_hiriq_85",
+    "text": "חִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "hiriq",
+    "vowelSound": "khi",
+    "soundId": "khi",
+    "onset": "ח",
+    "homophoneGroup": "khi",
+    "homophones": [
+      "חִי",
+      "כִ",
+      "כִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "kh_hiriq_male_86",
+    "text": "חִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "hiriq_male",
+    "vowelSound": "khi",
+    "soundId": "khi",
+    "onset": "ח",
+    "homophoneGroup": "khi",
+    "homophones": [
+      "חִ",
+      "כִ",
+      "כִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "kh_holam_87",
+    "text": "חֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "holam",
+    "vowelSound": "kho",
+    "soundId": "kho",
+    "onset": "ח",
+    "homophoneGroup": "kho",
+    "homophones": [
+      "חוֹ",
+      "כֹ",
+      "כוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "kh_holam_male_88",
+    "text": "חוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "holam_male",
+    "vowelSound": "kho",
+    "soundId": "kho",
+    "onset": "ח",
+    "homophoneGroup": "kho",
+    "homophones": [
+      "חֹ",
+      "כֹ",
+      "כוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "kh_tsere_89",
+    "text": "חֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "tsere",
+    "vowelSound": "khe",
+    "soundId": "khe",
+    "onset": "ח",
+    "homophoneGroup": "khe",
+    "homophones": [
+      "חֶ",
+      "כֵ",
+      "כֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "kh_segol_90",
+    "text": "חֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "segol",
+    "vowelSound": "khe",
+    "soundId": "khe",
+    "onset": "ח",
+    "homophoneGroup": "khe",
+    "homophones": [
+      "חֵ",
+      "כֵ",
+      "כֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "kh_shuruk_91",
+    "text": "חוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "shuruk",
+    "vowelSound": "khu",
+    "soundId": "khu",
+    "onset": "ח",
+    "homophoneGroup": "khu",
+    "homophones": [
+      "חֻ",
+      "כוּ",
+      "כֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "kh_kubutz_92",
+    "text": "חֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ח",
+    "letter": "ח",
+    "vowel": "kubutz",
+    "vowelSound": "khu",
+    "soundId": "khu",
+    "onset": "ח",
+    "homophoneGroup": "khu",
+    "homophones": [
+      "חוּ",
+      "כוּ",
+      "כֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "t_kamatz_93",
+    "text": "טָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "kamatz",
+    "vowelSound": "ta",
+    "soundId": "ta",
+    "onset": "ט",
+    "homophoneGroup": "ta",
+    "homophones": [
+      "טַ",
+      "תָּ",
+      "תַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "t_patach_94",
+    "text": "טַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "patach",
+    "vowelSound": "ta",
+    "soundId": "ta",
+    "onset": "ט",
+    "homophoneGroup": "ta",
+    "homophones": [
+      "טָ",
+      "תָּ",
+      "תַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "t_shva_95",
+    "text": "טְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "shva",
+    "vowelSound": "t(ə)",
+    "soundId": "t(ə)",
+    "onset": "ט",
+    "homophoneGroup": "t(ə)",
+    "homophones": [
+      "תְּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "t_hiriq_96",
+    "text": "טִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "hiriq",
+    "vowelSound": "ti",
+    "soundId": "ti",
+    "onset": "ט",
+    "homophoneGroup": "ti",
+    "homophones": [
+      "טִי",
+      "תִּ",
+      "תִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "t_hiriq_male_97",
+    "text": "טִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "hiriq_male",
+    "vowelSound": "ti",
+    "soundId": "ti",
+    "onset": "ט",
+    "homophoneGroup": "ti",
+    "homophones": [
+      "טִ",
+      "תִּ",
+      "תִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "t_holam_98",
+    "text": "טֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "holam",
+    "vowelSound": "to",
+    "soundId": "to",
+    "onset": "ט",
+    "homophoneGroup": "to",
+    "homophones": [
+      "טוֹ",
+      "תֹּ",
+      "תּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "t_holam_male_99",
+    "text": "טוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "holam_male",
+    "vowelSound": "to",
+    "soundId": "to",
+    "onset": "ט",
+    "homophoneGroup": "to",
+    "homophones": [
+      "טֹ",
+      "תֹּ",
+      "תּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "t_tsere_100",
+    "text": "טֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "tsere",
+    "vowelSound": "te",
+    "soundId": "te",
+    "onset": "ט",
+    "homophoneGroup": "te",
+    "homophones": [
+      "טֶ",
+      "תֵּ",
+      "תֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "t_segol_101",
+    "text": "טֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "segol",
+    "vowelSound": "te",
+    "soundId": "te",
+    "onset": "ט",
+    "homophoneGroup": "te",
+    "homophones": [
+      "טֵ",
+      "תֵּ",
+      "תֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "t_shuruk_102",
+    "text": "טוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "shuruk",
+    "vowelSound": "tu",
+    "soundId": "tu",
+    "onset": "ט",
+    "homophoneGroup": "tu",
+    "homophones": [
+      "טֻ",
+      "תּוּ",
+      "תֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "t_kubutz_103",
+    "text": "טֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ט",
+    "letter": "ט",
+    "vowel": "kubutz",
+    "vowelSound": "tu",
+    "soundId": "tu",
+    "onset": "ט",
+    "homophoneGroup": "tu",
+    "homophones": [
+      "טוּ",
+      "תּוּ",
+      "תֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "y_kamatz_104",
+    "text": "יָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "kamatz",
+    "vowelSound": "ya",
+    "soundId": "ya",
+    "onset": "י",
+    "homophoneGroup": "ya",
+    "homophones": [
+      "יַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "y_patach_105",
+    "text": "יַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "patach",
+    "vowelSound": "ya",
+    "soundId": "ya",
+    "onset": "י",
+    "homophoneGroup": "ya",
+    "homophones": [
+      "יָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "y_shva_106",
+    "text": "יְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "shva",
+    "vowelSound": "y(ə)",
+    "soundId": "y(ə)",
+    "onset": "י",
+    "homophoneGroup": "y(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "y_hiriq_107",
+    "text": "יִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "hiriq",
+    "vowelSound": "yi",
+    "soundId": "yi",
+    "onset": "י",
+    "homophoneGroup": "yi",
+    "homophones": [
+      "יִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "y_hiriq_male_108",
+    "text": "יִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "hiriq_male",
+    "vowelSound": "yi",
+    "soundId": "yi",
+    "onset": "י",
+    "homophoneGroup": "yi",
+    "homophones": [
+      "יִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "y_holam_109",
+    "text": "יֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "holam",
+    "vowelSound": "yo",
+    "soundId": "yo",
+    "onset": "י",
+    "homophoneGroup": "yo",
+    "homophones": [
+      "יוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "y_holam_male_110",
+    "text": "יוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "holam_male",
+    "vowelSound": "yo",
+    "soundId": "yo",
+    "onset": "י",
+    "homophoneGroup": "yo",
+    "homophones": [
+      "יֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "y_tsere_111",
+    "text": "יֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "tsere",
+    "vowelSound": "ye",
+    "soundId": "ye",
+    "onset": "י",
+    "homophoneGroup": "ye",
+    "homophones": [
+      "יֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "y_segol_112",
+    "text": "יֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "segol",
+    "vowelSound": "ye",
+    "soundId": "ye",
+    "onset": "י",
+    "homophoneGroup": "ye",
+    "homophones": [
+      "יֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "y_shuruk_113",
+    "text": "יוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "shuruk",
+    "vowelSound": "yu",
+    "soundId": "yu",
+    "onset": "י",
+    "homophoneGroup": "yu",
+    "homophones": [
+      "יֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "y_kubutz_114",
+    "text": "יֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "י",
+    "letter": "י",
+    "vowel": "kubutz",
+    "vowelSound": "yu",
+    "soundId": "yu",
+    "onset": "י",
+    "homophoneGroup": "yu",
+    "homophones": [
+      "יוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "k_kamatz_115",
+    "text": "כָּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "kamatz",
+    "vowelSound": "ka",
+    "soundId": "ka",
+    "onset": "כּ",
+    "homophoneGroup": "ka",
+    "homophones": [
+      "כַּ",
+      "קָ",
+      "קַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "k_patach_116",
+    "text": "כַּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "patach",
+    "vowelSound": "ka",
+    "soundId": "ka",
+    "onset": "כּ",
+    "homophoneGroup": "ka",
+    "homophones": [
+      "כָּ",
+      "קָ",
+      "קַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "k_shva_117",
+    "text": "כְּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "shva",
+    "vowelSound": "k(ə)",
+    "soundId": "k(ə)",
+    "onset": "כּ",
+    "homophoneGroup": "k(ə)",
+    "homophones": [
+      "קְ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "k_hiriq_118",
+    "text": "כִּ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "hiriq",
+    "vowelSound": "ki",
+    "soundId": "ki",
+    "onset": "כּ",
+    "homophoneGroup": "ki",
+    "homophones": [
+      "כִּי",
+      "קִ",
+      "קִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "k_hiriq_male_119",
+    "text": "כִּי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "hiriq_male",
+    "vowelSound": "ki",
+    "soundId": "ki",
+    "onset": "כּ",
+    "homophoneGroup": "ki",
+    "homophones": [
+      "כִּ",
+      "קִ",
+      "קִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "k_holam_120",
+    "text": "כֹּ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "holam",
+    "vowelSound": "ko",
+    "soundId": "ko",
+    "onset": "כּ",
+    "homophoneGroup": "ko",
+    "homophones": [
+      "כּוֹ",
+      "קֹ",
+      "קוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "k_holam_male_121",
+    "text": "כּוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "holam_male",
+    "vowelSound": "ko",
+    "soundId": "ko",
+    "onset": "כּ",
+    "homophoneGroup": "ko",
+    "homophones": [
+      "כֹּ",
+      "קֹ",
+      "קוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "k_tsere_122",
+    "text": "כֵּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "tsere",
+    "vowelSound": "ke",
+    "soundId": "ke",
+    "onset": "כּ",
+    "homophoneGroup": "ke",
+    "homophones": [
+      "כֶּ",
+      "קֵ",
+      "קֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "k_segol_123",
+    "text": "כֶּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "segol",
+    "vowelSound": "ke",
+    "soundId": "ke",
+    "onset": "כּ",
+    "homophoneGroup": "ke",
+    "homophones": [
+      "כֵּ",
+      "קֵ",
+      "קֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "k_shuruk_124",
+    "text": "כּוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "shuruk",
+    "vowelSound": "ku",
+    "soundId": "ku",
+    "onset": "כּ",
+    "homophoneGroup": "ku",
+    "homophones": [
+      "כֻּ",
+      "קוּ",
+      "קֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "k_kubutz_125",
+    "text": "כֻּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "כּ",
+    "letter": "כּ",
+    "vowel": "kubutz",
+    "vowelSound": "ku",
+    "soundId": "ku",
+    "onset": "כּ",
+    "homophoneGroup": "ku",
+    "homophones": [
+      "כּוּ",
+      "קוּ",
+      "קֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "kh_kamatz_126",
+    "text": "כָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "kamatz",
+    "vowelSound": "kha",
+    "soundId": "kha",
+    "onset": "כ",
+    "homophoneGroup": "kha",
+    "homophones": [
+      "חָ",
+      "חַ",
+      "כַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "kh_patach_127",
+    "text": "כַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "patach",
+    "vowelSound": "kha",
+    "soundId": "kha",
+    "onset": "כ",
+    "homophoneGroup": "kha",
+    "homophones": [
+      "חָ",
+      "חַ",
+      "כָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "kh_shva_128",
+    "text": "כְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "shva",
+    "vowelSound": "kh(ə)",
+    "soundId": "kh(ə)",
+    "onset": "כ",
+    "homophoneGroup": "kh(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "kh_hiriq_129",
+    "text": "כִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "hiriq",
+    "vowelSound": "khi",
+    "soundId": "khi",
+    "onset": "כ",
+    "homophoneGroup": "khi",
+    "homophones": [
+      "חִ",
+      "חִי",
+      "כִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "kh_hiriq_male_130",
+    "text": "כִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "hiriq_male",
+    "vowelSound": "khi",
+    "soundId": "khi",
+    "onset": "כ",
+    "homophoneGroup": "khi",
+    "homophones": [
+      "חִ",
+      "חִי",
+      "כִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "kh_holam_131",
+    "text": "כֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "holam",
+    "vowelSound": "kho",
+    "soundId": "kho",
+    "onset": "כ",
+    "homophoneGroup": "kho",
+    "homophones": [
+      "חֹ",
+      "חוֹ",
+      "כוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "kh_holam_male_132",
+    "text": "כוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "holam_male",
+    "vowelSound": "kho",
+    "soundId": "kho",
+    "onset": "כ",
+    "homophoneGroup": "kho",
+    "homophones": [
+      "חֹ",
+      "חוֹ",
+      "כֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "kh_tsere_133",
+    "text": "כֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "tsere",
+    "vowelSound": "khe",
+    "soundId": "khe",
+    "onset": "כ",
+    "homophoneGroup": "khe",
+    "homophones": [
+      "חֵ",
+      "חֶ",
+      "כֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "kh_segol_134",
+    "text": "כֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "segol",
+    "vowelSound": "khe",
+    "soundId": "khe",
+    "onset": "כ",
+    "homophoneGroup": "khe",
+    "homophones": [
+      "חֵ",
+      "חֶ",
+      "כֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "kh_shuruk_135",
+    "text": "כוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "shuruk",
+    "vowelSound": "khu",
+    "soundId": "khu",
+    "onset": "כ",
+    "homophoneGroup": "khu",
+    "homophones": [
+      "חוּ",
+      "חֻ",
+      "כֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "kh_kubutz_136",
+    "text": "כֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "כ",
+    "letter": "כ",
+    "vowel": "kubutz",
+    "vowelSound": "khu",
+    "soundId": "khu",
+    "onset": "כ",
+    "homophoneGroup": "khu",
+    "homophones": [
+      "חוּ",
+      "חֻ",
+      "כוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "l_kamatz_137",
+    "text": "לָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "kamatz",
+    "vowelSound": "la",
+    "soundId": "la",
+    "onset": "ל",
+    "homophoneGroup": "la",
+    "homophones": [
+      "לַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "l_patach_138",
+    "text": "לַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "patach",
+    "vowelSound": "la",
+    "soundId": "la",
+    "onset": "ל",
+    "homophoneGroup": "la",
+    "homophones": [
+      "לָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "l_shva_139",
+    "text": "לְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "shva",
+    "vowelSound": "l(ə)",
+    "soundId": "l(ə)",
+    "onset": "ל",
+    "homophoneGroup": "l(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "l_hiriq_140",
+    "text": "לִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "hiriq",
+    "vowelSound": "li",
+    "soundId": "li",
+    "onset": "ל",
+    "homophoneGroup": "li",
+    "homophones": [
+      "לִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "l_hiriq_male_141",
+    "text": "לִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "hiriq_male",
+    "vowelSound": "li",
+    "soundId": "li",
+    "onset": "ל",
+    "homophoneGroup": "li",
+    "homophones": [
+      "לִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "l_holam_142",
+    "text": "לֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "holam",
+    "vowelSound": "lo",
+    "soundId": "lo",
+    "onset": "ל",
+    "homophoneGroup": "lo",
+    "homophones": [
+      "לוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "l_holam_male_143",
+    "text": "לוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "holam_male",
+    "vowelSound": "lo",
+    "soundId": "lo",
+    "onset": "ל",
+    "homophoneGroup": "lo",
+    "homophones": [
+      "לֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "l_tsere_144",
+    "text": "לֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "tsere",
+    "vowelSound": "le",
+    "soundId": "le",
+    "onset": "ל",
+    "homophoneGroup": "le",
+    "homophones": [
+      "לֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "l_segol_145",
+    "text": "לֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "segol",
+    "vowelSound": "le",
+    "soundId": "le",
+    "onset": "ל",
+    "homophoneGroup": "le",
+    "homophones": [
+      "לֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "l_shuruk_146",
+    "text": "לוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "shuruk",
+    "vowelSound": "lu",
+    "soundId": "lu",
+    "onset": "ל",
+    "homophoneGroup": "lu",
+    "homophones": [
+      "לֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "l_kubutz_147",
+    "text": "לֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ל",
+    "letter": "ל",
+    "vowel": "kubutz",
+    "vowelSound": "lu",
+    "soundId": "lu",
+    "onset": "ל",
+    "homophoneGroup": "lu",
+    "homophones": [
+      "לוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "m_kamatz_148",
+    "text": "מָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "kamatz",
+    "vowelSound": "ma",
+    "soundId": "ma",
+    "onset": "מ",
+    "homophoneGroup": "ma",
+    "homophones": [
+      "מַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "m_patach_149",
+    "text": "מַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "patach",
+    "vowelSound": "ma",
+    "soundId": "ma",
+    "onset": "מ",
+    "homophoneGroup": "ma",
+    "homophones": [
+      "מָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "m_shva_150",
+    "text": "מְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "shva",
+    "vowelSound": "m(ə)",
+    "soundId": "m(ə)",
+    "onset": "מ",
+    "homophoneGroup": "m(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "m_hiriq_151",
+    "text": "מִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "hiriq",
+    "vowelSound": "mi",
+    "soundId": "mi",
+    "onset": "מ",
+    "homophoneGroup": "mi",
+    "homophones": [
+      "מִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "m_hiriq_male_152",
+    "text": "מִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "hiriq_male",
+    "vowelSound": "mi",
+    "soundId": "mi",
+    "onset": "מ",
+    "homophoneGroup": "mi",
+    "homophones": [
+      "מִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "m_holam_153",
+    "text": "מֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "holam",
+    "vowelSound": "mo",
+    "soundId": "mo",
+    "onset": "מ",
+    "homophoneGroup": "mo",
+    "homophones": [
+      "מוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "m_holam_male_154",
+    "text": "מוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "holam_male",
+    "vowelSound": "mo",
+    "soundId": "mo",
+    "onset": "מ",
+    "homophoneGroup": "mo",
+    "homophones": [
+      "מֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "m_tsere_155",
+    "text": "מֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "tsere",
+    "vowelSound": "me",
+    "soundId": "me",
+    "onset": "מ",
+    "homophoneGroup": "me",
+    "homophones": [
+      "מֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "m_segol_156",
+    "text": "מֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "segol",
+    "vowelSound": "me",
+    "soundId": "me",
+    "onset": "מ",
+    "homophoneGroup": "me",
+    "homophones": [
+      "מֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "m_shuruk_157",
+    "text": "מוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "shuruk",
+    "vowelSound": "mu",
+    "soundId": "mu",
+    "onset": "מ",
+    "homophoneGroup": "mu",
+    "homophones": [
+      "מֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "m_kubutz_158",
+    "text": "מֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "מ",
+    "letter": "מ",
+    "vowel": "kubutz",
+    "vowelSound": "mu",
+    "soundId": "mu",
+    "onset": "מ",
+    "homophoneGroup": "mu",
+    "homophones": [
+      "מוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "n_kamatz_159",
+    "text": "נָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "kamatz",
+    "vowelSound": "na",
+    "soundId": "na",
+    "onset": "נ",
+    "homophoneGroup": "na",
+    "homophones": [
+      "נַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "n_patach_160",
+    "text": "נַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "patach",
+    "vowelSound": "na",
+    "soundId": "na",
+    "onset": "נ",
+    "homophoneGroup": "na",
+    "homophones": [
+      "נָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "n_shva_161",
+    "text": "נְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "shva",
+    "vowelSound": "n(ə)",
+    "soundId": "n(ə)",
+    "onset": "נ",
+    "homophoneGroup": "n(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "n_hiriq_162",
+    "text": "נִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "hiriq",
+    "vowelSound": "ni",
+    "soundId": "ni",
+    "onset": "נ",
+    "homophoneGroup": "ni",
+    "homophones": [
+      "נִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "n_hiriq_male_163",
+    "text": "נִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "hiriq_male",
+    "vowelSound": "ni",
+    "soundId": "ni",
+    "onset": "נ",
+    "homophoneGroup": "ni",
+    "homophones": [
+      "נִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "n_holam_164",
+    "text": "נֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "holam",
+    "vowelSound": "no",
+    "soundId": "no",
+    "onset": "נ",
+    "homophoneGroup": "no",
+    "homophones": [
+      "נוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "n_holam_male_165",
+    "text": "נוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "holam_male",
+    "vowelSound": "no",
+    "soundId": "no",
+    "onset": "נ",
+    "homophoneGroup": "no",
+    "homophones": [
+      "נֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "n_tsere_166",
+    "text": "נֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "tsere",
+    "vowelSound": "ne",
+    "soundId": "ne",
+    "onset": "נ",
+    "homophoneGroup": "ne",
+    "homophones": [
+      "נֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "n_segol_167",
+    "text": "נֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "segol",
+    "vowelSound": "ne",
+    "soundId": "ne",
+    "onset": "נ",
+    "homophoneGroup": "ne",
+    "homophones": [
+      "נֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "n_shuruk_168",
+    "text": "נוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "shuruk",
+    "vowelSound": "nu",
+    "soundId": "nu",
+    "onset": "נ",
+    "homophoneGroup": "nu",
+    "homophones": [
+      "נֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "n_kubutz_169",
+    "text": "נֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "נ",
+    "letter": "נ",
+    "vowel": "kubutz",
+    "vowelSound": "nu",
+    "soundId": "nu",
+    "onset": "נ",
+    "homophoneGroup": "nu",
+    "homophones": [
+      "נוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "s_kamatz_170",
+    "text": "סָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "kamatz",
+    "vowelSound": "sa",
+    "soundId": "sa",
+    "onset": "ס",
+    "homophoneGroup": "sa",
+    "homophones": [
+      "סַ",
+      "שָׂ",
+      "שַׂ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "s_patach_171",
+    "text": "סַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "patach",
+    "vowelSound": "sa",
+    "soundId": "sa",
+    "onset": "ס",
+    "homophoneGroup": "sa",
+    "homophones": [
+      "סָ",
+      "שָׂ",
+      "שַׂ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "s_shva_172",
+    "text": "סְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "shva",
+    "vowelSound": "s(ə)",
+    "soundId": "s(ə)",
+    "onset": "ס",
+    "homophoneGroup": "s(ə)",
+    "homophones": [
+      "שְׂ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "s_hiriq_173",
+    "text": "סִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "hiriq",
+    "vowelSound": "si",
+    "soundId": "si",
+    "onset": "ס",
+    "homophoneGroup": "si",
+    "homophones": [
+      "סִי",
+      "שִׂ",
+      "שִׂי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "s_hiriq_male_174",
+    "text": "סִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "hiriq_male",
+    "vowelSound": "si",
+    "soundId": "si",
+    "onset": "ס",
+    "homophoneGroup": "si",
+    "homophones": [
+      "סִ",
+      "שִׂ",
+      "שִׂי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "s_holam_175",
+    "text": "סֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "holam",
+    "vowelSound": "so",
+    "soundId": "so",
+    "onset": "ס",
+    "homophoneGroup": "so",
+    "homophones": [
+      "סוֹ",
+      "שֹׂ",
+      "שׂוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "s_holam_male_176",
+    "text": "סוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "holam_male",
+    "vowelSound": "so",
+    "soundId": "so",
+    "onset": "ס",
+    "homophoneGroup": "so",
+    "homophones": [
+      "סֹ",
+      "שֹׂ",
+      "שׂוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "s_tsere_177",
+    "text": "סֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "tsere",
+    "vowelSound": "se",
+    "soundId": "se",
+    "onset": "ס",
+    "homophoneGroup": "se",
+    "homophones": [
+      "סֶ",
+      "שֵׂ",
+      "שֶׂ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "s_segol_178",
+    "text": "סֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "segol",
+    "vowelSound": "se",
+    "soundId": "se",
+    "onset": "ס",
+    "homophoneGroup": "se",
+    "homophones": [
+      "סֵ",
+      "שֵׂ",
+      "שֶׂ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "s_shuruk_179",
+    "text": "סוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "shuruk",
+    "vowelSound": "su",
+    "soundId": "su",
+    "onset": "ס",
+    "homophoneGroup": "su",
+    "homophones": [
+      "סֻ",
+      "שׂוּ",
+      "שֻׂ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "s_kubutz_180",
+    "text": "סֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ס",
+    "letter": "ס",
+    "vowel": "kubutz",
+    "vowelSound": "su",
+    "soundId": "su",
+    "onset": "ס",
+    "homophoneGroup": "su",
+    "homophones": [
+      "סוּ",
+      "שׂוּ",
+      "שֻׂ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ayin_kamatz_181",
+    "text": "עָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "kamatz",
+    "vowelSound": "a",
+    "soundId": "a",
+    "onset": "ע",
+    "homophoneGroup": "a",
+    "homophones": [
+      "אָ",
+      "אַ",
+      "עַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "ayin_patach_182",
+    "text": "עַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "patach",
+    "vowelSound": "a",
+    "soundId": "a",
+    "onset": "ע",
+    "homophoneGroup": "a",
+    "homophones": [
+      "אָ",
+      "אַ",
+      "עָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "ayin_hiriq_183",
+    "text": "עִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "hiriq",
+    "vowelSound": "i",
+    "soundId": "i",
+    "onset": "ע",
+    "homophoneGroup": "i",
+    "homophones": [
+      "אִ",
+      "אִי",
+      "עִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "ayin_hiriq_male_184",
+    "text": "עִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "hiriq_male",
+    "vowelSound": "i",
+    "soundId": "i",
+    "onset": "ע",
+    "homophoneGroup": "i",
+    "homophones": [
+      "אִ",
+      "אִי",
+      "עִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "ayin_holam_185",
+    "text": "עֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "holam",
+    "vowelSound": "o",
+    "soundId": "o",
+    "onset": "ע",
+    "homophoneGroup": "o",
+    "homophones": [
+      "אֹ",
+      "אוֹ",
+      "עוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "ayin_holam_male_186",
+    "text": "עוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "holam_male",
+    "vowelSound": "o",
+    "soundId": "o",
+    "onset": "ע",
+    "homophoneGroup": "o",
+    "homophones": [
+      "אֹ",
+      "אוֹ",
+      "עֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "ayin_tsere_187",
+    "text": "עֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "tsere",
+    "vowelSound": "e",
+    "soundId": "e",
+    "onset": "ע",
+    "homophoneGroup": "e",
+    "homophones": [
+      "אֵ",
+      "אֶ",
+      "עֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "ayin_segol_188",
+    "text": "עֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "segol",
+    "vowelSound": "e",
+    "soundId": "e",
+    "onset": "ע",
+    "homophoneGroup": "e",
+    "homophones": [
+      "אֵ",
+      "אֶ",
+      "עֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "ayin_shuruk_189",
+    "text": "עוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "shuruk",
+    "vowelSound": "u",
+    "soundId": "u",
+    "onset": "ע",
+    "homophoneGroup": "u",
+    "homophones": [
+      "אוּ",
+      "אֻ",
+      "עֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ayin_kubutz_190",
+    "text": "עֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ע",
+    "letter": "ע",
+    "vowel": "kubutz",
+    "vowelSound": "u",
+    "soundId": "u",
+    "onset": "ע",
+    "homophoneGroup": "u",
+    "homophones": [
+      "אוּ",
+      "אֻ",
+      "עוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "p_kamatz_191",
+    "text": "פָּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "kamatz",
+    "vowelSound": "pa",
+    "soundId": "pa",
+    "onset": "פּ",
+    "homophoneGroup": "pa",
+    "homophones": [
+      "פַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "p_patach_192",
+    "text": "פַּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "patach",
+    "vowelSound": "pa",
+    "soundId": "pa",
+    "onset": "פּ",
+    "homophoneGroup": "pa",
+    "homophones": [
+      "פָּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "p_shva_193",
+    "text": "פְּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "shva",
+    "vowelSound": "p(ə)",
+    "soundId": "p(ə)",
+    "onset": "פּ",
+    "homophoneGroup": "p(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "p_hiriq_194",
+    "text": "פִּ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "hiriq",
+    "vowelSound": "pi",
+    "soundId": "pi",
+    "onset": "פּ",
+    "homophoneGroup": "pi",
+    "homophones": [
+      "פִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "p_hiriq_male_195",
+    "text": "פִּי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "hiriq_male",
+    "vowelSound": "pi",
+    "soundId": "pi",
+    "onset": "פּ",
+    "homophoneGroup": "pi",
+    "homophones": [
+      "פִּ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "p_holam_196",
+    "text": "פֹּ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "holam",
+    "vowelSound": "po",
+    "soundId": "po",
+    "onset": "פּ",
+    "homophoneGroup": "po",
+    "homophones": [
+      "פּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "p_holam_male_197",
+    "text": "פּוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "holam_male",
+    "vowelSound": "po",
+    "soundId": "po",
+    "onset": "פּ",
+    "homophoneGroup": "po",
+    "homophones": [
+      "פֹּ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "p_tsere_198",
+    "text": "פֵּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "tsere",
+    "vowelSound": "pe",
+    "soundId": "pe",
+    "onset": "פּ",
+    "homophoneGroup": "pe",
+    "homophones": [
+      "פֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "p_segol_199",
+    "text": "פֶּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "segol",
+    "vowelSound": "pe",
+    "soundId": "pe",
+    "onset": "פּ",
+    "homophoneGroup": "pe",
+    "homophones": [
+      "פֵּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "p_shuruk_200",
+    "text": "פּוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "shuruk",
+    "vowelSound": "pu",
+    "soundId": "pu",
+    "onset": "פּ",
+    "homophoneGroup": "pu",
+    "homophones": [
+      "פֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "p_kubutz_201",
+    "text": "פֻּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "פּ",
+    "letter": "פּ",
+    "vowel": "kubutz",
+    "vowelSound": "pu",
+    "soundId": "pu",
+    "onset": "פּ",
+    "homophoneGroup": "pu",
+    "homophones": [
+      "פּוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "f_kamatz_202",
+    "text": "פָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "kamatz",
+    "vowelSound": "fa",
+    "soundId": "fa",
+    "onset": "פ",
+    "homophoneGroup": "fa",
+    "homophones": [
+      "פַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "f_patach_203",
+    "text": "פַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "patach",
+    "vowelSound": "fa",
+    "soundId": "fa",
+    "onset": "פ",
+    "homophoneGroup": "fa",
+    "homophones": [
+      "פָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "f_shva_204",
+    "text": "פְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "shva",
+    "vowelSound": "f(ə)",
+    "soundId": "f(ə)",
+    "onset": "פ",
+    "homophoneGroup": "f(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "f_hiriq_205",
+    "text": "פִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "hiriq",
+    "vowelSound": "fi",
+    "soundId": "fi",
+    "onset": "פ",
+    "homophoneGroup": "fi",
+    "homophones": [
+      "פִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "f_hiriq_male_206",
+    "text": "פִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "hiriq_male",
+    "vowelSound": "fi",
+    "soundId": "fi",
+    "onset": "פ",
+    "homophoneGroup": "fi",
+    "homophones": [
+      "פִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "f_holam_207",
+    "text": "פֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "holam",
+    "vowelSound": "fo",
+    "soundId": "fo",
+    "onset": "פ",
+    "homophoneGroup": "fo",
+    "homophones": [
+      "פוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "f_holam_male_208",
+    "text": "פוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "holam_male",
+    "vowelSound": "fo",
+    "soundId": "fo",
+    "onset": "פ",
+    "homophoneGroup": "fo",
+    "homophones": [
+      "פֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "f_tsere_209",
+    "text": "פֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "tsere",
+    "vowelSound": "fe",
+    "soundId": "fe",
+    "onset": "פ",
+    "homophoneGroup": "fe",
+    "homophones": [
+      "פֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "f_segol_210",
+    "text": "פֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "segol",
+    "vowelSound": "fe",
+    "soundId": "fe",
+    "onset": "פ",
+    "homophoneGroup": "fe",
+    "homophones": [
+      "פֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "f_shuruk_211",
+    "text": "פוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "shuruk",
+    "vowelSound": "fu",
+    "soundId": "fu",
+    "onset": "פ",
+    "homophoneGroup": "fu",
+    "homophones": [
+      "פֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "f_kubutz_212",
+    "text": "פֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "פ",
+    "letter": "פ",
+    "vowel": "kubutz",
+    "vowelSound": "fu",
+    "soundId": "fu",
+    "onset": "פ",
+    "homophoneGroup": "fu",
+    "homophones": [
+      "פוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ts_kamatz_213",
+    "text": "צָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "kamatz",
+    "vowelSound": "tsa",
+    "soundId": "tsa",
+    "onset": "צ",
+    "homophoneGroup": "tsa",
+    "homophones": [
+      "צַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "ts_patach_214",
+    "text": "צַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "patach",
+    "vowelSound": "tsa",
+    "soundId": "tsa",
+    "onset": "צ",
+    "homophoneGroup": "tsa",
+    "homophones": [
+      "צָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "ts_shva_215",
+    "text": "צְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "shva",
+    "vowelSound": "ts(ə)",
+    "soundId": "ts(ə)",
+    "onset": "צ",
+    "homophoneGroup": "ts(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "ts_hiriq_216",
+    "text": "צִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "hiriq",
+    "vowelSound": "tsi",
+    "soundId": "tsi",
+    "onset": "צ",
+    "homophoneGroup": "tsi",
+    "homophones": [
+      "צִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "ts_hiriq_male_217",
+    "text": "צִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "hiriq_male",
+    "vowelSound": "tsi",
+    "soundId": "tsi",
+    "onset": "צ",
+    "homophoneGroup": "tsi",
+    "homophones": [
+      "צִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "ts_holam_218",
+    "text": "צֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "holam",
+    "vowelSound": "tso",
+    "soundId": "tso",
+    "onset": "צ",
+    "homophoneGroup": "tso",
+    "homophones": [
+      "צוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "ts_holam_male_219",
+    "text": "צוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "holam_male",
+    "vowelSound": "tso",
+    "soundId": "tso",
+    "onset": "צ",
+    "homophoneGroup": "tso",
+    "homophones": [
+      "צֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "ts_tsere_220",
+    "text": "צֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "tsere",
+    "vowelSound": "tse",
+    "soundId": "tse",
+    "onset": "צ",
+    "homophoneGroup": "tse",
+    "homophones": [
+      "צֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "ts_segol_221",
+    "text": "צֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "segol",
+    "vowelSound": "tse",
+    "soundId": "tse",
+    "onset": "צ",
+    "homophoneGroup": "tse",
+    "homophones": [
+      "צֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "ts_shuruk_222",
+    "text": "צוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "shuruk",
+    "vowelSound": "tsu",
+    "soundId": "tsu",
+    "onset": "צ",
+    "homophoneGroup": "tsu",
+    "homophones": [
+      "צֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ts_kubutz_223",
+    "text": "צֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "צ",
+    "letter": "צ",
+    "vowel": "kubutz",
+    "vowelSound": "tsu",
+    "soundId": "tsu",
+    "onset": "צ",
+    "homophoneGroup": "tsu",
+    "homophones": [
+      "צוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "k_kamatz_224",
+    "text": "קָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "kamatz",
+    "vowelSound": "ka",
+    "soundId": "ka",
+    "onset": "ק",
+    "homophoneGroup": "ka",
+    "homophones": [
+      "כָּ",
+      "כַּ",
+      "קַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "k_patach_225",
+    "text": "קַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "patach",
+    "vowelSound": "ka",
+    "soundId": "ka",
+    "onset": "ק",
+    "homophoneGroup": "ka",
+    "homophones": [
+      "כָּ",
+      "כַּ",
+      "קָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "k_shva_226",
+    "text": "קְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "shva",
+    "vowelSound": "k(ə)",
+    "soundId": "k(ə)",
+    "onset": "ק",
+    "homophoneGroup": "k(ə)",
+    "homophones": [
+      "כְּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "k_hiriq_227",
+    "text": "קִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "hiriq",
+    "vowelSound": "ki",
+    "soundId": "ki",
+    "onset": "ק",
+    "homophoneGroup": "ki",
+    "homophones": [
+      "כִּ",
+      "כִּי",
+      "קִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "k_hiriq_male_228",
+    "text": "קִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "hiriq_male",
+    "vowelSound": "ki",
+    "soundId": "ki",
+    "onset": "ק",
+    "homophoneGroup": "ki",
+    "homophones": [
+      "כִּ",
+      "כִּי",
+      "קִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "k_holam_229",
+    "text": "קֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "holam",
+    "vowelSound": "ko",
+    "soundId": "ko",
+    "onset": "ק",
+    "homophoneGroup": "ko",
+    "homophones": [
+      "כֹּ",
+      "כּוֹ",
+      "קוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "k_holam_male_230",
+    "text": "קוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "holam_male",
+    "vowelSound": "ko",
+    "soundId": "ko",
+    "onset": "ק",
+    "homophoneGroup": "ko",
+    "homophones": [
+      "כֹּ",
+      "כּוֹ",
+      "קֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "k_tsere_231",
+    "text": "קֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "tsere",
+    "vowelSound": "ke",
+    "soundId": "ke",
+    "onset": "ק",
+    "homophoneGroup": "ke",
+    "homophones": [
+      "כֵּ",
+      "כֶּ",
+      "קֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "k_segol_232",
+    "text": "קֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "segol",
+    "vowelSound": "ke",
+    "soundId": "ke",
+    "onset": "ק",
+    "homophoneGroup": "ke",
+    "homophones": [
+      "כֵּ",
+      "כֶּ",
+      "קֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "k_shuruk_233",
+    "text": "קוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "shuruk",
+    "vowelSound": "ku",
+    "soundId": "ku",
+    "onset": "ק",
+    "homophoneGroup": "ku",
+    "homophones": [
+      "כּוּ",
+      "כֻּ",
+      "קֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "k_kubutz_234",
+    "text": "קֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ק",
+    "letter": "ק",
+    "vowel": "kubutz",
+    "vowelSound": "ku",
+    "soundId": "ku",
+    "onset": "ק",
+    "homophoneGroup": "ku",
+    "homophones": [
+      "כּוּ",
+      "כֻּ",
+      "קוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "r_kamatz_235",
+    "text": "רָ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "kamatz",
+    "vowelSound": "ra",
+    "soundId": "ra",
+    "onset": "ר",
+    "homophoneGroup": "ra",
+    "homophones": [
+      "רַ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "r_patach_236",
+    "text": "רַ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "patach",
+    "vowelSound": "ra",
+    "soundId": "ra",
+    "onset": "ר",
+    "homophoneGroup": "ra",
+    "homophones": [
+      "רָ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "r_shva_237",
+    "text": "רְ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "shva",
+    "vowelSound": "r(ə)",
+    "soundId": "r(ə)",
+    "onset": "ר",
+    "homophoneGroup": "r(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "r_hiriq_238",
+    "text": "רִ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "hiriq",
+    "vowelSound": "ri",
+    "soundId": "ri",
+    "onset": "ר",
+    "homophoneGroup": "ri",
+    "homophones": [
+      "רִי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "r_hiriq_male_239",
+    "text": "רִי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "hiriq_male",
+    "vowelSound": "ri",
+    "soundId": "ri",
+    "onset": "ר",
+    "homophoneGroup": "ri",
+    "homophones": [
+      "רִ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "r_holam_240",
+    "text": "רֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "holam",
+    "vowelSound": "ro",
+    "soundId": "ro",
+    "onset": "ר",
+    "homophoneGroup": "ro",
+    "homophones": [
+      "רוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "r_holam_male_241",
+    "text": "רוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "holam_male",
+    "vowelSound": "ro",
+    "soundId": "ro",
+    "onset": "ר",
+    "homophoneGroup": "ro",
+    "homophones": [
+      "רֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "r_tsere_242",
+    "text": "רֵ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "tsere",
+    "vowelSound": "re",
+    "soundId": "re",
+    "onset": "ר",
+    "homophoneGroup": "re",
+    "homophones": [
+      "רֶ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "r_segol_243",
+    "text": "רֶ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "segol",
+    "vowelSound": "re",
+    "soundId": "re",
+    "onset": "ר",
+    "homophoneGroup": "re",
+    "homophones": [
+      "רֵ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "r_shuruk_244",
+    "text": "רוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "shuruk",
+    "vowelSound": "ru",
+    "soundId": "ru",
+    "onset": "ר",
+    "homophoneGroup": "ru",
+    "homophones": [
+      "רֻ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "r_kubutz_245",
+    "text": "רֻ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "ר",
+    "letter": "ר",
+    "vowel": "kubutz",
+    "vowelSound": "ru",
+    "soundId": "ru",
+    "onset": "ר",
+    "homophoneGroup": "ru",
+    "homophones": [
+      "רוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "sh_kamatz_246",
+    "text": "שָׁ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "kamatz",
+    "vowelSound": "sha",
+    "soundId": "sha",
+    "onset": "שׁ",
+    "homophoneGroup": "sha",
+    "homophones": [
+      "שַׁ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "sh_patach_247",
+    "text": "שַׁ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "patach",
+    "vowelSound": "sha",
+    "soundId": "sha",
+    "onset": "שׁ",
+    "homophoneGroup": "sha",
+    "homophones": [
+      "שָׁ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "sh_shva_248",
+    "text": "שְׁ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "shva",
+    "vowelSound": "sh(ə)",
+    "soundId": "sh(ə)",
+    "onset": "שׁ",
+    "homophoneGroup": "sh(ə)",
+    "homophones": [],
+    "difficulty": 0.2
+  },
+  {
+    "id": "sh_hiriq_249",
+    "text": "שִׁ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "hiriq",
+    "vowelSound": "shi",
+    "soundId": "shi",
+    "onset": "שׁ",
+    "homophoneGroup": "shi",
+    "homophones": [
+      "שִׁי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "sh_hiriq_male_250",
+    "text": "שִׁי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "hiriq_male",
+    "vowelSound": "shi",
+    "soundId": "shi",
+    "onset": "שׁ",
+    "homophoneGroup": "shi",
+    "homophones": [
+      "שִׁ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "sh_holam_251",
+    "text": "שֹׁ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "holam",
+    "vowelSound": "sho",
+    "soundId": "sho",
+    "onset": "שׁ",
+    "homophoneGroup": "sho",
+    "homophones": [
+      "שׁוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "sh_holam_male_252",
+    "text": "שׁוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "holam_male",
+    "vowelSound": "sho",
+    "soundId": "sho",
+    "onset": "שׁ",
+    "homophoneGroup": "sho",
+    "homophones": [
+      "שֹׁ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "sh_tsere_253",
+    "text": "שֵׁ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "tsere",
+    "vowelSound": "she",
+    "soundId": "she",
+    "onset": "שׁ",
+    "homophoneGroup": "she",
+    "homophones": [
+      "שֶׁ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "sh_segol_254",
+    "text": "שֶׁ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "segol",
+    "vowelSound": "she",
+    "soundId": "she",
+    "onset": "שׁ",
+    "homophoneGroup": "she",
+    "homophones": [
+      "שֵׁ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "sh_shuruk_255",
+    "text": "שׁוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "shuruk",
+    "vowelSound": "shu",
+    "soundId": "shu",
+    "onset": "שׁ",
+    "homophoneGroup": "shu",
+    "homophones": [
+      "שֻׁ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "sh_kubutz_256",
+    "text": "שֻׁ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "שׁ",
+    "letter": "שׁ",
+    "vowel": "kubutz",
+    "vowelSound": "shu",
+    "soundId": "shu",
+    "onset": "שׁ",
+    "homophoneGroup": "shu",
+    "homophones": [
+      "שׁוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "s_kamatz_257",
+    "text": "שָׂ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "kamatz",
+    "vowelSound": "sa",
+    "soundId": "sa",
+    "onset": "שׂ",
+    "homophoneGroup": "sa",
+    "homophones": [
+      "סָ",
+      "סַ",
+      "שַׂ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "s_patach_258",
+    "text": "שַׂ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "patach",
+    "vowelSound": "sa",
+    "soundId": "sa",
+    "onset": "שׂ",
+    "homophoneGroup": "sa",
+    "homophones": [
+      "סָ",
+      "סַ",
+      "שָׂ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "s_shva_259",
+    "text": "שְׂ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "shva",
+    "vowelSound": "s(ə)",
+    "soundId": "s(ə)",
+    "onset": "שׂ",
+    "homophoneGroup": "s(ə)",
+    "homophones": [
+      "סְ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "s_hiriq_260",
+    "text": "שִׂ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "hiriq",
+    "vowelSound": "si",
+    "soundId": "si",
+    "onset": "שׂ",
+    "homophoneGroup": "si",
+    "homophones": [
+      "סִ",
+      "סִי",
+      "שִׂי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "s_hiriq_male_261",
+    "text": "שִׂי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "hiriq_male",
+    "vowelSound": "si",
+    "soundId": "si",
+    "onset": "שׂ",
+    "homophoneGroup": "si",
+    "homophones": [
+      "סִ",
+      "סִי",
+      "שִׂ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "s_holam_262",
+    "text": "שֹׂ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "holam",
+    "vowelSound": "so",
+    "soundId": "so",
+    "onset": "שׂ",
+    "homophoneGroup": "so",
+    "homophones": [
+      "סֹ",
+      "סוֹ",
+      "שׂוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "s_holam_male_263",
+    "text": "שׂוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "holam_male",
+    "vowelSound": "so",
+    "soundId": "so",
+    "onset": "שׂ",
+    "homophoneGroup": "so",
+    "homophones": [
+      "סֹ",
+      "סוֹ",
+      "שֹׂ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "s_tsere_264",
+    "text": "שֵׂ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "tsere",
+    "vowelSound": "se",
+    "soundId": "se",
+    "onset": "שׂ",
+    "homophoneGroup": "se",
+    "homophones": [
+      "סֵ",
+      "סֶ",
+      "שֶׂ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "s_segol_265",
+    "text": "שֶׂ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "segol",
+    "vowelSound": "se",
+    "soundId": "se",
+    "onset": "שׂ",
+    "homophoneGroup": "se",
+    "homophones": [
+      "סֵ",
+      "סֶ",
+      "שֵׂ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "s_shuruk_266",
+    "text": "שׂוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "shuruk",
+    "vowelSound": "su",
+    "soundId": "su",
+    "onset": "שׂ",
+    "homophoneGroup": "su",
+    "homophones": [
+      "סוּ",
+      "סֻ",
+      "שֻׂ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "s_kubutz_267",
+    "text": "שֻׂ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "שׂ",
+    "letter": "שׂ",
+    "vowel": "kubutz",
+    "vowelSound": "su",
+    "soundId": "su",
+    "onset": "שׂ",
+    "homophoneGroup": "su",
+    "homophones": [
+      "סוּ",
+      "סֻ",
+      "שׂוּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "t_kamatz_268",
+    "text": "תָּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "kamatz",
+    "vowelSound": "ta",
+    "soundId": "ta",
+    "onset": "תּ",
+    "homophoneGroup": "ta",
+    "homophones": [
+      "טָ",
+      "טַ",
+      "תַּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "t_patach_269",
+    "text": "תַּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "patach",
+    "vowelSound": "ta",
+    "soundId": "ta",
+    "onset": "תּ",
+    "homophoneGroup": "ta",
+    "homophones": [
+      "טָ",
+      "טַ",
+      "תָּ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "t_shva_270",
+    "text": "תְּ",
+    "level": 1,
+    "stage": 1,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "shva",
+    "vowelSound": "t(ə)",
+    "soundId": "t(ə)",
+    "onset": "תּ",
+    "homophoneGroup": "t(ə)",
+    "homophones": [
+      "טְ"
+    ],
+    "difficulty": 0.2
+  },
+  {
+    "id": "t_hiriq_271",
+    "text": "תִּ",
+    "level": 2,
+    "stage": 2,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "hiriq",
+    "vowelSound": "ti",
+    "soundId": "ti",
+    "onset": "תּ",
+    "homophoneGroup": "ti",
+    "homophones": [
+      "טִ",
+      "טִי",
+      "תִּי"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "t_hiriq_male_272",
+    "text": "תִּי",
+    "level": 2,
+    "stage": 2,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "hiriq_male",
+    "vowelSound": "ti",
+    "soundId": "ti",
+    "onset": "תּ",
+    "homophoneGroup": "ti",
+    "homophones": [
+      "טִ",
+      "טִי",
+      "תִּ"
+    ],
+    "difficulty": 0.4
+  },
+  {
+    "id": "t_holam_273",
+    "text": "תֹּ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "holam",
+    "vowelSound": "to",
+    "soundId": "to",
+    "onset": "תּ",
+    "homophoneGroup": "to",
+    "homophones": [
+      "טֹ",
+      "טוֹ",
+      "תּוֹ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "t_holam_male_274",
+    "text": "תּוֹ",
+    "level": 3,
+    "stage": 3,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "holam_male",
+    "vowelSound": "to",
+    "soundId": "to",
+    "onset": "תּ",
+    "homophoneGroup": "to",
+    "homophones": [
+      "טֹ",
+      "טוֹ",
+      "תֹּ"
+    ],
+    "difficulty": 0.6
+  },
+  {
+    "id": "t_tsere_275",
+    "text": "תֵּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "tsere",
+    "vowelSound": "te",
+    "soundId": "te",
+    "onset": "תּ",
+    "homophoneGroup": "te",
+    "homophones": [
+      "טֵ",
+      "טֶ",
+      "תֶּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "t_segol_276",
+    "text": "תֶּ",
+    "level": 4,
+    "stage": 4,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "segol",
+    "vowelSound": "te",
+    "soundId": "te",
+    "onset": "תּ",
+    "homophoneGroup": "te",
+    "homophones": [
+      "טֵ",
+      "טֶ",
+      "תֵּ"
+    ],
+    "difficulty": 0.8
+  },
+  {
+    "id": "t_shuruk_277",
+    "text": "תּוּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "shuruk",
+    "vowelSound": "tu",
+    "soundId": "tu",
+    "onset": "תּ",
+    "homophoneGroup": "tu",
+    "homophones": [
+      "טוּ",
+      "טֻ",
+      "תֻּ"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "t_kubutz_278",
+    "text": "תֻּ",
+    "level": 5,
+    "stage": 5,
+    "consonant": "תּ",
+    "letter": "תּ",
+    "vowel": "kubutz",
+    "vowelSound": "tu",
+    "soundId": "tu",
+    "onset": "תּ",
+    "homophoneGroup": "tu",
+    "homophones": [
+      "טוּ",
+      "טֻ",
+      "תּוּ"
+    ],
+    "difficulty": 1
+  }
+]

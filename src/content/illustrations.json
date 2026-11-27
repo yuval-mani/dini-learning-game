@@ -1,0 +1,1991 @@
+[
+  {
+    "id": "aba",
+    "word": "אַבָּא",
+    "plain": "אבא",
+    "emoji": "👨",
+    "level": 1,
+    "art": "a smiling father",
+    "file": "/assets/words/aba.png"
+  },
+  {
+    "id": "ima",
+    "word": "אַמָּא",
+    "plain": "אמא",
+    "emoji": "👩",
+    "level": 1,
+    "art": "a smiling mother",
+    "file": "/assets/words/ima.png"
+  },
+  {
+    "id": "saba",
+    "word": "סַבָּא",
+    "plain": "סבא",
+    "emoji": "👴",
+    "level": 1,
+    "art": "a kind grandfather",
+    "file": "/assets/words/saba.png"
+  },
+  {
+    "id": "ach",
+    "word": "אָח",
+    "plain": "אח",
+    "emoji": "👦",
+    "level": 1,
+    "art": "a boy, a brother",
+    "file": "/assets/words/ach.png"
+  },
+  {
+    "id": "bat",
+    "word": "בַּת",
+    "plain": "בת",
+    "emoji": "👧",
+    "level": 1,
+    "art": "a girl, a daughter",
+    "file": "/assets/words/bat.png"
+  },
+  {
+    "id": "yad",
+    "word": "יָד",
+    "plain": "יד",
+    "emoji": "✋",
+    "level": 1,
+    "art": "an open hand",
+    "file": "/assets/words/yad.png"
+  },
+  {
+    "id": "af",
+    "word": "אַף",
+    "plain": "אף",
+    "emoji": "👃",
+    "level": 1,
+    "art": "a nose",
+    "file": "/assets/words/af.png"
+  },
+  {
+    "id": "pe",
+    "word": "פֶּה",
+    "plain": "פה",
+    "emoji": "👄",
+    "level": 1,
+    "art": "a smiling mouth",
+    "file": "/assets/words/pe.png"
+  },
+  {
+    "id": "kaf",
+    "word": "כַּף",
+    "plain": "כף",
+    "emoji": "🥄",
+    "level": 1,
+    "art": "a spoon",
+    "file": "/assets/words/kaf.png"
+  },
+  {
+    "id": "yam",
+    "word": "יָם",
+    "plain": "ים",
+    "emoji": "🌊",
+    "level": 1,
+    "art": "a blue sea",
+    "file": "/assets/words/yam.png"
+  },
+  {
+    "id": "har",
+    "word": "הַר",
+    "plain": "הר",
+    "emoji": "⛰️",
+    "level": 1,
+    "art": "a green mountain",
+    "file": "/assets/words/har.png"
+  },
+  {
+    "id": "gan",
+    "word": "גַּן",
+    "plain": "גן",
+    "emoji": "🌷",
+    "level": 1,
+    "art": "a small flower garden",
+    "file": "/assets/words/gan.png"
+  },
+  {
+    "id": "gag",
+    "word": "גַּג",
+    "plain": "גג",
+    "emoji": "🏘️",
+    "level": 1,
+    "art": "a house roof",
+    "file": "/assets/words/gag.png"
+  },
+  {
+    "id": "dag",
+    "word": "דָּג",
+    "plain": "דג",
+    "emoji": "🐟",
+    "level": 1,
+    "art": "a friendly fish",
+    "file": "/assets/words/dag.png"
+  },
+  {
+    "id": "para",
+    "word": "פָּרָה",
+    "plain": "פרה",
+    "emoji": "🐄",
+    "level": 1,
+    "art": "a spotted cow",
+    "file": "/assets/words/para.png"
+  },
+  {
+    "id": "gamal",
+    "word": "גָּמָל",
+    "plain": "גמל",
+    "emoji": "🐫",
+    "level": 1,
+    "art": "a camel",
+    "file": "/assets/words/gamal.png"
+  },
+  {
+    "id": "tzav",
+    "word": "צָב",
+    "plain": "צב",
+    "emoji": "🐢",
+    "level": 1,
+    "art": "a turtle",
+    "file": "/assets/words/tzav.png"
+  },
+  {
+    "id": "chalav",
+    "word": "חָלָב",
+    "plain": "חלב",
+    "emoji": "🥛",
+    "level": 1,
+    "art": "a glass of milk",
+    "file": "/assets/words/chalav.png"
+  },
+  {
+    "id": "marak",
+    "word": "מָרָק",
+    "plain": "מרק",
+    "emoji": "🍲",
+    "level": 1,
+    "art": "a bowl of soup",
+    "file": "/assets/words/marak.png"
+  },
+  {
+    "id": "salat",
+    "word": "סָלָט",
+    "plain": "סלט",
+    "emoji": "🥗",
+    "level": 1,
+    "art": "a bowl of salad",
+    "file": "/assets/words/salat.png"
+  },
+  {
+    "id": "chala",
+    "word": "חַלָּה",
+    "plain": "חלה",
+    "emoji": "🍞",
+    "level": 1,
+    "art": "a braided challah",
+    "file": "/assets/words/chala.png"
+  },
+  {
+    "id": "basar",
+    "word": "בָּשָׂר",
+    "plain": "בשר",
+    "emoji": "🥩",
+    "level": 1,
+    "art": "a piece of meat on a plate",
+    "file": "/assets/words/basar.png"
+  },
+  {
+    "id": "daf",
+    "word": "דַּף",
+    "plain": "דף",
+    "emoji": "📄",
+    "level": 1,
+    "art": "a sheet of paper",
+    "file": "/assets/words/daf.png"
+  },
+  {
+    "id": "pach",
+    "word": "פַּח",
+    "plain": "פח",
+    "emoji": "🗑️",
+    "level": 1,
+    "art": "a small trash bin",
+    "file": "/assets/words/pach.png"
+  },
+  {
+    "id": "kelev",
+    "word": "כֶּלֶב",
+    "plain": "כלב",
+    "emoji": "🐶",
+    "level": 1,
+    "art": "a friendly dog",
+    "file": "/assets/words/kelev.png"
+  },
+  {
+    "id": "lechem",
+    "word": "לֶחֶם",
+    "plain": "לחם",
+    "emoji": "🥖",
+    "level": 1,
+    "art": "a loaf of bread",
+    "file": "/assets/words/lechem.png"
+  },
+  {
+    "id": "gever",
+    "word": "גֶּבֶר",
+    "plain": "גבר",
+    "emoji": "🧑",
+    "level": 1,
+    "art": "a man",
+    "file": "/assets/words/gever.png"
+  },
+  {
+    "id": "melech",
+    "word": "מֶלֶךְ",
+    "plain": "מלך",
+    "emoji": "👑",
+    "level": 1,
+    "art": "a simple crown for a king",
+    "file": "/assets/words/melech.png"
+  },
+  {
+    "id": "degel",
+    "word": "דֶּגֶל",
+    "plain": "דגל",
+    "emoji": "🚩",
+    "level": 2,
+    "art": "a flag",
+    "file": "/assets/words/degel.png"
+  },
+  {
+    "id": "ben",
+    "word": "בֵּן",
+    "plain": "בן",
+    "emoji": "🧒",
+    "level": 2,
+    "art": "a child, a son",
+    "file": "/assets/words/ben.png"
+  },
+  {
+    "id": "dov",
+    "word": "דֹּב",
+    "plain": "דב",
+    "emoji": "🐻‍❄️",
+    "level": 2,
+    "art": "a round bear",
+    "file": "/assets/words/dov.png"
+  },
+  {
+    "id": "sus",
+    "word": "סוּס",
+    "plain": "סוס",
+    "emoji": "🐴",
+    "level": 2,
+    "art": "a horse",
+    "file": "/assets/words/sus.png"
+  },
+  {
+    "id": "lev",
+    "word": "לֵב",
+    "plain": "לב",
+    "emoji": "❤️",
+    "level": 2,
+    "art": "a heart",
+    "file": "/assets/words/lev.png"
+  },
+  {
+    "id": "etz",
+    "word": "עֵץ",
+    "plain": "עץ",
+    "emoji": "🌳",
+    "level": 2,
+    "art": "a leafy tree",
+    "file": "/assets/words/etz.png"
+  },
+  {
+    "id": "or",
+    "word": "אוֹר",
+    "plain": "אור",
+    "emoji": "✨",
+    "level": 2,
+    "art": "a glowing light",
+    "file": "/assets/words/or.png"
+  },
+  {
+    "id": "kos",
+    "word": "כּוֹס",
+    "plain": "כוס",
+    "emoji": "🍵",
+    "level": 2,
+    "art": "a drinking cup",
+    "file": "/assets/words/kos.png"
+  },
+  {
+    "id": "tut",
+    "word": "תּוּת",
+    "plain": "תות",
+    "emoji": "🍓",
+    "level": 2,
+    "art": "a strawberry",
+    "file": "/assets/words/tut.png"
+  },
+  {
+    "id": "pil",
+    "word": "פִּיל",
+    "plain": "פיל",
+    "emoji": "🐘",
+    "level": 2,
+    "art": "an elephant",
+    "file": "/assets/words/pil.png"
+  },
+  {
+    "id": "dod",
+    "word": "דּוֹד",
+    "plain": "דוד",
+    "emoji": "🧔",
+    "level": 2,
+    "art": "an uncle waving",
+    "file": "/assets/words/dod.png"
+  },
+  {
+    "id": "doda",
+    "word": "דּוֹדָה",
+    "plain": "דודה",
+    "emoji": "🧕",
+    "level": 2,
+    "art": "an aunt smiling",
+    "file": "/assets/words/doda.png"
+  },
+  {
+    "id": "bayit",
+    "word": "בַּיִת",
+    "plain": "בית",
+    "emoji": "🏡",
+    "level": 2,
+    "art": "a small house",
+    "file": "/assets/words/bayit.png"
+  },
+  {
+    "id": "mayim",
+    "word": "מַיִם",
+    "plain": "מים",
+    "emoji": "💧",
+    "level": 2,
+    "art": "a drop of water",
+    "file": "/assets/words/mayim.png"
+  },
+  {
+    "id": "kadur",
+    "word": "כַּדּוּר",
+    "plain": "כדור",
+    "emoji": "⚽",
+    "level": 2,
+    "art": "a ball",
+    "file": "/assets/words/kadur.png"
+  },
+  {
+    "id": "balon",
+    "word": "בַּלּוֹן",
+    "plain": "בלון",
+    "emoji": "🎈",
+    "level": 2,
+    "art": "a red balloon",
+    "file": "/assets/words/balon.png"
+  },
+  {
+    "id": "chatul",
+    "word": "חָתוּל",
+    "plain": "חתול",
+    "emoji": "🐱",
+    "level": 2,
+    "art": "a cat",
+    "file": "/assets/words/chatul.png"
+  },
+  {
+    "id": "sefer",
+    "word": "סֵפֶר",
+    "plain": "ספר",
+    "emoji": "📖",
+    "level": 2,
+    "art": "an open book",
+    "file": "/assets/words/sefer.png"
+  },
+  {
+    "id": "regel",
+    "word": "רֶגֶל",
+    "plain": "רגל",
+    "emoji": "🦶",
+    "level": 2,
+    "art": "a foot",
+    "file": "/assets/words/regel.png"
+  },
+  {
+    "id": "beten",
+    "word": "בֶּטֶן",
+    "plain": "בטן",
+    "emoji": "🔶",
+    "level": 2,
+    "art": "a child holding a round tummy, no other focus",
+    "file": "/assets/words/beten.png"
+  },
+  {
+    "id": "delet",
+    "word": "דֶּלֶת",
+    "plain": "דלת",
+    "emoji": "🚪",
+    "level": 2,
+    "art": "a door",
+    "file": "/assets/words/delet.png"
+  },
+  {
+    "id": "gezer",
+    "word": "גֶּזֶר",
+    "plain": "גזר",
+    "emoji": "🥕",
+    "level": 2,
+    "art": "a carrot",
+    "file": "/assets/words/gezer.png"
+  },
+  {
+    "id": "beitza",
+    "word": "בֵּיצָה",
+    "plain": "ביצה",
+    "emoji": "🥚",
+    "level": 2,
+    "art": "an egg",
+    "file": "/assets/words/beitza.png"
+  },
+  {
+    "id": "pita",
+    "word": "פִּיתָה",
+    "plain": "פיתה",
+    "emoji": "🫓",
+    "level": 2,
+    "art": "a pita bread",
+    "file": "/assets/words/pita.png"
+  },
+  {
+    "id": "mitz",
+    "word": "מֵיץ",
+    "plain": "מיץ",
+    "emoji": "🧃",
+    "level": 2,
+    "art": "a cup of juice",
+    "file": "/assets/words/mitz.png"
+  },
+  {
+    "id": "rosh",
+    "word": "רֹאשׁ",
+    "plain": "ראש",
+    "emoji": "🗣️",
+    "level": 2,
+    "art": "a head in profile",
+    "file": "/assets/words/rosh.png"
+  },
+  {
+    "id": "shen",
+    "word": "שֵׁן",
+    "plain": "שן",
+    "emoji": "🦷",
+    "level": 2,
+    "art": "a tooth",
+    "file": "/assets/words/shen.png"
+  },
+  {
+    "id": "ozen",
+    "word": "אֹזֶן",
+    "plain": "אזן",
+    "emoji": "👂",
+    "level": 2,
+    "art": "an ear",
+    "file": "/assets/words/ozen.png"
+  },
+  {
+    "id": "kise",
+    "word": "כִּסֵּא",
+    "plain": "כסא",
+    "emoji": "💺",
+    "level": 2,
+    "art": "a chair",
+    "file": "/assets/words/kise.png"
+  },
+  {
+    "id": "mita",
+    "word": "מִטָּה",
+    "plain": "מטה",
+    "emoji": "🛏️",
+    "level": 2,
+    "art": "a bed",
+    "file": "/assets/words/mita.png"
+  },
+  {
+    "id": "sir",
+    "word": "סִיר",
+    "plain": "סיר",
+    "emoji": "🥘",
+    "level": 2,
+    "art": "a cooking pot",
+    "file": "/assets/words/sir.png"
+  },
+  {
+    "id": "tzipor",
+    "word": "צִפּוֹר",
+    "plain": "צפור",
+    "emoji": "🐦",
+    "level": 3,
+    "art": "a small bird",
+    "file": "/assets/words/tzipor.png"
+  },
+  {
+    "id": "kof",
+    "word": "קוֹף",
+    "plain": "קוף",
+    "emoji": "🐵",
+    "level": 3,
+    "art": "a monkey",
+    "file": "/assets/words/kof.png"
+  },
+  {
+    "id": "arnav",
+    "word": "אַרְנָב",
+    "plain": "ארנב",
+    "emoji": "🐰",
+    "level": 3,
+    "art": "a rabbit",
+    "file": "/assets/words/arnav.png"
+  },
+  {
+    "id": "parpar",
+    "word": "פַּרְפַּר",
+    "plain": "פרפר",
+    "emoji": "🦋",
+    "level": 3,
+    "art": "a butterfly",
+    "file": "/assets/words/parpar.png"
+  },
+  {
+    "id": "nemala",
+    "word": "נְמָלָה",
+    "plain": "נמלה",
+    "emoji": "🐜",
+    "level": 3,
+    "art": "an ant",
+    "file": "/assets/words/nemala.png"
+  },
+  {
+    "id": "dvora",
+    "word": "דְּבוֹרָה",
+    "plain": "דבורה",
+    "emoji": "🐝",
+    "level": 3,
+    "art": "a bee",
+    "file": "/assets/words/dvora.png"
+  },
+  {
+    "id": "barvaz",
+    "word": "בַּרְוָז",
+    "plain": "ברוז",
+    "emoji": "🦆",
+    "level": 3,
+    "art": "a duck",
+    "file": "/assets/words/barvaz.png"
+  },
+  {
+    "id": "ez",
+    "word": "עֵז",
+    "plain": "עז",
+    "emoji": "🐐",
+    "level": 3,
+    "art": "a goat",
+    "file": "/assets/words/ez.png"
+  },
+  {
+    "id": "tarnegol",
+    "word": "תַּרְנְגוֹל",
+    "plain": "תרנגול",
+    "emoji": "🐓",
+    "level": 3,
+    "art": "a rooster",
+    "file": "/assets/words/tarnegol.png"
+  },
+  {
+    "id": "savta",
+    "word": "סַבְתָּא",
+    "plain": "סבתא",
+    "emoji": "👵",
+    "level": 3,
+    "art": "a grandmother",
+    "file": "/assets/words/savta.png"
+  },
+  {
+    "id": "tinok",
+    "word": "תִּינוֹק",
+    "plain": "תינוק",
+    "emoji": "👶",
+    "level": 3,
+    "art": "a baby",
+    "file": "/assets/words/tinok.png"
+  },
+  {
+    "id": "achot",
+    "word": "אָחוֹת",
+    "plain": "אחות",
+    "emoji": "👩‍🦱",
+    "level": 3,
+    "art": "a sister",
+    "file": "/assets/words/achot.png"
+  },
+  {
+    "id": "chalon",
+    "word": "חַלּוֹן",
+    "plain": "חלון",
+    "emoji": "🪟",
+    "level": 3,
+    "art": "a window",
+    "file": "/assets/words/chalon.png"
+  },
+  {
+    "id": "shulchan",
+    "word": "שֻׁלְחָן",
+    "plain": "שלחן",
+    "emoji": "🪵",
+    "level": 3,
+    "art": "a wooden table",
+    "file": "/assets/words/shulchan.png"
+  },
+  {
+    "id": "mafteach",
+    "word": "מַפְתֵּחַ",
+    "plain": "מפתח",
+    "emoji": "🔑",
+    "level": 3,
+    "art": "a key",
+    "file": "/assets/words/mafteach.png"
+  },
+  {
+    "id": "shaon",
+    "word": "שָׁעוֹן",
+    "plain": "שעון",
+    "emoji": "⏰",
+    "level": 3,
+    "art": "a clock",
+    "file": "/assets/words/shaon.png"
+  },
+  {
+    "id": "karit",
+    "word": "כַּרִּית",
+    "plain": "כרית",
+    "emoji": "🤍",
+    "level": 3,
+    "art": "a soft pillow",
+    "file": "/assets/words/karit.png"
+  },
+  {
+    "id": "smicha",
+    "word": "שְׂמִיכָה",
+    "plain": "שמיכה",
+    "emoji": "🧶",
+    "level": 3,
+    "art": "a folded blanket",
+    "file": "/assets/words/smicha.png"
+  },
+  {
+    "id": "bakbuk",
+    "word": "בַּקְבּוּק",
+    "plain": "בקבוק",
+    "emoji": "🍼",
+    "level": 3,
+    "art": "a bottle",
+    "file": "/assets/words/bakbuk.png"
+  },
+  {
+    "id": "shemesh",
+    "word": "שֶׁמֶשׁ",
+    "plain": "שמש",
+    "emoji": "☀️",
+    "level": 3,
+    "art": "a warm sun",
+    "file": "/assets/words/shemesh.png"
+  },
+  {
+    "id": "yareach",
+    "word": "יָרֵחַ",
+    "plain": "ירח",
+    "emoji": "🌙",
+    "level": 3,
+    "art": "a crescent moon",
+    "file": "/assets/words/yareach.png"
+  },
+  {
+    "id": "kochav",
+    "word": "כּוֹכָב",
+    "plain": "כוכב",
+    "emoji": "⭐",
+    "level": 3,
+    "art": "a star",
+    "file": "/assets/words/kochav.png"
+  },
+  {
+    "id": "anan",
+    "word": "עָנָן",
+    "plain": "ענן",
+    "emoji": "☁️",
+    "level": 3,
+    "art": "a cloud",
+    "file": "/assets/words/anan.png"
+  },
+  {
+    "id": "geshem",
+    "word": "גֶּשֶׁם",
+    "plain": "גשם",
+    "emoji": "🌧️",
+    "level": 3,
+    "art": "rain falling",
+    "file": "/assets/words/geshem.png"
+  },
+  {
+    "id": "perach",
+    "word": "פֶּרַח",
+    "plain": "פרח",
+    "emoji": "🌸",
+    "level": 3,
+    "art": "a flower",
+    "file": "/assets/words/perach.png"
+  },
+  {
+    "id": "deshe",
+    "word": "דֶּשֶׁא",
+    "plain": "דשא",
+    "emoji": "🌱",
+    "level": 3,
+    "art": "green grass",
+    "file": "/assets/words/deshe.png"
+  },
+  {
+    "id": "ruach",
+    "word": "רוּחַ",
+    "plain": "רוח",
+    "emoji": "💨",
+    "level": 3,
+    "art": "a puff of wind",
+    "file": "/assets/words/ruach.png"
+  },
+  {
+    "id": "nahar",
+    "word": "נָהָר",
+    "plain": "נהר",
+    "emoji": "🏞️",
+    "level": 3,
+    "art": "a river",
+    "file": "/assets/words/nahar.png"
+  },
+  {
+    "id": "uga",
+    "word": "עוּגָה",
+    "plain": "עוגה",
+    "emoji": "🎂",
+    "level": 3,
+    "art": "a birthday cake",
+    "file": "/assets/words/uga.png"
+  },
+  {
+    "id": "glida",
+    "word": "גְּלִידָה",
+    "plain": "גלידה",
+    "emoji": "🍦",
+    "level": 3,
+    "art": "a scoop of ice cream",
+    "file": "/assets/words/glida.png"
+  },
+  {
+    "id": "tapuach",
+    "word": "תַּפּוּחַ",
+    "plain": "תפוח",
+    "emoji": "🍎",
+    "level": 3,
+    "art": "a red apple",
+    "file": "/assets/words/tapuach.png"
+  },
+  {
+    "id": "banana",
+    "word": "בָּנָנָה",
+    "plain": "בננה",
+    "emoji": "🍌",
+    "level": 3,
+    "art": "a banana",
+    "file": "/assets/words/banana.png"
+  },
+  {
+    "id": "gvina",
+    "word": "גְּבִינָה",
+    "plain": "גבינה",
+    "emoji": "🧀",
+    "level": 3,
+    "art": "a wedge of cheese",
+    "file": "/assets/words/gvina.png"
+  },
+  {
+    "id": "dvash",
+    "word": "דְּבַשׁ",
+    "plain": "דבש",
+    "emoji": "🍯",
+    "level": 3,
+    "art": "a jar of honey",
+    "file": "/assets/words/dvash.png"
+  },
+  {
+    "id": "iparon",
+    "word": "עִפָּרוֹן",
+    "plain": "עפרון",
+    "emoji": "✏️",
+    "level": 3,
+    "art": "a pencil",
+    "file": "/assets/words/iparon.png"
+  },
+  {
+    "id": "machberet",
+    "word": "מַחְבֶּרֶת",
+    "plain": "מחברת",
+    "emoji": "📓",
+    "level": 4,
+    "art": "a notebook",
+    "file": "/assets/words/machberet.png"
+  },
+  {
+    "id": "yalkut",
+    "word": "יַלְקוּט",
+    "plain": "ילקוט",
+    "emoji": "🎒",
+    "level": 4,
+    "art": "a school bag",
+    "file": "/assets/words/yalkut.png"
+  },
+  {
+    "id": "mora",
+    "word": "מוֹרָה",
+    "plain": "מורה",
+    "emoji": "👩‍🏫",
+    "level": 4,
+    "art": "a teacher",
+    "file": "/assets/words/mora.png"
+  },
+  {
+    "id": "more",
+    "word": "מוֹרֶה",
+    "plain": "מורה",
+    "emoji": "👨‍🏫",
+    "level": 4,
+    "art": "a teacher",
+    "file": "/assets/words/more.png"
+  },
+  {
+    "id": "kita",
+    "word": "כִּתָּה",
+    "plain": "כתה",
+    "emoji": "🏫",
+    "level": 4,
+    "art": "a classroom",
+    "file": "/assets/words/kita.png"
+  },
+  {
+    "id": "luach",
+    "word": "לוּחַ",
+    "plain": "לוח",
+    "emoji": "🟩",
+    "level": 4,
+    "art": "a classroom board",
+    "file": "/assets/words/luach.png"
+  },
+  {
+    "id": "tzeva",
+    "word": "צֶבַע",
+    "plain": "צבע",
+    "emoji": "🎨",
+    "level": 4,
+    "art": "paints and a brush",
+    "file": "/assets/words/tzeva.png"
+  },
+  {
+    "id": "devek",
+    "word": "דֶּבֶק",
+    "plain": "דבק",
+    "emoji": "🧴",
+    "level": 4,
+    "art": "a glue bottle",
+    "file": "/assets/words/devek.png"
+  },
+  {
+    "id": "niyar",
+    "word": "נְיָר",
+    "plain": "ניר",
+    "emoji": "📃",
+    "level": 4,
+    "art": "a piece of paper",
+    "file": "/assets/words/niyar.png"
+  },
+  {
+    "id": "tik",
+    "word": "תִּיק",
+    "plain": "תיק",
+    "emoji": "👜",
+    "level": 4,
+    "art": "a satchel",
+    "file": "/assets/words/tik.png"
+  },
+  {
+    "id": "madbeka",
+    "word": "מַדְבֵּקָה",
+    "plain": "מדבקה",
+    "emoji": "🏷️",
+    "level": 4,
+    "art": "a sticker",
+    "file": "/assets/words/madbeka.png"
+  },
+  {
+    "id": "mechonit",
+    "word": "מְכוֹנִית",
+    "plain": "מכונית",
+    "emoji": "🚗",
+    "level": 4,
+    "art": "a car",
+    "file": "/assets/words/mechonit.png"
+  },
+  {
+    "id": "otobus",
+    "word": "אוֹטוֹבּוּס",
+    "plain": "אוטובוס",
+    "emoji": "🚌",
+    "level": 4,
+    "art": "a bus",
+    "file": "/assets/words/otobus.png"
+  },
+  {
+    "id": "matos",
+    "word": "מָטוֹס",
+    "plain": "מטוס",
+    "emoji": "✈️",
+    "level": 4,
+    "art": "an airplane",
+    "file": "/assets/words/matos.png"
+  },
+  {
+    "id": "rakevet",
+    "word": "רַכֶּבֶת",
+    "plain": "רכבת",
+    "emoji": "🚂",
+    "level": 4,
+    "art": "a train",
+    "file": "/assets/words/rakevet.png"
+  },
+  {
+    "id": "ofanayim",
+    "word": "אוֹפַנַּיִם",
+    "plain": "אופנים",
+    "emoji": "🚲",
+    "level": 4,
+    "art": "a bicycle",
+    "file": "/assets/words/ofanayim.png"
+  },
+  {
+    "id": "sira",
+    "word": "סִירָה",
+    "plain": "סירה",
+    "emoji": "⛵",
+    "level": 4,
+    "art": "a sailboat",
+    "file": "/assets/words/sira.png"
+  },
+  {
+    "id": "kova",
+    "word": "כּוֹבַע",
+    "plain": "כובע",
+    "emoji": "🧢",
+    "level": 4,
+    "art": "a cap",
+    "file": "/assets/words/kova.png"
+  },
+  {
+    "id": "chultza",
+    "word": "חוּלְצָה",
+    "plain": "חולצה",
+    "emoji": "👕",
+    "level": 4,
+    "art": "a t-shirt",
+    "file": "/assets/words/chultza.png"
+  },
+  {
+    "id": "simla",
+    "word": "שִׂמְלָה",
+    "plain": "שמלה",
+    "emoji": "👗",
+    "level": 4,
+    "art": "a dress",
+    "file": "/assets/words/simla.png"
+  },
+  {
+    "id": "meil",
+    "word": "מְעִיל",
+    "plain": "מעיל",
+    "emoji": "🧥",
+    "level": 4,
+    "art": "a coat",
+    "file": "/assets/words/meil.png"
+  },
+  {
+    "id": "gerev",
+    "word": "גֶּרֶב",
+    "plain": "גרב",
+    "emoji": "🧦",
+    "level": 4,
+    "art": "a sock",
+    "file": "/assets/words/gerev.png"
+  },
+  {
+    "id": "naalayim",
+    "word": "נַעֲלַיִם",
+    "plain": "נעלים",
+    "emoji": "👟",
+    "level": 5,
+    "art": "a pair of shoes",
+    "file": "/assets/words/naalayim.png"
+  },
+  {
+    "id": "michnasayim",
+    "word": "מִכְנָסַיִם",
+    "plain": "מכנסים",
+    "emoji": "👖",
+    "level": 5,
+    "art": "a pair of pants",
+    "file": "/assets/words/michnasayim.png"
+  },
+  {
+    "id": "tzaiif",
+    "word": "צָעִיף",
+    "plain": "צעיף",
+    "emoji": "🧣",
+    "level": 5,
+    "art": "a scarf",
+    "file": "/assets/words/tzaiif.png"
+  },
+  {
+    "id": "chagora",
+    "word": "חֲגוֹרָה",
+    "plain": "חגורה",
+    "emoji": "🎗️",
+    "level": 5,
+    "art": "a belt",
+    "file": "/assets/words/chagora.png"
+  },
+  {
+    "id": "buba",
+    "word": "בּוּבָה",
+    "plain": "בובה",
+    "emoji": "🧸",
+    "level": 4,
+    "art": "a doll",
+    "file": "/assets/words/buba.png"
+  },
+  {
+    "id": "tof",
+    "word": "תֹּף",
+    "plain": "תף",
+    "emoji": "🥁",
+    "level": 4,
+    "art": "a drum",
+    "file": "/assets/words/tof.png"
+  },
+  {
+    "id": "paamon",
+    "word": "פַּעֲמוֹן",
+    "plain": "פעמון",
+    "emoji": "🔔",
+    "level": 5,
+    "art": "a bell",
+    "file": "/assets/words/paamon.png"
+  },
+  {
+    "id": "nadneda",
+    "word": "נַדְנֵדָה",
+    "plain": "נדנדה",
+    "emoji": "🪢",
+    "level": 5,
+    "art": "a swing",
+    "file": "/assets/words/nadneda.png"
+  },
+  {
+    "id": "maglesha",
+    "word": "מַגְלֵשָׁה",
+    "plain": "מגלשה",
+    "emoji": "🛝",
+    "level": 5,
+    "art": "a playground slide",
+    "file": "/assets/words/maglesha.png"
+  },
+  {
+    "id": "ohel",
+    "word": "אֹהֶל",
+    "plain": "אהל",
+    "emoji": "⛺",
+    "level": 4,
+    "art": "a tent",
+    "file": "/assets/words/ohel.png"
+  },
+  {
+    "id": "mishpacha",
+    "word": "מִשְׁפָּחָה",
+    "plain": "משפחה",
+    "emoji": "👨‍👩‍👧",
+    "level": 4,
+    "art": "a family together",
+    "file": "/assets/words/mishpacha.png"
+  },
+  {
+    "id": "ratz",
+    "word": "רָץ",
+    "plain": "רץ",
+    "emoji": "🏃",
+    "level": 4,
+    "art": "a child running",
+    "file": "/assets/words/ratz.png"
+  },
+  {
+    "id": "yoshev",
+    "word": "יוֹשֵׁב",
+    "plain": "יושב",
+    "emoji": "🧘",
+    "level": 4,
+    "art": "a child sitting",
+    "file": "/assets/words/yoshev.png"
+  },
+  {
+    "id": "ochel",
+    "word": "אוֹכֵל",
+    "plain": "אוכל",
+    "emoji": "😋",
+    "level": 4,
+    "art": "a child eating",
+    "file": "/assets/words/ochel.png"
+  },
+  {
+    "id": "shote",
+    "word": "שׁוֹתֶה",
+    "plain": "שותה",
+    "emoji": "🥤",
+    "level": 4,
+    "art": "a child drinking",
+    "file": "/assets/words/shote.png"
+  },
+  {
+    "id": "yashen",
+    "word": "יָשֵׁן",
+    "plain": "ישן",
+    "emoji": "😴",
+    "level": 4,
+    "art": "a child sleeping",
+    "file": "/assets/words/yashen.png"
+  },
+  {
+    "id": "kofetz",
+    "word": "קוֹפֵץ",
+    "plain": "קופץ",
+    "emoji": "🤸",
+    "level": 4,
+    "art": "a child jumping",
+    "file": "/assets/words/kofetz.png"
+  },
+  {
+    "id": "roked",
+    "word": "רוֹקֵד",
+    "plain": "רוקד",
+    "emoji": "💃",
+    "level": 4,
+    "art": "a child dancing",
+    "file": "/assets/words/roked.png"
+  },
+  {
+    "id": "tzochek",
+    "word": "צוֹחֵק",
+    "plain": "צוחק",
+    "emoji": "😄",
+    "level": 4,
+    "art": "a child laughing",
+    "file": "/assets/words/tzochek.png"
+  },
+  {
+    "id": "boche",
+    "word": "בּוֹכֶה",
+    "plain": "בוכה",
+    "emoji": "😢",
+    "level": 4,
+    "art": "a child crying, gently",
+    "file": "/assets/words/boche.png"
+  },
+  {
+    "id": "kore",
+    "word": "קוֹרֵא",
+    "plain": "קורא",
+    "emoji": "📕",
+    "level": 4,
+    "art": "a child reading a book",
+    "file": "/assets/words/kore.png"
+  },
+  {
+    "id": "kotev",
+    "word": "כּוֹתֵב",
+    "plain": "כותב",
+    "emoji": "✍️",
+    "level": 4,
+    "art": "a child writing",
+    "file": "/assets/words/kotev.png"
+  },
+  {
+    "id": "holech",
+    "word": "הוֹלֵךְ",
+    "plain": "הולך",
+    "emoji": "🚶",
+    "level": 4,
+    "art": "a child walking",
+    "file": "/assets/words/holech.png"
+  },
+  {
+    "id": "shar",
+    "word": "שָׁר",
+    "plain": "שר",
+    "emoji": "🎤",
+    "level": 4,
+    "art": "a child singing",
+    "file": "/assets/words/shar.png"
+  },
+  {
+    "id": "adom",
+    "word": "אָדוֹם",
+    "plain": "אדום",
+    "emoji": "🔴",
+    "level": 2,
+    "art": "a red circle",
+    "file": "/assets/words/adom.png"
+  },
+  {
+    "id": "kachol",
+    "word": "כָּחֹל",
+    "plain": "כחל",
+    "emoji": "🔵",
+    "level": 2,
+    "art": "a blue circle",
+    "file": "/assets/words/kachol.png"
+  },
+  {
+    "id": "yarok",
+    "word": "יָרוֹק",
+    "plain": "ירוק",
+    "emoji": "🟢",
+    "level": 2,
+    "art": "a green circle",
+    "file": "/assets/words/yarok.png"
+  },
+  {
+    "id": "tzahov",
+    "word": "צָהֹב",
+    "plain": "צהב",
+    "emoji": "🟡",
+    "level": 2,
+    "art": "a yellow circle",
+    "file": "/assets/words/tzahov.png"
+  },
+  {
+    "id": "lavan",
+    "word": "לָבָן",
+    "plain": "לבן",
+    "emoji": "⚪",
+    "level": 2,
+    "art": "a white circle",
+    "file": "/assets/words/lavan.png"
+  },
+  {
+    "id": "shachor",
+    "word": "שָׁחוֹר",
+    "plain": "שחור",
+    "emoji": "⚫",
+    "level": 3,
+    "art": "a black circle",
+    "file": "/assets/words/shachor.png"
+  },
+  {
+    "id": "varod",
+    "word": "וָרוֹד",
+    "plain": "ורוד",
+    "emoji": "🩷",
+    "level": 3,
+    "art": "a pink circle",
+    "file": "/assets/words/varod.png"
+  },
+  {
+    "id": "sagol",
+    "word": "סָגוֹל",
+    "plain": "סגול",
+    "emoji": "🟣",
+    "level": 3,
+    "art": "a purple circle",
+    "file": "/assets/words/sagol.png"
+  },
+  {
+    "id": "katom",
+    "word": "כָּתֹם",
+    "plain": "כתם",
+    "emoji": "🟠",
+    "level": 3,
+    "art": "an orange circle",
+    "file": "/assets/words/katom.png"
+  },
+  {
+    "id": "chum",
+    "word": "חוּם",
+    "plain": "חום",
+    "emoji": "🟤",
+    "level": 3,
+    "art": "a brown circle",
+    "file": "/assets/words/chum.png"
+  },
+  {
+    "id": "agvaniya",
+    "word": "עֲגָבָנִיָּה",
+    "plain": "עגבניה",
+    "emoji": "🍅",
+    "level": 6,
+    "art": "a tomato",
+    "file": "/assets/words/agvaniya.png"
+  },
+  {
+    "id": "melafefon",
+    "word": "מְלָפְפוֹן",
+    "plain": "מלפפון",
+    "emoji": "🥒",
+    "level": 5,
+    "art": "a cucumber",
+    "file": "/assets/words/melafefon.png"
+  },
+  {
+    "id": "avatiach",
+    "word": "אֲבַטִּיחַ",
+    "plain": "אבטיח",
+    "emoji": "🍉",
+    "level": 6,
+    "art": "a slice of watermelon",
+    "file": "/assets/words/avatiach.png"
+  },
+  {
+    "id": "tapuz",
+    "word": "תַּפּוּז",
+    "plain": "תפוז",
+    "emoji": "🍊",
+    "level": 4,
+    "art": "an orange",
+    "file": "/assets/words/tapuz.png"
+  },
+  {
+    "id": "limon",
+    "word": "לִימוֹן",
+    "plain": "לימון",
+    "emoji": "🍋",
+    "level": 4,
+    "art": "a lemon",
+    "file": "/assets/words/limon.png"
+  },
+  {
+    "id": "agas",
+    "word": "אֲגַס",
+    "plain": "אגס",
+    "emoji": "🍐",
+    "level": 5,
+    "art": "a pear",
+    "file": "/assets/words/agas.png"
+  },
+  {
+    "id": "anavim",
+    "word": "עֲנָבִים",
+    "plain": "ענבים",
+    "emoji": "🍇",
+    "level": 5,
+    "art": "a bunch of grapes",
+    "file": "/assets/words/anavim.png"
+  },
+  {
+    "id": "afarsek",
+    "word": "אֲפַרְסֵק",
+    "plain": "אפרסק",
+    "emoji": "🍑",
+    "level": 6,
+    "art": "a peach",
+    "file": "/assets/words/afarsek.png"
+  },
+  {
+    "id": "chasa",
+    "word": "חַסָּה",
+    "plain": "חסה",
+    "emoji": "🥬",
+    "level": 4,
+    "art": "a head of lettuce",
+    "file": "/assets/words/chasa.png"
+  },
+  {
+    "id": "orez",
+    "word": "אֹרֶז",
+    "plain": "ארז",
+    "emoji": "🍚",
+    "level": 4,
+    "art": "a bowl of rice",
+    "file": "/assets/words/orez.png"
+  },
+  {
+    "id": "sukarya",
+    "word": "סוּכָרִיָּה",
+    "plain": "סוכריה",
+    "emoji": "🍬",
+    "level": 5,
+    "art": "a wrapped candy",
+    "file": "/assets/words/sukarya.png"
+  },
+  {
+    "id": "ugiyah",
+    "word": "עוּגִיָּה",
+    "plain": "עוגיה",
+    "emoji": "🍪",
+    "level": 5,
+    "art": "a cookie",
+    "file": "/assets/words/ugiyah.png"
+  },
+  {
+    "id": "shokolad",
+    "word": "שׁוֹקוֹלָד",
+    "plain": "שוקולד",
+    "emoji": "🍫",
+    "level": 5,
+    "art": "a bar of chocolate",
+    "file": "/assets/words/shokolad.png"
+  },
+  {
+    "id": "pitriya",
+    "word": "פִּטְרִיָּה",
+    "plain": "פטריה",
+    "emoji": "🍄",
+    "level": 6,
+    "art": "a mushroom",
+    "file": "/assets/words/pitriya.png"
+  },
+  {
+    "id": "nachash",
+    "word": "נָחָשׁ",
+    "plain": "נחש",
+    "emoji": "🐍",
+    "level": 4,
+    "art": "a friendly snake",
+    "file": "/assets/words/nachash.png"
+  },
+  {
+    "id": "dolfin",
+    "word": "דּוֹלְפִין",
+    "plain": "דולפין",
+    "emoji": "🐬",
+    "level": 5,
+    "art": "a dolphin",
+    "file": "/assets/words/dolfin.png"
+  },
+  {
+    "id": "karish",
+    "word": "כָּרִישׁ",
+    "plain": "כריש",
+    "emoji": "🦈",
+    "level": 5,
+    "art": "a shark",
+    "file": "/assets/words/karish.png"
+  },
+  {
+    "id": "yanshuf",
+    "word": "יַנְשׁוּף",
+    "plain": "ינשוף",
+    "emoji": "🦉",
+    "level": 5,
+    "art": "an owl",
+    "file": "/assets/words/yanshuf.png"
+  },
+  {
+    "id": "achbar",
+    "word": "עַכְבָּר",
+    "plain": "עכבר",
+    "emoji": "🐭",
+    "level": 5,
+    "art": "a mouse",
+    "file": "/assets/words/achbar.png"
+  },
+  {
+    "id": "chamor",
+    "word": "חֲמוֹר",
+    "plain": "חמור",
+    "emoji": "🫏",
+    "level": 5,
+    "art": "a donkey",
+    "file": "/assets/words/chamor.png"
+  },
+  {
+    "id": "keves",
+    "word": "כֶּבֶשׂ",
+    "plain": "כבש",
+    "emoji": "🐑",
+    "level": 4,
+    "art": "a sheep",
+    "file": "/assets/words/keves.png"
+  },
+  {
+    "id": "tzfardea",
+    "word": "צְפַרְדֵּעַ",
+    "plain": "צפרדע",
+    "emoji": "🐸",
+    "level": 6,
+    "art": "a frog",
+    "file": "/assets/words/tzfardea.png"
+  },
+  {
+    "id": "chipushit",
+    "word": "חִפּוּשִׁית",
+    "plain": "חפושית",
+    "emoji": "🐞",
+    "level": 6,
+    "art": "a ladybug",
+    "file": "/assets/words/chipushit.png"
+  },
+  {
+    "id": "shablul",
+    "word": "שַׁבְלוּל",
+    "plain": "שבלול",
+    "emoji": "🐌",
+    "level": 6,
+    "art": "a snail",
+    "file": "/assets/words/shablul.png"
+  },
+  {
+    "id": "zebra",
+    "word": "זֶבְּרָה",
+    "plain": "זברה",
+    "emoji": "🦓",
+    "level": 5,
+    "art": "a zebra",
+    "file": "/assets/words/zebra.png"
+  },
+  {
+    "id": "jirafa",
+    "word": "גִּירָפָה",
+    "plain": "גירפה",
+    "emoji": "🦒",
+    "level": 5,
+    "art": "a giraffe",
+    "file": "/assets/words/jirafa.png"
+  },
+  {
+    "id": "pingvin",
+    "word": "פִּינְגְּוִין",
+    "plain": "פינגוין",
+    "emoji": "🐧",
+    "level": 6,
+    "art": "a penguin",
+    "file": "/assets/words/pingvin.png"
+  },
+  {
+    "id": "kanguru",
+    "word": "קַנְגּוּרוּ",
+    "plain": "קנגורו",
+    "emoji": "🦘",
+    "level": 6,
+    "art": "a kangaroo",
+    "file": "/assets/words/kanguru.png"
+  },
+  {
+    "id": "arye",
+    "word": "אַרְיֵה",
+    "plain": "אריה",
+    "emoji": "🦁",
+    "level": 5,
+    "art": "a lion",
+    "file": "/assets/words/arye.png"
+  },
+  {
+    "id": "dubon",
+    "word": "דֻּבּוֹן",
+    "plain": "דבון",
+    "emoji": "🐻",
+    "level": 5,
+    "art": "a teddy bear",
+    "file": "/assets/words/dubon.png"
+  },
+  {
+    "id": "matzlema",
+    "word": "מַצְלֵמָה",
+    "plain": "מצלמה",
+    "emoji": "📷",
+    "level": 6,
+    "art": "a camera",
+    "file": "/assets/words/matzlema.png"
+  },
+  {
+    "id": "mekarer",
+    "word": "מְקָרֵר",
+    "plain": "מקרר",
+    "emoji": "🧊",
+    "level": 5,
+    "art": "a refrigerator",
+    "file": "/assets/words/mekarer.png"
+  },
+  {
+    "id": "tanur",
+    "word": "תַּנּוּר",
+    "plain": "תנור",
+    "emoji": "🔥",
+    "level": 4,
+    "art": "an oven",
+    "file": "/assets/words/tanur.png"
+  },
+  {
+    "id": "mara",
+    "word": "מַרְאָה",
+    "plain": "מראה",
+    "emoji": "🪞",
+    "level": 4,
+    "art": "a mirror",
+    "file": "/assets/words/mara.png"
+  },
+  {
+    "id": "mazleg",
+    "word": "מַזְלֵג",
+    "plain": "מזלג",
+    "emoji": "🍴",
+    "level": 4,
+    "art": "a fork",
+    "file": "/assets/words/mazleg.png"
+  },
+  {
+    "id": "tzalachat",
+    "word": "צַלַּחַת",
+    "plain": "צלחת",
+    "emoji": "🍽️",
+    "level": 5,
+    "art": "a plate",
+    "file": "/assets/words/tzalachat.png"
+  },
+  {
+    "id": "miklachat",
+    "word": "מִקְלַחַת",
+    "plain": "מקלחת",
+    "emoji": "🚿",
+    "level": 6,
+    "art": "a shower",
+    "file": "/assets/words/miklachat.png"
+  },
+  {
+    "id": "ambatya",
+    "word": "אַמְבַּטְיָה",
+    "plain": "אמבטיה",
+    "emoji": "🛁",
+    "level": 6,
+    "art": "a bathtub",
+    "file": "/assets/words/ambatya.png"
+  },
+  {
+    "id": "sapa",
+    "word": "סַפָּה",
+    "plain": "ספה",
+    "emoji": "🪑",
+    "level": 4,
+    "art": "a long sofa",
+    "file": "/assets/words/sapa.png"
+  },
+  {
+    "id": "vilon",
+    "word": "וִילוֹן",
+    "plain": "וילון",
+    "emoji": "🎏",
+    "level": 5,
+    "art": "a hanging curtain",
+    "file": "/assets/words/vilon.png"
+  },
+  {
+    "id": "menora",
+    "word": "מְנוֹרָה",
+    "plain": "מנורה",
+    "emoji": "💡",
+    "level": 5,
+    "art": "a lamp",
+    "file": "/assets/words/menora.png"
+  },
+  {
+    "id": "mitbach",
+    "word": "מִטְבָּח",
+    "plain": "מטבח",
+    "emoji": "🍳",
+    "level": 4,
+    "art": "a kitchen",
+    "file": "/assets/words/mitbach.png"
+  },
+  {
+    "id": "cheder",
+    "word": "חֶדֶר",
+    "plain": "חדר",
+    "emoji": "🛋️",
+    "level": 3,
+    "art": "a small bedroom",
+    "file": "/assets/words/cheder.png"
+  },
+  {
+    "id": "sheleg",
+    "word": "שֶׁלֶג",
+    "plain": "שלג",
+    "emoji": "❄️",
+    "level": 4,
+    "art": "falling snow",
+    "file": "/assets/words/sheleg.png"
+  },
+  {
+    "id": "keshet",
+    "word": "קֶשֶׁת",
+    "plain": "קשת",
+    "emoji": "🌈",
+    "level": 4,
+    "art": "a rainbow",
+    "file": "/assets/words/keshet.png"
+  },
+  {
+    "id": "chol",
+    "word": "חוֹל",
+    "plain": "חול",
+    "emoji": "🏖️",
+    "level": 4,
+    "art": "a sandy beach",
+    "file": "/assets/words/chol.png"
+  },
+  {
+    "id": "even",
+    "word": "אֶבֶן",
+    "plain": "אבן",
+    "emoji": "🪨",
+    "level": 4,
+    "art": "a stone",
+    "file": "/assets/words/even.png"
+  },
+  {
+    "id": "ale",
+    "word": "עָלֶה",
+    "plain": "עלה",
+    "emoji": "🍃",
+    "level": 4,
+    "art": "a leaf",
+    "file": "/assets/words/ale.png"
+  },
+  {
+    "id": "yaar",
+    "word": "יַעַר",
+    "plain": "יער",
+    "emoji": "🌲",
+    "level": 4,
+    "art": "a forest",
+    "file": "/assets/words/yaar.png"
+  },
+  {
+    "id": "agam",
+    "word": "אֲגַם",
+    "plain": "אגם",
+    "emoji": "🛶",
+    "level": 5,
+    "art": "a quiet lake",
+    "file": "/assets/words/agam.png"
+  },
+  {
+    "id": "shamayim",
+    "word": "שָׁמַיִם",
+    "plain": "שמים",
+    "emoji": "🌌",
+    "level": 4,
+    "art": "a sky with soft clouds",
+    "file": "/assets/words/shamayim.png"
+  },
+  {
+    "id": "oniya",
+    "word": "אֳנִיָּה",
+    "plain": "אניה",
+    "emoji": "🚢",
+    "level": 6,
+    "art": "a ship",
+    "file": "/assets/words/oniya.png"
+  },
+  {
+    "id": "masaIt",
+    "word": "מַשָּׂאִית",
+    "plain": "משאית",
+    "emoji": "🚚",
+    "level": 6,
+    "art": "a truck",
+    "file": "/assets/words/masaIt.png"
+  },
+  {
+    "id": "helikopter",
+    "word": "הֶלִיקוֹפְּטֶר",
+    "plain": "הליקופטר",
+    "emoji": "🚁",
+    "level": 6,
+    "art": "a helicopter",
+    "file": "/assets/words/helikopter.png"
+  },
+  {
+    "id": "ofanoa",
+    "word": "אוֹפַנּוֹעַ",
+    "plain": "אופנוע",
+    "emoji": "🛵",
+    "level": 6,
+    "art": "a scooter",
+    "file": "/assets/words/ofanoa.png"
+  },
+  {
+    "id": "misparayim",
+    "word": "מִסְפָּרַיִם",
+    "plain": "מספרים",
+    "emoji": "✂️",
+    "level": 5,
+    "art": "a pair of scissors",
+    "file": "/assets/words/misparayim.png"
+  },
+  {
+    "id": "sargel",
+    "word": "סַרְגֵּל",
+    "plain": "סרגל",
+    "emoji": "📏",
+    "level": 5,
+    "art": "a ruler",
+    "file": "/assets/words/sargel.png"
+  },
+  {
+    "id": "machak",
+    "word": "מַחַק",
+    "plain": "מחק",
+    "emoji": "🧼",
+    "level": 3,
+    "art": "an eraser",
+    "file": "/assets/words/machak.png"
+  },
+  {
+    "id": "etzba",
+    "word": "אֶצְבַּע",
+    "plain": "אצבע",
+    "emoji": "👆",
+    "level": 5,
+    "art": "a pointing finger",
+    "file": "/assets/words/etzba.png"
+  },
+  {
+    "id": "katef",
+    "word": "כָּתֵף",
+    "plain": "כתף",
+    "emoji": "💪",
+    "level": 5,
+    "art": "a shoulder",
+    "file": "/assets/words/katef.png"
+  },
+  {
+    "id": "lashon",
+    "word": "לָשׁוֹן",
+    "plain": "לשון",
+    "emoji": "👅",
+    "level": 4,
+    "art": "a tongue",
+    "file": "/assets/words/lashon.png"
+  },
+  {
+    "id": "sear",
+    "word": "שֵׂעָר",
+    "plain": "שער",
+    "emoji": "💇",
+    "level": 4,
+    "art": "a head of hair",
+    "file": "/assets/words/sear.png"
+  },
+  {
+    "id": "berech",
+    "word": "בֶּרֶךְ",
+    "plain": "ברך",
+    "emoji": "🦵",
+    "level": 5,
+    "art": "a knee",
+    "file": "/assets/words/berech.png"
+  },
+  {
+    "id": "gav",
+    "word": "גַּב",
+    "plain": "גב",
+    "emoji": "🧍",
+    "level": 2,
+    "art": "a child seen from the back",
+    "file": "/assets/words/gav.png"
+  },
+  {
+    "id": "ayin",
+    "word": "עַיִן",
+    "plain": "עין",
+    "emoji": "👁️",
+    "level": 3,
+    "art": "an eye",
+    "file": "/assets/words/ayin.png"
+  },
+  {
+    "id": "mishkafayim",
+    "word": "מִשְׁקָפַיִם",
+    "plain": "משקפים",
+    "emoji": "👓",
+    "level": 6,
+    "art": "a pair of glasses",
+    "file": "/assets/words/mishkafayim.png"
+  },
+  {
+    "id": "pijama",
+    "word": "פִּיגָ׳מָה",
+    "plain": "פיג׳מה",
+    "emoji": "🛌",
+    "level": 5,
+    "art": "pajamas",
+    "file": "/assets/words/pijama.png"
+  },
+  {
+    "id": "kaftor",
+    "word": "כַּפְתּוֹר",
+    "plain": "כפתור",
+    "emoji": "🔘",
+    "level": 5,
+    "art": "a button",
+    "file": "/assets/words/kaftor.png"
+  },
+  {
+    "id": "matana",
+    "word": "מַתָּנָה",
+    "plain": "מתנה",
+    "emoji": "🎁",
+    "level": 4,
+    "art": "a wrapped gift",
+    "file": "/assets/words/matana.png"
+  },
+  {
+    "id": "neirot",
+    "word": "נֵרוֹת",
+    "plain": "נרות",
+    "emoji": "🕯️",
+    "level": 4,
+    "art": "two candles",
+    "file": "/assets/words/neirot.png"
+  },
+  {
+    "id": "yoman",
+    "word": "יוֹמָן",
+    "plain": "יומן",
+    "emoji": "📔",
+    "level": 4,
+    "art": "a diary",
+    "file": "/assets/words/yoman.png"
+  }
+]

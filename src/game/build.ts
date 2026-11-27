@@ -1,0 +1,467 @@
+import { generateMathQuestion, rebuildMath, type MathQuestion } from '../engine/math.ts';
+import { pickWeighted } from '../engine/select.ts';
+import type { Plan } from '../engine/select.ts';
+import type { QuestionKind, WorldId } from '../engine/types.ts';
+
+export type Word = {
+  id: string;
+  word: string;
+  plain: string;
+  syllables: string[];
+  syllableCount?: number;
+  emoji: string;
+  category: string;
+  level: number;
+  difficulty: number;
+  art: string;
+  distractors: string[];
+  hardDistractors?: { id: string; type: string }[];
+  vowelsUsed?: string[];
+};
+
+export type Syllable = {
+  id: string;
+  text: string;
+  level: number;
+  consonant: string;
+  vowel: string;
+  vowelSound: string;
+  onset: string;
+  homophoneGroup: string;
+  difficulty: number;
+  stage?: number;
+  soundId?: string;
+  homophones?: string[];
+  letter?: string;
+};
+
+export type Choice = {
+  id: string;
+  label?: string;
+  emoji?: string;
+  imageId?: string;
+  sample?: string;
+  cluster?: string;
+  clusterIcon?: string;
+  speakText?: string;
+  audioId?: string;
+};
+
+export type Stimulus =
+  | { type: 'word'; text: string; imageId?: string; emoji?: string }
+  | { type: 'syllable'; text: string; hidden: boolean }
+  | { type: 'count'; emoji: string; count: number; icon?: string }
+  | { type: 'expression'; text: string }
+  | { type: 'sequence'; values: number[] }
+  | { type: 'story'; text: string; expression: string | null }
+  | { type: 'slots'; parts: string[]; blank: number; imageId: string; emoji: string };
+
+export type Question = {
+  id: string;
+  world: WorldId;
+  level: number;
+  itemId: string;
+  prompt: string;
+  speak: { text: string; audioId?: string }[];
+  stimulus: Stimulus;
+  choices: Choice[];
+  correctId: string;
+  choiceMode: 'image' | 'text' | 'number' | 'cluster' | 'vowel';
+  kind?: QuestionKind;
+};
+
+export type BuildCtx = {
+  words: readonly Word[];
+  syllables: readonly Syllable[];
+  rng: () => number;
+  avoidId: string | null;
+  soundOn: boolean;
+  bias: 'easy' | 'hard' | 'any';
+};
+
+export const VOWEL_META: Record<string, { name: string; sample: string }> = {
+  kamatz: { name: 'קָמָץ', sample: 'אָ' },
+  patach: { name: 'פַּתַח', sample: 'אַ' },
+  segol: { name: 'סֶגוֹל', sample: 'אֶ' },
+  tsere: { name: 'צֵירֵי', sample: 'אֵ' },
+  chirik: { name: 'חִירִיק', sample: 'אִ' },
+  cholam: { name: 'חוֹלָם', sample: 'אֹ' },
+  kubutz: { name: 'קֻבּוּץ', sample: 'אֻ' },
+  shuruk: { name: 'שׁוּרוּק', sample: 'וּ' },
+  cholamMale: { name: 'חוֹלָם מָלֵא', sample: 'וֹ' },
+  chirikMale: { name: 'חִירִיק מָלֵא', sample: 'אִי' },
+  chatafPatach: { name: 'חֲטַף פַּתַח', sample: 'אֲ' },
+  chatafSegol: { name: 'חֲטַף סֶגוֹל', sample: 'אֱ' },
+  chatafKamatz: { name: 'חֲטַף קָמָץ', sample: 'אֳ' },
+  shva: { name: 'שְׁוָא', sample: 'אְ' },
+  hiriq: { name: 'חִירִיק', sample: 'אִ' },
+  hiriq_male: { name: 'חִירִיק מָלֵא', sample: 'אִי' },
+  holam: { name: 'חוֹלָם', sample: 'אֹ' },
+  holam_male: { name: 'חוֹלָם מָלֵא', sample: 'וֹ' },
+};
+
+function shuffle<T>(rng: () => number, items: readonly T[]): T[] {
+  const next = [...items];
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(rng() * (index + 1));
+    const current = next[index]!;
+    next[index] = next[swap]!;
+    next[swap] = current;
+  }
+  return next;
+}
+
+function sample<T>(rng: () => number, items: readonly T[], count: number): T[] {
+  return shuffle(rng, items).slice(0, count);
+}
+
+function allowed<T extends { id: string }>(items: readonly T[], avoidId: string | null, prefixes: string[]): T[] {
+  if (!avoidId) return [...items];
+  const filtered = items.filter((item) => !prefixes.some((prefix) => avoidId === `${prefix}${item.id}` || avoidId === item.id));
+  return filtered.length ? filtered : [...items];
+}
+
+function pickFrom<T extends { id: string; difficulty: number }>(
+  items: readonly T[],
+  ctx: BuildCtx,
+  prefixes: string[],
+): T {
+  const pool = allowed(items, ctx.avoidId, prefixes);
+  if (pool.length === 0) throw new Error('empty pool');
+  return pickWeighted(pool, ctx.rng, ctx.bias);
+}
+
+function nearby<T extends { level: number }>(items: readonly T[], level: number): T[] {
+  for (const delta of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) {
+    const found = items.filter((item) => item.level === level + delta);
+    if (found.length > 0) return found;
+  }
+  return [...items];
+}
+
+function questionId(itemId: string, choices: Choice[]): string {
+  return `${itemId}:${choices.map((choice) => choice.id).join('~')}`;
+}
+
+function wordQuestion(word: Word, ctx: BuildCtx): Question {
+  const choiceCount = word.level <= 2 ? 3 : 4;
+  const hardBudget = word.level === 1 ? 0 : word.level === 2 ? (ctx.rng() < 0.5 ? 1 : 0) : word.level === 3 ? 1 : word.level === 4 ? 2 : 3;
+  const ranked = [...(word.hardDistractors ?? word.distractors.map((id) => ({ id, type: 'same_category' })))];
+  if (word.level >= 6) ranked.sort((a, b) => Number(b.type === 'one_letter_diff') - Number(a.type === 'one_letter_diff'));
+  const chosen: Word[] = [];
+  for (const item of ranked) {
+    if (chosen.length >= hardBudget) break;
+    const found = ctx.words.find((candidate) => candidate.id === item.id);
+    if (found && found.id !== word.id) chosen.push(found);
+  }
+  const easy = ctx.words.filter((candidate) => candidate.id !== word.id && candidate.category !== word.category && !chosen.some((item) => item.id === candidate.id));
+  for (const extra of shuffle(ctx.rng, easy.length ? easy : ctx.words.filter((candidate) => candidate.id !== word.id))) {
+    if (chosen.length >= choiceCount - 1) break;
+    chosen.push(extra);
+  }
+  const choices = shuffle(ctx.rng, [word, ...chosen.slice(0, choiceCount - 1)]).map((item) => ({
+    id: item.id,
+    emoji: item.emoji,
+    imageId: item.id,
+    speakText: item.word,
+    audioId: item.id,
+  }));
+  const itemId = `w:${word.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'words',
+    level: word.level,
+    itemId,
+    prompt: 'אֵיזוֹ תְּמוּנָה מַתְאִימָה לַמִּלָּה?',
+    speak: [{ text: 'אֵיזוֹ תְּמוּנָה מַתְאִימָה לַמִּלָּה?', audioId: 'prompt-word' }],
+    stimulus: { type: 'word', text: word.word },
+    choices,
+    correctId: word.id,
+    choiceMode: 'image',
+  };
+}
+
+function hearQuestion(target: Syllable, ctx: BuildCtx, mode: 'easy' | 'hard'): Question {
+  const others = ctx.syllables.filter((item) => item.id !== target.id && item.homophoneGroup !== target.homophoneGroup);
+  const preferred = mode === 'easy'
+    ? others.filter((item) => item.vowelSound === target.vowelSound && item.consonant !== target.consonant)
+    : others.filter((item) => item.consonant === target.consonant && item.vowelSound !== target.vowelSound);
+  const pool = preferred.length >= 3 ? preferred : others;
+  const picked = [target, ...sample(ctx.rng, pool, 3)];
+  const choices = shuffle(ctx.rng, picked.slice(0, 4)).map((item) => ({ id: item.id, label: item.text, speakText: item.text, audioId: item.id }));
+  const itemId = `sy:${target.id}`;
+  const hidden = ctx.soundOn;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: target.level,
+    itemId,
+    prompt: hidden ? 'אֵיזוֹ הֲבָרָה שָׁמַעְתָּ?' : 'אֵיזוֹ הֲבָרָה זֶה?',
+    speak: [
+      { text: hidden ? 'אֵיזוֹ הֲבָרָה שָׁמַעְתָּ?' : 'אֵיזוֹ הֲבָרָה זֶה?', audioId: 'prompt-syllable' },
+      { text: target.text, audioId: target.id },
+    ],
+    stimulus: { type: 'syllable', text: target.text, hidden },
+    choices,
+    correctId: target.id,
+    choiceMode: 'text',
+  };
+}
+
+function vowelQuestion(target: Syllable, ctx: BuildCtx): Question {
+  const meta = VOWEL_META[target.vowel] ?? VOWEL_META.kamatz!;
+  const otherIds = Object.keys(VOWEL_META).filter((id) => id !== target.vowel);
+  const distractors = sample(ctx.rng, otherIds, 3);
+  const choices = shuffle(ctx.rng, [target.vowel, ...distractors]).map((id) => {
+    const vowel = VOWEL_META[id] ?? meta;
+    return { id, label: vowel.name, sample: vowel.sample, speakText: vowel.name, audioId: `vowel-${id}` };
+  });
+  const itemId = `sy:${target.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: target.level,
+    itemId,
+    prompt: 'אֵיזֶה נִיקּוּד יֵשׁ כָּאן?',
+    speak: [
+      { text: 'אֵיזֶה נִיקּוּד יֵשׁ כָּאן?', audioId: 'prompt-vowel' },
+      { text: meta.name, audioId: `vowel-${target.vowel}` },
+    ],
+    stimulus: { type: 'syllable', text: target.text, hidden: false },
+    choices,
+    correctId: target.vowel,
+    choiceMode: 'vowel',
+  };
+}
+
+function partnerFor(target: Syllable, ctx: BuildCtx): Syllable | null {
+  const group = ctx.syllables.filter((item) => item.homophoneGroup === target.homophoneGroup && item.id !== target.id);
+  const near = group.filter((item) => item.consonant !== target.consonant && Math.abs(item.level - target.level) <= 2);
+  const cross = group.filter((item) => item.consonant !== target.consonant);
+  const pool = near.length > 0 ? near : cross.length > 0 ? cross : group;
+  if (pool.length === 0) return null;
+  return pool[Math.floor(ctx.rng() * pool.length)] ?? null;
+}
+
+function homoQuestion(target: Syllable, ctx: BuildCtx): Question | null {
+  const partner = partnerFor(target, ctx);
+  if (!partner) return null;
+  const fillers = sample(
+    ctx.rng,
+    ctx.syllables.filter((item) => item.id !== target.id && item.id !== partner.id && item.homophoneGroup !== target.homophoneGroup),
+    2,
+  );
+  if (fillers.length < 2) return null;
+  const choices = shuffle(ctx.rng, [target, partner, ...fillers]).map((item) => ({ id: item.id, label: item.text, speakText: item.text, audioId: item.id }));
+  const itemId = `sy:${target.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: target.level,
+    itemId,
+    prompt: 'אֵיזוֹ הֲבָרָה זֶה?',
+    speak: [
+      { text: 'אֵיזוֹ הֲבָרָה זֶה?', audioId: 'prompt-homo' },
+      { text: target.text, audioId: target.id },
+    ],
+    stimulus: { type: 'syllable', text: target.text, hidden: false },
+    choices,
+    correctId: target.id,
+    choiceMode: 'text',
+  };
+}
+
+function textChoices(correct: string, ctx: BuildCtx): Choice[] {
+  const pool = [...new Set(ctx.words.flatMap((word) => word.syllables))].filter((part) => part !== correct);
+  return shuffle(ctx.rng, [correct, ...sample(ctx.rng, pool, 3)]).map((part) => ({ id: part, label: part, speakText: part }));
+}
+
+function firstQuestion(word: Word, ctx: BuildCtx): Question {
+  const correct = word.syllables[0] ?? word.word;
+  const choices = textChoices(correct, ctx);
+  const itemId = `sf:${word.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: word.level,
+    itemId,
+    prompt: 'מַה הַהֲבָרָה הָרִאשׁוֹנָה?',
+    speak: [
+      { text: 'מַה הַהֲבָרָה הָרִאשׁוֹנָה?', audioId: 'prompt-first' },
+      { text: word.word, audioId: word.id },
+    ],
+    stimulus: { type: 'word', text: word.word, imageId: word.id, emoji: word.emoji },
+    choices,
+    correctId: correct,
+    choiceMode: 'text',
+  };
+}
+
+function completeQuestion(word: Word, ctx: BuildCtx): Question {
+  const blank = Math.floor(ctx.rng() * word.syllables.length);
+  const correct = word.syllables[blank] ?? word.word;
+  const choices = textChoices(correct, ctx);
+  const itemId = `sc:${word.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: Math.max(word.level, 6),
+    itemId,
+    prompt: 'אֵיזוֹ הֲבָרָה חֲסֵרָה?',
+    speak: [
+      { text: 'אֵיזוֹ הֲבָרָה חֲסֵרָה?', audioId: 'prompt-complete' },
+      { text: word.word, audioId: word.id },
+    ],
+    stimulus: { type: 'slots', parts: word.syllables, blank, imageId: word.id, emoji: word.emoji },
+    choices,
+    correctId: correct,
+    choiceMode: 'text',
+  };
+}
+
+function spokenMath(question: MathQuestion): string {
+  if (question.kind === 'sequence' && question.sequence) return `${question.prompt} ${question.sequence.join(', ')}`;
+  if (question.expression && question.kind !== 'story') return `${question.prompt} ${question.expression}`;
+  return question.prompt;
+}
+
+function wrapMath(question: MathQuestion): Question {
+  let stimulus: Stimulus;
+  if (question.kind === 'count') stimulus = { type: 'count', emoji: question.countEmoji ?? '⚽', count: question.count ?? 0, icon: question.countIcon };
+  else if (question.kind === 'sequence') stimulus = { type: 'sequence', values: question.sequence ?? [] };
+  else if (question.kind === 'story') stimulus = { type: 'story', text: question.prompt, expression: question.expression };
+  else stimulus = { type: 'expression', text: question.expression ?? '' };
+  const choices = question.choices.map((choice) => ({
+    id: choice.id,
+    label: choice.label,
+    cluster: choice.cluster,
+    clusterIcon: choice.clusterIcon,
+    speakText: choice.cluster ? choice.label : choice.label,
+  }));
+  return {
+    id: question.itemId,
+    world: 'math',
+    level: question.level,
+    itemId: question.itemId,
+    prompt: question.prompt,
+    speak: [{ text: spokenMath(question), audioId: question.itemId.replaceAll(':', '-') }],
+    stimulus,
+    choices,
+    correctId: question.correctId,
+    choiceMode: question.kind === 'groups' ? 'cluster' : 'number',
+  };
+}
+
+function countQuestion(word: Word): Question {
+  const choices = [1, 2, 3, 4].map((count) => ({ id: String(count), label: String(count), speakText: String(count) }));
+  const itemId = `sd:${word.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: word.level,
+    itemId,
+    prompt: 'כַּמָּה הֲבָרוֹת יֵשׁ בַּמִּלָּה?',
+    speak: [
+      { text: 'כַּמָּה הֲבָרוֹת יֵשׁ בַּמִּלָּה?', audioId: 'prompt-count-syllables' },
+      { text: word.word, audioId: word.id },
+    ],
+    stimulus: { type: 'word', text: word.word, imageId: word.id, emoji: word.emoji },
+    choices,
+    correctId: String(word.syllableCount ?? word.syllables.length),
+    choiceMode: 'number',
+  };
+}
+
+function signQuestion(target: Syllable, ctx: BuildCtx): Question {
+  const same = ctx.syllables.filter((item) => item.vowel === target.vowel && item.letter !== target.letter);
+  const correct = (same.length ? same : ctx.syllables.filter((item) => item.id !== target.id))[Math.floor(ctx.rng() * Math.max(1, same.length))] ?? target;
+  const distractors = sample(ctx.rng, ctx.syllables.filter((item) => item.vowel !== target.vowel && item.id !== correct.id), 3);
+  const choices = shuffle(ctx.rng, [correct, ...distractors]).map((item) => ({ id: item.id, label: item.text, speakText: item.text, audioId: item.id }));
+  const itemId = `sy:${target.id}`;
+  return {
+    id: questionId(itemId, choices),
+    world: 'syllables',
+    level: target.level,
+    itemId,
+    prompt: 'אֵיפֹה יֵשׁ אֶת אוֹתוֹ סִימָן?',
+    speak: [{ text: 'אֵיפֹה יֵשׁ אֶת אוֹתוֹ סִימָן?', audioId: 'prompt-sign' }],
+    stimulus: { type: 'syllable', text: target.text, hidden: false },
+    choices,
+    correctId: correct.id,
+    choiceMode: 'text',
+  };
+}
+
+function syllableActivity(level: number, ctx: BuildCtx): Question {
+  const roll = ctx.rng();
+  const early = ctx.syllables.filter((item) => (item.stage ?? item.level) <= 2);
+  const multi = ctx.words.filter((word) => word.syllables.length >= 2);
+  const wordsHere = nearby(ctx.words, Math.min(6, level + 1));
+  if (level === 1) {
+    const pool = early.length ? early : ctx.syllables;
+    return roll < 0.5
+      ? hearQuestion(pickFrom(pool, ctx, ['sy:']), ctx, 'easy')
+      : signQuestion(pickFrom(pool, ctx, ['sy:']), ctx);
+  }
+  if (level === 2) {
+    const pool = ctx.syllables;
+    if (roll < 0.34) return hearQuestion(pickFrom(pool, ctx, ['sy:']), ctx, 'hard');
+    if (roll < 0.67) return signQuestion(pickFrom(pool, ctx, ['sy:']), ctx);
+    return firstQuestion(pickFrom(wordsHere.filter((word) => word.syllables.length >= 1), ctx, ['sf:', 'w:']), ctx);
+  }
+  if (level === 3) {
+    if (roll < 0.5) return firstQuestion(pickFrom(wordsHere, ctx, ['sf:', 'w:']), ctx);
+    return countQuestion(pickFrom(wordsHere, ctx, ['sd:', 'w:']));
+  }
+  if (level === 4) {
+    if (roll < 0.4) return countQuestion(pickFrom(wordsHere, ctx, ['sd:', 'w:']));
+    return completeQuestion(pickFrom(multi.length ? multi : ctx.words, ctx, ['sc:', 'w:']), ctx);
+  }
+  return completeQuestion(pickFrom(multi.length ? multi : ctx.words, ctx, ['sc:', 'w:']), ctx);
+}
+
+function rebuild(itemId: string, ctx: BuildCtx): Question | null {
+  if (itemId.startsWith('w:')) {
+    const word = ctx.words.find((item) => item.id === itemId.slice(2));
+    return word ? wordQuestion(word, ctx) : null;
+  }
+  if (itemId.startsWith('sf:')) {
+    const word = ctx.words.find((item) => item.id === itemId.slice(3));
+    return word ? firstQuestion(word, ctx) : null;
+  }
+  if (itemId.startsWith('sc:')) {
+    const word = ctx.words.find((item) => item.id === itemId.slice(3));
+    return word ? completeQuestion(word, ctx) : null;
+  }
+  if (itemId.startsWith('sy:')) {
+    const syllable = ctx.syllables.find((item) => item.id === itemId.slice(3));
+    if (!syllable) return null;
+    if (syllable.vowel === 'shva' || syllable.vowel.startsWith('chataf') || syllable.level === 3) return vowelQuestion(syllable, ctx);
+    if (syllable.level === 5) return homoQuestion(syllable, ctx) ?? hearQuestion(syllable, ctx, 'hard');
+    return hearQuestion(syllable, ctx, syllable.level >= 2 ? 'hard' : 'easy');
+  }
+  if (itemId.startsWith('m:')) {
+    const math = rebuildMath(itemId, ctx.rng);
+    return math ? wrapMath(math) : null;
+  }
+  return null;
+}
+
+function kindFor(plan: Plan): QuestionKind {
+  if (plan.phase === 'placement') return 'placement';
+  if (plan.phase === 'warmup') return 'warmup';
+  if (plan.bucket === 'stretch') return 'stretch';
+  if (plan.bucket === 'review' || plan.bucket === 'recycle') return 'review';
+  return 'current';
+}
+
+export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Question {
+  const level = plan.level;
+  let question: Question;
+  if (plan.phase === 'mix' && plan.itemId) {
+    question = rebuild(plan.itemId, ctx) ?? wordQuestion(ctx.words[0]!, ctx);
+  } else if (world === 'words') question = wordQuestion(pickFrom(nearby(ctx.words, level), ctx, ['w:']), ctx);
+  else if (world === 'math') question = wrapMath(generateMathQuestion(level, ctx.rng));
+  else question = syllableActivity(level, ctx);
+  return { ...question, kind: kindFor(plan), level: question.level || level };
+}
