@@ -3,7 +3,8 @@ import { greet } from './audio/audio.ts';
 import { AlbumScreen, GateScreen, MapScreen, ProgressScreen, SettingsScreen, StartScreen } from './screens/MapScreens.tsx';
 import { PlayScreen } from './screens/PlayScreen.tsx';
 import type { WorldId, WorldState } from './engine/types.ts';
-import { loadSave, recordAnswer, recordSession, speechRate, writeSave, type SaveData } from './storage/save.ts';
+import { activeProfile, createProfile, loadSave, recordAnswer, recordSession, speechRate, writeSave, type SaveData } from './storage/save.ts';
+import { ProfileScreen } from './screens/ProfileScreen.tsx';
 
 type Screen =
   | { name: 'start' }
@@ -12,11 +13,12 @@ type Screen =
   | { name: 'progress'; celebrate: boolean; world?: WorldId; sessionStars?: number; newStickers: string[] }
   | { name: 'album' }
   | { name: 'gate' }
-  | { name: 'settings' };
+  | { name: 'settings' }
+  | { name: 'profile'; mode: 'first' | 'add' };
 
 export default function App() {
   const [save, setSave] = useState<SaveData>(() => loadSave());
-  const [screen, setScreen] = useState<Screen>({ name: 'start' });
+  const [screen, setScreen] = useState<Screen>(() => (loadSave().profiles.length === 0 ? { name: 'profile', mode: 'first' } : { name: 'start' }));
   const saveRef = useRef(save);
   const gained = useRef<string[]>([]);
 
@@ -26,8 +28,8 @@ export default function App() {
   }, [save]);
 
   function remember(next: SaveData) {
-    const before = new Set(saveRef.current.stickers);
-    for (const id of next.stickers) {
+    const before = new Set((activeProfile(saveRef.current)?.stickers ?? []).map((item) => item.id));
+    for (const id of (activeProfile(next)?.stickers ?? []).map((item) => item.id)) {
       if (!before.has(id)) gained.current.push(id);
     }
     saveRef.current = next;
@@ -36,6 +38,18 @@ export default function App() {
 
   return (
     <main>
+      {screen.name === 'profile' ? (
+        <ProfileScreen
+          title={screen.mode === 'first' ? 'מִי מְשַׂחֵק?' : 'שַׂחְקָן חָדָשׁ'}
+          onCancel={screen.mode === 'add' ? () => setScreen({ name: 'settings' }) : undefined}
+          onCreate={(name, avatar) => {
+            const next = createProfile(save, name, avatar);
+            saveRef.current = next;
+            setSave(next);
+            setScreen({ name: 'start' });
+          }}
+        />
+      ) : null}
       {screen.name === 'start' ? (
         <StartScreen
           onStart={() => {
@@ -69,7 +83,7 @@ export default function App() {
           onDone={(summary) => {
             if (screen.name !== 'play') return;
             const world = screen.world;
-            const result = recordSession(saveRef.current, { ...summary, world });
+            const result = recordSession(saveRef.current, { ...summary, world, earnedIds: gained.current });
             const newly = [...new Set([...gained.current, ...result.newly])];
             gained.current = [];
             saveRef.current = result.save;
@@ -100,6 +114,7 @@ export default function App() {
             saveRef.current = next;
             setSave(next);
           }}
+          onAddProfile={() => setScreen({ name: 'profile', mode: 'add' })}
           onBack={() => setScreen({ name: 'map' })}
         />
       ) : null}

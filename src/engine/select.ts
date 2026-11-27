@@ -2,12 +2,16 @@ import { clampLevel, windowAccuracy } from './adaptive.ts';
 import type { SessionState, WorldState } from './types.ts';
 import { freshSession } from './adaptive.ts';
 
-export type Bucket = 'current' | 'review' | 'stretch' | 'recycle';
+export type Bucket = 'current' | 'review' | 'stretch' | 'recycle' | 'challenge';
 
 export type Plan =
   | { phase: 'placement'; level: number }
   | { phase: 'warmup'; level: number }
-  | { phase: 'mix'; bucket: Bucket; level: number; itemId?: string };
+  | { phase: 'mix'; bucket: Bucket; level: number; itemId?: string; lift?: 1 | 2 };
+
+export function challengeGap(roll: number): number {
+  return 4 + Math.floor(roll * 3);
+}
 
 export function rollBucket(roll: number, hasDueMistake: boolean): Bucket {
   if (roll < 0.2) return hasDueMistake ? 'recycle' : 'review';
@@ -53,10 +57,13 @@ export function planQuestion(world: WorldState, session: SessionState = freshSes
   if (session.asked < 2) return { phase: 'warmup', level: clampLevel(Math.max(1, world.level - 1)) };
   const due = world.mistakeQueue.find((item) => world.totalAnswered >= item.readyAfter && item.successes < 2);
   const roll = rng();
-  const canStretch = session.sinceWrong > 0 && session.sinceStretch >= 5 && world.level < 6;
-  if (due && roll < 0.2) return { phase: 'mix', bucket: 'recycle', level: clampLevel(due.level), itemId: due.itemId };
-  if (!due && roll < 0.2 && world.level > 1) return { phase: 'mix', bucket: 'review', level: world.level - 1 };
-  if (roll > 0.9 && canStretch) return { phase: 'mix', bucket: 'stretch', level: world.level + 1 };
+  if (due && roll < 0.22) return { phase: 'mix', bucket: 'recycle', level: clampLevel(due.level), itemId: due.itemId };
+  const gap = challengeGap(rng());
+  if ((session.sinceWrong ?? 1) > 0 && (session.sinceStretch ?? 0) >= gap) {
+    const lift: 1 | 2 = rng() < 0.5 ? 1 : 2;
+    return { phase: 'mix', bucket: 'challenge', level: clampLevel(world.level + lift), lift };
+  }
+  if (!due && roll < 0.22 && world.level > 1) return { phase: 'mix', bucket: 'review', level: world.level - 1 };
   return { phase: 'mix', bucket: 'current', level: world.level };
 }
 

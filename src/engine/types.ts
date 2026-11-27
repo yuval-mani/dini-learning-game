@@ -2,7 +2,7 @@ export type WorldId = 'words' | 'syllables' | 'math';
 
 export type LevelDir = 'up' | 'down' | 'none';
 
-export type QuestionKind = 'placement' | 'warmup' | 'current' | 'review' | 'stretch';
+export type QuestionKind = 'placement' | 'warmup' | 'current' | 'review' | 'stretch' | 'challenge';
 
 export type WindowEntry = {
   score: number;
@@ -45,6 +45,7 @@ export type SessionState = {
   changedThisSession: boolean;
   sinceStretch: number;
   sinceWrong: number;
+  seenIds: string[];
 };
 
 export type AnswerInput = {

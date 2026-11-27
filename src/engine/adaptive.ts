@@ -16,7 +16,9 @@ import type {
  * answers, and a cooldown (6, or 8 after a drop). At most two rises a session.
  * Level down at 50% after 5 counted answers, or after 3 total misses in a row.
  * A drop and a rise in the same session lock the level for the rest of it.
- * The first five questions place the child, starting at level 2.
+ * The first five questions place the child, starting at level 4.
+ * A rise needs 3 fast correct answers inside a cooldown of 4.
+ * A challenge miss counts only a little toward a later drop.
  */
 export const RULES = {
   windowSize: 8,
@@ -25,13 +27,14 @@ export const RULES = {
   levelUpAccuracy: 0.8,
   levelDownAccuracy: 0.5,
   wrongStreakToDrop: 3,
-  cooldownUp: 6,
+  cooldownUp: 4,
   cooldownUpAfterDown: 8,
   cooldownUpAfterBreak: 4,
   cooldownDown: 5,
+  fastCorrectToRise: 3,
   maxLevelUpsPerSession: 2,
   placementCount: 5,
-  placementStart: 2,
+  placementStart: 4,
   sessionLength: 10,
   minLevel: 1,
   maxLevel: 6,
@@ -76,8 +79,9 @@ export function freshSession(): SessionState {
     lastItemId: null,
     lockedThisSession: false,
     changedThisSession: false,
-    sinceStretch: 5,
+    sinceStretch: 0,
     sinceWrong: 1,
+    seenIds: [],
   };
 }
 
@@ -204,8 +208,13 @@ export function applyAnswer(
     asked: session.asked + 1,
     stars: session.stars + (star ? 1 : 0),
     lastItemId: input.itemId,
-    sinceStretch: input.kind === 'stretch' ? 0 : session.sinceStretch + 1,
+    sinceStretch: input.kind === 'stretch' || input.kind === 'challenge'
+      ? 0
+      : input.kind === 'warmup'
+        ? session.sinceStretch
+        : session.sinceStretch + 1,
     sinceWrong: score === 0 ? 0 : session.sinceWrong + 1,
+    seenIds: [...(session.seenIds ?? []), input.itemId].slice(-30),
   };
 
   if (input.kind === 'warmup' || input.kind === 'review') {
@@ -237,11 +246,21 @@ export function applyAnswer(
     };
   }
 
-  if (input.kind === 'stretch') {
-    if (score === 1 && fast) {
+  if (input.kind === 'stretch' || input.kind === 'challenge') {
+    const weight = input.kind === 'challenge'
+      ? (score === 0 ? 0.35 : score === 1 && fast ? 1.5 : 0.75)
+      : (score === 1 && fast ? 1.5 : 0);
+    if (weight > 0) {
       next = {
         ...next,
-        window: pushWindow(next.window, { score: 1, weight: 1.5, rtMs: input.rtMs, rtValid, fast: true, assisted }),
+        window: pushWindow(next.window, {
+          score: score === 1 ? 1 : 0,
+          weight,
+          rtMs: input.rtMs,
+          rtValid,
+          fast: score === 1 && fast,
+          assisted,
+        }),
       };
     }
     return {
@@ -301,7 +320,7 @@ export function applyAnswer(
     accuracy != null &&
     accuracy >= RULES.levelUpAccuracy &&
     medRt <= fastLimitMs(input.worldId, next.level) &&
-    fastCorrect >= 4
+    fastCorrect >= RULES.fastCorrectToRise
   ) {
     const changed = changeLevel(next, nextSession, 'up');
     return {

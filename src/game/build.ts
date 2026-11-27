@@ -1,7 +1,9 @@
+import { hasWordArt, picturesConfusable } from '../content/pictures.ts';
 import { generateMathQuestion, rebuildMath, type MathQuestion } from '../engine/math.ts';
 import { pickWeighted } from '../engine/select.ts';
 import type { Plan } from '../engine/select.ts';
 import type { QuestionKind, WorldId } from '../engine/types.ts';
+import { blendQuestion, buildWordActivity, sameLetterChoices, vowelDrill } from './variants.ts';
 
 export type Word = {
   id: string;
@@ -54,7 +56,8 @@ export type Stimulus =
   | { type: 'expression'; text: string }
   | { type: 'sequence'; values: number[] }
   | { type: 'story'; text: string; expression: string | null }
-  | { type: 'slots'; parts: string[]; blank: number; imageId: string; emoji: string };
+  | { type: 'slots'; parts: string[]; blank: number; imageId?: string; emoji?: string }
+  | { type: 'tiles'; parts: string[]; imageId?: string };
 
 export type Question = {
   id: string;
@@ -68,6 +71,8 @@ export type Question = {
   correctId: string;
   choiceMode: 'image' | 'text' | 'number' | 'cluster' | 'vowel';
   kind?: QuestionKind;
+  activity?: string;
+  challenge?: boolean;
 };
 
 export type BuildCtx = {
@@ -77,6 +82,7 @@ export type BuildCtx = {
   avoidId: string | null;
   soundOn: boolean;
   bias: 'easy' | 'hard' | 'any';
+  avoidIds?: readonly string[];
 };
 
 export const VOWEL_META: Record<string, { name: string; sample: string }> = {
@@ -152,16 +158,30 @@ function wordQuestion(word: Word, ctx: BuildCtx): Question {
   for (const item of ranked) {
     if (chosen.length >= hardBudget) break;
     const found = ctx.words.find((candidate) => candidate.id === item.id);
-    if (found && found.id !== word.id) chosen.push(found);
+    if (
+      found
+      && found.id !== word.id
+      && hasWordArt(found.id)
+      && !picturesConfusable(word.id, found.id)
+      && !chosen.some((item) => item.id === found.id || picturesConfusable(item.id, found.id))
+    ) chosen.push(found);
   }
-  const easy = ctx.words.filter((candidate) => candidate.id !== word.id && candidate.category !== word.category && !chosen.some((item) => item.id === candidate.id));
-  for (const extra of shuffle(ctx.rng, easy.length ? easy : ctx.words.filter((candidate) => candidate.id !== word.id))) {
+  const easy = ctx.words.filter((candidate) => (
+    hasWordArt(candidate.id)
+    && candidate.id !== word.id
+    && candidate.category !== word.category
+    && !picturesConfusable(word.id, candidate.id)
+    && !chosen.some((item) => item.id === candidate.id || picturesConfusable(item.id, candidate.id))
+    && (hardBudget > 0 || !word.distractors.includes(candidate.id))
+  ));
+  const fillers = easy.length ? easy : ctx.words.filter((candidate) => hasWordArt(candidate.id) && candidate.id !== word.id && !picturesConfusable(word.id, candidate.id));
+  for (const extra of shuffle(ctx.rng, fillers)) {
     if (chosen.length >= choiceCount - 1) break;
+    if (!hasWordArt(extra.id) || picturesConfusable(word.id, extra.id) || chosen.some((item) => picturesConfusable(item.id, extra.id))) continue;
     chosen.push(extra);
   }
   const choices = shuffle(ctx.rng, [word, ...chosen.slice(0, choiceCount - 1)]).map((item) => ({
     id: item.id,
-    emoji: item.emoji,
     imageId: item.id,
     speakText: item.word,
     audioId: item.id,
@@ -178,6 +198,7 @@ function wordQuestion(word: Word, ctx: BuildCtx): Question {
     choices,
     correctId: word.id,
     choiceMode: 'image',
+    activity: 'word-picture',
   };
 }
 
@@ -278,7 +299,7 @@ function textChoices(correct: string, ctx: BuildCtx): Choice[] {
 
 function firstQuestion(word: Word, ctx: BuildCtx): Question {
   const correct = word.syllables[0] ?? word.word;
-  const choices = textChoices(correct, ctx);
+  const choices = shuffle(ctx.rng, sameLetterChoices(correct, ctx)).map((part) => ({ id: part, label: part, speakText: part }));
   const itemId = `sf:${word.id}`;
   return {
     id: questionId(itemId, choices),
@@ -290,10 +311,11 @@ function firstQuestion(word: Word, ctx: BuildCtx): Question {
       { text: 'מַה הַהֲבָרָה הָרִאשׁוֹנָה?', audioId: 'prompt-first' },
       { text: word.word, audioId: word.id },
     ],
-    stimulus: { type: 'word', text: word.word, imageId: word.id, emoji: word.emoji },
+    stimulus: { type: 'word', text: word.word, imageId: hasWordArt(word.id) ? word.id : undefined },
     choices,
     correctId: correct,
     choiceMode: 'text',
+    activity: 'syllable-first',
   };
 }
 
@@ -312,7 +334,7 @@ function completeQuestion(word: Word, ctx: BuildCtx): Question {
       { text: 'אֵיזוֹ הֲבָרָה חֲסֵרָה?', audioId: 'prompt-complete' },
       { text: word.word, audioId: word.id },
     ],
-    stimulus: { type: 'slots', parts: word.syllables, blank, imageId: word.id, emoji: word.emoji },
+    stimulus: { type: 'slots', parts: word.syllables, blank, imageId: hasWordArt(word.id) ? word.id : undefined },
     choices,
     correctId: correct,
     choiceMode: 'text',
@@ -331,6 +353,7 @@ function wrapMath(question: MathQuestion): Question {
   else if (question.kind === 'sequence') stimulus = { type: 'sequence', values: question.sequence ?? [] };
   else if (question.kind === 'story') stimulus = { type: 'story', text: question.prompt, expression: question.expression };
   else stimulus = { type: 'expression', text: question.expression ?? '' };
+  const prompt = question.kind === 'story' ? 'כַּמָּה יֵשׁ?' : question.prompt;
   const choices = question.choices.map((choice) => ({
     id: choice.id,
     label: choice.label,
@@ -343,12 +366,13 @@ function wrapMath(question: MathQuestion): Question {
     world: 'math',
     level: question.level,
     itemId: question.itemId,
-    prompt: question.prompt,
+    prompt,
     speak: [{ text: spokenMath(question), audioId: question.itemId.replaceAll(':', '-') }],
     stimulus,
     choices,
     correctId: question.correctId,
     choiceMode: question.kind === 'groups' ? 'cluster' : 'number',
+    activity: `math-${question.kind}`,
   };
 }
 
@@ -365,7 +389,7 @@ function countQuestion(word: Word): Question {
       { text: 'כַּמָּה הֲבָרוֹת יֵשׁ בַּמִּלָּה?', audioId: 'prompt-count-syllables' },
       { text: word.word, audioId: word.id },
     ],
-    stimulus: { type: 'word', text: word.word, imageId: word.id, emoji: word.emoji },
+    stimulus: { type: 'word', text: word.word, imageId: hasWordArt(word.id) ? word.id : undefined },
     choices,
     correctId: String(word.syllableCount ?? word.syllables.length),
     choiceMode: 'number',
@@ -394,6 +418,14 @@ function signQuestion(target: Syllable, ctx: BuildCtx): Question {
 
 function syllableActivity(level: number, ctx: BuildCtx): Question {
   const roll = ctx.rng();
+  if (level >= 4 && roll < 0.2) {
+    const drill = vowelDrill(ctx, level);
+    if (drill) return drill;
+  }
+  if (level >= 4 && roll >= 0.2 && roll < 0.38) {
+    const blended = blendQuestion(ctx, level);
+    if (blended) return blended;
+  }
   const early = ctx.syllables.filter((item) => (item.stage ?? item.level) <= 2);
   const multi = ctx.words.filter((word) => word.syllables.length >= 2);
   const wordsHere = nearby(ctx.words, Math.min(6, level + 1));
@@ -423,7 +455,7 @@ function syllableActivity(level: number, ctx: BuildCtx): Question {
 function rebuild(itemId: string, ctx: BuildCtx): Question | null {
   if (itemId.startsWith('w:')) {
     const word = ctx.words.find((item) => item.id === itemId.slice(2));
-    return word ? wordQuestion(word, ctx) : null;
+    return word && hasWordArt(word.id) ? wordQuestion(word, ctx) : null;
   }
   if (itemId.startsWith('sf:')) {
     const word = ctx.words.find((item) => item.id === itemId.slice(3));
@@ -450,18 +482,29 @@ function rebuild(itemId: string, ctx: BuildCtx): Question | null {
 function kindFor(plan: Plan): QuestionKind {
   if (plan.phase === 'placement') return 'placement';
   if (plan.phase === 'warmup') return 'warmup';
-  if (plan.bucket === 'stretch') return 'stretch';
-  if (plan.bucket === 'review' || plan.bucket === 'recycle') return 'review';
+  if (plan.phase === 'mix' && plan.bucket === 'challenge') return 'challenge';
+  if (plan.phase === 'mix' && plan.bucket === 'stretch') return 'stretch';
+  if (plan.phase === 'mix' && (plan.bucket === 'review' || plan.bucket === 'recycle')) return 'review';
   return 'current';
+}
+
+function illustratedWords(ctx: BuildCtx, level: number): Word[] {
+  const art = ctx.words.filter((word) => hasWordArt(word.id) && !(ctx.avoidIds ?? []).includes(`w:${word.id}`));
+  const pool = art.length ? art : ctx.words.filter((word) => hasWordArt(word.id));
+  return nearby(pool, level);
 }
 
 export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Question {
   const level = plan.level;
   let question: Question;
   if (plan.phase === 'mix' && plan.itemId) {
-    question = rebuild(plan.itemId, ctx) ?? wordQuestion(ctx.words[0]!, ctx);
-  } else if (world === 'words') question = wordQuestion(pickFrom(nearby(ctx.words, level), ctx, ['w:']), ctx);
-  else if (world === 'math') question = wrapMath(generateMathQuestion(level, ctx.rng));
+    question = rebuild(plan.itemId, ctx) ?? wordQuestion(pickFrom(illustratedWords(ctx, level), ctx, ['w:']), ctx);
+  } else if (world === 'words') {
+    question = level <= 1
+      ? wordQuestion(pickFrom(illustratedWords(ctx, level), ctx, ['w:']), ctx)
+      : buildWordActivity(level, ctx, (word) => wordQuestion(word, ctx));
+  } else if (world === 'math') question = wrapMath(generateMathQuestion(level, ctx.rng));
   else question = syllableActivity(level, ctx);
-  return { ...question, kind: kindFor(plan), level: question.level || level };
+  const challenge = plan.phase === 'mix' && plan.bucket === 'challenge';
+  return { ...question, kind: kindFor(plan), level, challenge, activity: question.activity ?? question.world };
 }

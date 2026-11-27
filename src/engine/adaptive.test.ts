@@ -45,21 +45,21 @@ test('median and the fast table follow the design', () => {
   assert.equal(fastLimitMs('math', 5), 9000);
 });
 
-test('placement starts at level 2 and moves only on a fast correct or a miss', () => {
+test('placement starts at level 4 and moves only on a fast correct or a miss', () => {
   let world = freshWorld();
   let session = freshSession();
-  assert.equal(world.level, 2);
+  assert.equal(world.level, 4);
   let result = step(world, session, { correct: true, rtMs: 1500 });
   assert.equal(result.outcome.type, 'placement');
-  assert.equal(result.world.level, 3);
+  assert.equal(result.world.level, 5);
   world = result.world;
   session = result.session;
   result = step(world, session, { correct: true, rtMs: 9000 });
-  assert.equal(result.world.level, 3);
+  assert.equal(result.world.level, 5);
   world = result.world;
   session = result.session;
   result = step(world, session, { correct: false, rtMs: 2000 });
-  assert.equal(result.world.level, 2);
+  assert.equal(result.world.level, 4);
   const done = repeat(result.world, result.session, 2, { correct: true, rtMs: 9000 });
   assert.equal(done.world.placed, true);
   assert.equal(done.world.window.length, 0);
@@ -69,7 +69,7 @@ test('a correct tap under 0.7s counts, but not as fast', () => {
   const start = beginSession(freshWorld());
   const result = step(start.world, start.session, { correct: true, rtMs: 400 });
   assert.equal(result.outcome.type, 'placement');
-  assert.equal(result.world.level, 2);
+  assert.equal(result.world.level, RULES.placementStart);
   assert.equal(result.world.placementCount, 1);
 });
 
@@ -86,7 +86,7 @@ test('six fast correct answers raise the level once', () => {
   const after = repeat(start.world, start.session, 6, { correct: true, rtMs: 2000 });
   assert.equal(after.world.level, 3);
   assert.equal(after.session.levelUps, 1);
-  assert.equal(after.world.window.length, 0);
+  assert.equal(after.world.window.length, 2);
 });
 
 test('slow correct answers do not raise the level', () => {
@@ -184,6 +184,14 @@ test('a long break steps back one level at the next session', () => {
   const started = beginSession(world);
   assert.equal(started.world.level, 3);
   assert.equal(started.world.returningAfterBreak, true);
+});
+
+test('a challenge miss counts less and does not drop the level by itself', () => {
+  const start = beginSession(placed(4));
+  const after = repeat(start.world, start.session, 3, { correct: false, rtMs: 2500, kind: 'challenge' });
+  assert.equal(after.world.level, 4);
+  assert.equal(after.world.wrongStreak, 0);
+  assert.equal(after.world.window.at(-1)?.weight, 0.35);
 });
 
 test('a parent can set the starting level without freezing adaptation', () => {

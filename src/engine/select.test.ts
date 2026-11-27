@@ -29,7 +29,7 @@ test('review and stretch stay inside levels 1 to 6', () => {
   assert.equal(levelForBucket('current', 2), 2);
 });
 
-test('the first visit is placement from level 2', () => {
+test('the first visit is placement from the higher start level', () => {
   const plan = planQuestion(freshWorld(), freshSession(), () => 0.95);
   assert.equal(plan.phase, 'placement');
   assert.equal(plan.level, RULES.placementStart);
@@ -60,15 +60,33 @@ test('the review roll recycles a due mistake', () => {
   }
 });
 
-test('a high roll stretches only after a gap', () => {
+test('a challenge is due every four to six questions and lifts one or two levels', () => {
   const world = { ...freshWorld(), placed: true, level: 4, placementCount: 5 };
-  const ready = { ...freshSession(), asked: 5, sinceStretch: 5, sinceWrong: 2 };
-  const plan = planQuestion(world, ready, () => 0.95);
+  const ready = { ...freshSession(), asked: 6, sinceStretch: 4, sinceWrong: 2 };
+  const plan = planQuestion(world, ready, () => 0);
   assert.equal(plan.phase, 'mix');
-  if (plan.phase === 'mix') assert.equal(plan.bucket, 'stretch');
-  const justWrong = { ...ready, sinceWrong: 0 };
-  const held = planQuestion(world, justWrong, () => 0.95);
-  if (held.phase === 'mix') assert.equal(held.bucket, 'current');
+  if (plan.phase === 'mix') {
+    assert.equal(plan.bucket, 'challenge');
+    assert.equal(plan.level, 5);
+  }
+  const early = planQuestion(world, { ...ready, sinceStretch: 3 }, () => 0);
+  if (early.phase === 'mix') assert.notEqual(early.bucket, 'challenge');
+  const justWrong = planQuestion(world, { ...ready, sinceWrong: 0 }, () => 0.95);
+  if (justWrong.phase === 'mix') assert.notEqual(justWrong.bucket, 'challenge');
+
+  let since = 0;
+  const rng = mulberry32(11);
+  const gaps: number[] = [];
+  for (let index = 0; index < 80; index += 1) {
+    const next = planQuestion(world, { ...freshSession(), asked: 4, sinceStretch: since, sinceWrong: 2 }, rng);
+    if (next.phase === 'mix' && next.bucket === 'challenge') {
+      gaps.push(since);
+      assert.ok(next.level === 5 || next.level === 6);
+      since = 0;
+    } else since += 1;
+  }
+  assert.ok(gaps.length >= 8);
+  for (const gap of gaps) assert.ok(gap >= 4 && gap <= 6, String(gap));
 });
 
 test('easy items are chosen more often when the bias says so', () => {

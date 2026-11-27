@@ -1,3 +1,4 @@
+import { hasWordArt } from '../content/pictures.ts';
 import type { Choice, Question } from '../game/build.ts';
 import { CountToken } from './Sport.tsx';
 import { WordArt } from './WordArt.tsx';
@@ -25,7 +26,8 @@ export function QuestionView({
 }) {
   return (
     <div className="question">
-      <p className="prompt">{question.prompt}</p>
+      {question.challenge ? <p className="challenge-tag" data-testid="challenge-tag">⚽ שְׁאֵלַת אֶתְגָּר</p> : null}
+      <p className="prompt" data-testid="prompt">{question.prompt}</p>
       <Stimulus question={question} />
       <div className={`choices choices-${question.choiceMode}`} role="group" aria-label={question.prompt}>
         {question.choices.map((choice, index) => (
@@ -53,7 +55,7 @@ function Stimulus({ question }: { question: Question }) {
   if (stimulus.type === 'word') {
     return (
       <div className="stimulus paper">
-        {stimulus.imageId ? <WordArt id={stimulus.imageId} emoji={stimulus.emoji ?? '✨'} alt="" /> : null}
+        {stimulus.imageId && hasWordArt(stimulus.imageId) ? <WordArt id={stimulus.imageId} alt="" /> : null}
         <p className="vowels stimulus-word">{stimulus.text}</p>
       </div>
     );
@@ -96,12 +98,24 @@ function Stimulus({ question }: { question: Question }) {
   if (stimulus.type === 'slots') {
     return (
       <div className="stimulus paper">
-        <WordArt id={stimulus.imageId} emoji={stimulus.emoji} alt="" />
+        {stimulus.imageId && hasWordArt(stimulus.imageId) ? <WordArt id={stimulus.imageId} alt="" /> : null}
         <p className="slots" dir="rtl">
           {stimulus.parts.map((part, index) => (
             <span key={`${part}-${index}`} className={index === stimulus.blank ? 'slot blank' : 'slot'}>
               {index === stimulus.blank ? ' ' : part}
             </span>
+          ))}
+        </p>
+      </div>
+    );
+  }
+  if (stimulus.type === 'tiles') {
+    return (
+      <div className="stimulus paper">
+        {stimulus.imageId && hasWordArt(stimulus.imageId) ? <WordArt id={stimulus.imageId} alt="" /> : null}
+        <p className="slots" dir="rtl">
+          {stimulus.parts.map((part, index) => (
+            <span key={`${part}-${index}`} className="slot">{part}</span>
           ))}
         </p>
       </div>
@@ -148,7 +162,7 @@ function ChoiceButton({
         onClick={() => onChoose(choice.id)}
         aria-label={mode === 'image' ? `תְּמוּנָה ${index + 1}` : choice.label}
       >
-        {mode === 'image' && choice.imageId ? <WordArt id={choice.imageId} emoji={choice.emoji ?? '✨'} alt="" /> : null}
+        {mode === 'image' && choice.imageId && hasWordArt(choice.imageId) ? <WordArt id={choice.imageId} alt="" /> : null}
         {mode === 'vowel' ? <span className="vowels vowel-sample">{choice.sample}</span> : null}
         {mode === 'cluster' ? (
           <span className="cluster" data-count={choice.label}>

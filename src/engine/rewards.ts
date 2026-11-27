@@ -28,6 +28,15 @@ export function starsUntilNextWing(stars: number): number | null {
   return null;
 }
 
+export function stickerReason(def: StickerDef): string {
+  if (def.courage) return 'סִיַּמְתָּ סִבּוּב רִאשׁוֹן';
+  if (def.needStars != null) return `הִגַּעְתָּ לְ־${def.needStars} כּוֹכָבִים`;
+  if (def.world === 'words') return 'סִבּוּב חָזָק בְּאִי הַמִּלִּים';
+  if (def.world === 'syllables') return 'סִבּוּב חָזָק בְּהַר הַהֲבָרוֹת';
+  if (def.world === 'math') return 'סִבּוּב חָזָק בְּחֲלַל הַמִּסְפָּרִים';
+  return 'מַדְבֵּקָה שֶׁנִּשְׁמְרָה';
+}
+
 export function newlyUnlocked(
   defs: readonly StickerDef[],
   ctx: {

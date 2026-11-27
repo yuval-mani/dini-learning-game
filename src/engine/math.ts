@@ -1,4 +1,4 @@
-export type MathKind = 'count' | 'compare' | 'groups' | 'add' | 'sub' | 'missing' | 'sequence' | 'story';
+export type MathKind = 'count' | 'compare' | 'groups' | 'add' | 'sub' | 'missing' | 'sequence' | 'story' | 'sign' | 'skip' | 'pattern' | 'times';
 
 export type MathChoice = { id: string; label: string; cluster?: string; clusterIcon?: string };
 
@@ -175,25 +175,18 @@ function groupsQuestion(level: number, rng: () => number): MathQuestion {
 function addQuestion(level: number, rng: () => number): MathQuestion {
   let a = 1;
   let b = 1;
-  if (level <= 3) {
+  if (level <= 2) {
     const sum = integer(rng, 2, 10);
     a = integer(rng, 0, Math.min(9, sum));
     b = sum - a;
-  } else if (level === 4) {
-    for (let guard = 0; guard < 40; guard += 1) {
-      a = integer(rng, 1, 18);
-      b = integer(rng, 1, 9);
-      if ((a % 10) + (b % 10) < 10 && a + b <= 20) break;
-    }
-  } else if (level === 5) {
-    for (let guard = 0; guard < 40; guard += 1) {
-      a = integer(rng, 2, 9);
-      b = integer(rng, 2, 9);
-      if ((a % 10) + b >= 10 && a + b <= 20) break;
-    }
+  } else if (level <= 4) {
+    const sum = integer(rng, 6, 20);
+    a = integer(rng, 1, sum - 1);
+    b = sum - a;
   } else {
-    a = integer(rng, 10, 90);
-    b = integer(rng, 1, 9);
+    a = integer(rng, 10, 60);
+    b = integer(rng, 10, Math.max(10, 100 - a));
+    if (a + b > 100) b = 100 - a;
   }
   const sum = a + b;
   return {
@@ -208,24 +201,9 @@ function addQuestion(level: number, rng: () => number): MathQuestion {
 }
 
 function subQuestion(level: number, rng: () => number): MathQuestion {
-  let minuend = integer(rng, 2, 10);
-  let subtrahend = integer(rng, 1, minuend);
-  if (level <= 3) {
-    minuend = integer(rng, 2, 10);
-    subtrahend = integer(rng, 1, minuend);
-  } else if (level === 4) {
-    for (let guard = 0; guard < 40; guard += 1) {
-      minuend = integer(rng, 2, 20);
-      subtrahend = integer(rng, 1, Math.min(9, minuend));
-      if ((minuend % 10) >= (subtrahend % 10)) break;
-    }
-  } else {
-    for (let guard = 0; guard < 40; guard += 1) {
-      minuend = integer(rng, 11, 20);
-      subtrahend = integer(rng, 2, 9);
-      if ((minuend % 10) < subtrahend) break;
-    }
-  }
+  const cap = level <= 2 ? 10 : level <= 4 ? 20 : 100;
+  const minuend = integer(rng, 2, cap);
+  const subtrahend = integer(rng, 1, minuend);
   const result = minuend - subtrahend;
   return {
     itemId: `m:${level}:sub:${minuend}:${subtrahend}`,
@@ -294,12 +272,13 @@ function storyQuestion(level: number, rng: () => number): MathQuestion {
   let a = 1;
   let b = 1;
   let result = 0;
+  const cap = level >= 6 ? 40 : level >= 5 ? 20 : 10;
   if (story.op === 'add') {
-    result = integer(rng, 3, 10);
+    result = integer(rng, 3, cap);
     a = integer(rng, 1, result - 1);
     b = result - a;
   } else {
-    a = integer(rng, 3, 10);
+    a = integer(rng, 3, cap);
     b = integer(rng, 1, a - 1);
     result = a - b;
   }
@@ -312,6 +291,86 @@ function storyQuestion(level: number, rng: () => number): MathQuestion {
     expression: story.op === 'add' ? `${a} + ${b}` : `${a} − ${b}`,
     choices: numericChoices(result, rng, 0, 12),
     correctId: `n:${result}`,
+  };
+}
+
+function signQuestion(level: number, rng: () => number): MathQuestion {
+  const max = level >= 5 ? 50 : 20;
+  const left = integer(rng, 0, max);
+  const right = rng() < 0.25 ? left : integer(rng, 0, max);
+  const sign = left < right ? 'lt' : left > right ? 'gt' : 'eq';
+  const choices = shuffle(rng, [
+    { id: 's:lt', label: '<' },
+    { id: 's:gt', label: '>' },
+    { id: 's:eq', label: '=' },
+  ]);
+  return {
+    itemId: `m:${level}:sign:${left}:${right}`,
+    level,
+    kind: 'sign',
+    prompt: 'אֵיזֶה סִימָן נָכוֹן?',
+    expression: `${left} □ ${right}`,
+    choices,
+    correctId: `s:${sign}`,
+  };
+}
+
+function skipQuestion(level: number, rng: () => number): MathQuestion {
+  const steps = level >= 5 ? [2, 5, 10] : [2, 5];
+  const step = pick(rng, steps);
+  const start = step === 10 ? integer(rng, 1, 4) * 10 : step === 5 ? integer(rng, 0, 6) * 5 : integer(rng, 0, 10);
+  const shown = [start, start + step, start + step * 2];
+  const next = start + step * 3;
+  return {
+    itemId: `m:${level}:skip:${shown.join('.')}:${next}`,
+    level,
+    kind: 'skip',
+    prompt: 'סוֹפְרִים בִּקְפִיצוֹת. מַה הַבָּא?',
+    expression: null,
+    sequence: shown,
+    choices: numericChoices(next, rng, 0, Math.max(30, next + 5)),
+    correctId: `n:${next}`,
+  };
+}
+
+function patternQuestion(level: number, rng: () => number): MathQuestion {
+  let shown: number[];
+  let next: number;
+  if (rng() < 0.5) {
+    const start = integer(rng, 1, 5);
+    shown = [start, start * 2, start * 4];
+    next = start * 8;
+  } else {
+    const left = integer(rng, 1, 8);
+    let right = integer(rng, 1, 8);
+    if (right === left) right = left === 8 ? 1 : left + 1;
+    shown = [left, right, left];
+    next = right;
+  }
+  return {
+    itemId: `m:${level}:pattern:${shown.join('.')}:${next}`,
+    level,
+    kind: 'pattern',
+    prompt: 'מַה הַבָּא בַּדֶּגֶם?',
+    expression: null,
+    sequence: shown,
+    choices: numericChoices(next, rng, 0, Math.max(12, next + 4)),
+    correctId: `n:${next}`,
+  };
+}
+
+function timesQuestion(level: number, rng: () => number): MathQuestion {
+  const pairs: [number, number][] = [[2, 2], [2, 3], [2, 4], [2, 5], [3, 2], [3, 3], [4, 2], [5, 2], [5, 3], [10, 2]];
+  const [groups, size] = pick(rng, pairs);
+  const product = groups * size;
+  return {
+    itemId: `m:${level}:times:${groups}:${size}`,
+    level,
+    kind: 'times',
+    prompt: `יֵשׁ ${isolate(groups)} קְבוּצוֹת שֶׁל ${isolate(size)}. כַּמָּה יֵשׁ?`,
+    expression: `${groups} × ${size}`,
+    choices: numericChoices(product, rng, 0, 30),
+    correctId: `n:${product}`,
   };
 }
 
@@ -333,16 +392,24 @@ function fromKind(level: number, kind: MathKind, rng: () => number): MathQuestio
       return sequenceQuestion(level, rng);
     case 'story':
       return storyQuestion(level, rng);
+    case 'sign':
+      return signQuestion(level, rng);
+    case 'skip':
+      return skipQuestion(level, rng);
+    case 'pattern':
+      return patternQuestion(level, rng);
+    case 'times':
+      return timesQuestion(level, rng);
   }
 }
 
 const KINDS: Record<number, MathKind[]> = {
-  1: ['count', 'groups', 'sequence'],
-  2: ['add', 'count'],
-  3: ['sub', 'missing', 'add'],
-  4: ['add', 'sub', 'compare'],
-  5: ['add', 'sub', 'story'],
-  6: ['add', 'story', 'sequence'],
+  1: ['count', 'groups', 'sequence', 'compare'],
+  2: ['add', 'sub', 'missing', 'count'],
+  3: ['add', 'sub', 'missing', 'compare'],
+  4: ['add', 'sub', 'sign', 'skip', 'compare'],
+  5: ['add', 'sub', 'story', 'skip', 'pattern', 'missing'],
+  6: ['add', 'sub', 'story', 'times', 'pattern', 'skip'],
 };
 
 export function generateMathQuestion(level: number, rng: () => number): MathQuestion {
@@ -355,7 +422,8 @@ export function rebuildMath(itemId: string, rng: () => number): MathQuestion | n
   if (parts[0] !== 'm') return null;
   const level = Number(parts[1]);
   const kind = parts[2] as MathKind;
-  if (!Number.isFinite(level) || !(kind in { count: 1, compare: 1, groups: 1, add: 1, sub: 1, missing: 1, sequence: 1, story: 1 })) {
+  const known: Record<string, number> = { count: 1, compare: 1, groups: 1, add: 1, sub: 1, missing: 1, sequence: 1, story: 1, sign: 1, skip: 1, pattern: 1, times: 1 };
+  if (!Number.isFinite(level) || !(kind in known)) {
     return null;
   }
   if (kind === 'add' || kind === 'sub') {
@@ -448,6 +516,54 @@ export function rebuildMath(itemId: string, rng: () => number): MathQuestion | n
       sequence: shown,
       choices: numericChoices(next, rng, 1, 20),
       correctId: `n:${next}`,
+    };
+  }
+  if (kind === 'sign') {
+    const left = Number(parts[3]);
+    const right = Number(parts[4]);
+    const sign = left < right ? 'lt' : left > right ? 'gt' : 'eq';
+    return {
+      itemId,
+      level,
+      kind,
+      prompt: 'אֵיזֶה סִימָן נָכוֹן?',
+      expression: `${left} □ ${right}`,
+      choices: shuffle(rng, [
+        { id: 's:lt', label: '<' },
+        { id: 's:gt', label: '>' },
+        { id: 's:eq', label: '=' },
+      ]),
+      correctId: `s:${sign}`,
+    };
+  }
+  if (kind === 'skip' || kind === 'pattern') {
+    const shown = (parts[3] ?? '').split('.').map(Number);
+    const next = Number(parts[4]);
+    if (shown.some((value) => !Number.isFinite(value)) || !Number.isFinite(next)) return null;
+    return {
+      itemId,
+      level,
+      kind,
+      prompt: kind === 'skip' ? 'סוֹפְרִים בִּקְפִיצוֹת. מַה הַבָּא?' : 'מַה הַבָּא בַּדֶּגֶם?',
+      expression: null,
+      sequence: shown,
+      choices: numericChoices(next, rng, 0, Math.max(20, next + 5)),
+      correctId: `n:${next}`,
+    };
+  }
+  if (kind === 'times') {
+    const groups = Number(parts[3]);
+    const size = Number(parts[4]);
+    if (!Number.isFinite(groups) || !Number.isFinite(size)) return null;
+    const product = groups * size;
+    return {
+      itemId,
+      level,
+      kind,
+      prompt: `יֵשׁ ${isolate(groups)} קְבוּצוֹת שֶׁל ${isolate(size)}. כַּמָּה יֵשׁ?`,
+      expression: `${groups} × ${size}`,
+      choices: numericChoices(product, rng, 0, 30),
+      correctId: `n:${product}`,
     };
   }
   if (kind === 'groups') {

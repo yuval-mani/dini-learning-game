@@ -3,12 +3,12 @@ import test from 'node:test';
 import { generateMathQuestion, mulberry32, rebuildMath, type MathQuestion } from './math.ts';
 
 const KINDS: Record<number, string[]> = {
-  1: ['count', 'groups', 'sequence'],
-  2: ['add', 'count'],
-  3: ['sub', 'missing', 'add'],
-  4: ['add', 'sub', 'compare'],
-  5: ['add', 'sub', 'story'],
-  6: ['add', 'story', 'sequence'],
+  1: ['count', 'groups', 'sequence', 'compare'],
+  2: ['add', 'sub', 'missing', 'count'],
+  3: ['add', 'sub', 'missing', 'compare'],
+  4: ['add', 'sub', 'sign', 'skip', 'compare'],
+  5: ['add', 'sub', 'story', 'skip', 'pattern', 'missing'],
+  6: ['add', 'sub', 'story', 'times', 'pattern', 'skip'],
 };
 
 function parts(question: MathQuestion): string[] {
@@ -68,15 +68,9 @@ test('every level stays inside its kind and number rules', () => {
         assert.equal(question.correctId, `n:${sum}`);
         assert.equal(question.expression, `${a} + ${b}`);
         assert.ok(question.choices.length >= 3);
-        if (level <= 3) assert.ok(sum >= 2 && sum <= 10);
-        if (level === 4) {
-          assert.ok(sum <= 20);
-          assert.ok((a % 10) + (b % 10) < 10);
-        }
-        if (level === 5) {
-          assert.ok(sum <= 20);
-          assert.ok((a % 10) + b >= 10);
-        }
+        if (level <= 2) assert.ok(sum >= 2 && sum <= 10);
+        if (level === 3 || level === 4) assert.ok(sum >= 6 && sum <= 20);
+        if (level >= 5) assert.ok(sum >= 20 && sum <= 100);
       }
       if (question.kind === 'sub') {
         const a = Number(item[3]);
@@ -84,9 +78,27 @@ test('every level stays inside its kind and number rules', () => {
         assert.ok(b >= 1 && a >= b);
         assert.equal(question.correctId, `n:${a - b}`);
         assert.equal(question.choices.length, 4);
-        if (level <= 3) assert.ok(a <= 10);
-        if (level === 4) assert.ok((a % 10) >= (b % 10));
-        if (level >= 5) assert.ok((a % 10) < b);
+        if (level <= 2) assert.ok(a <= 10);
+        if (level === 3 || level === 4) assert.ok(a <= 20);
+        if (level >= 5) assert.ok(a <= 100);
+      }
+      if (question.kind === 'sign') {
+        assert.equal(question.choices.length, 3);
+        assert.deepEqual(question.choices.map((choice) => choice.id).sort(), ['s:eq', 's:gt', 's:lt']);
+      }
+      if (question.kind === 'skip') {
+        const [first, second, third] = question.sequence ?? [];
+        assert.ok(first != null && second != null && third != null);
+        const step = second - first;
+        assert.ok(step === 2 || step === 5 || step === 10);
+        assert.equal(third - second, step);
+        assert.equal(question.correctId, `n:${third + step}`);
+      }
+      if (question.kind === 'times') {
+        const left = Number(item[3]);
+        const right = Number(item[4]);
+        assert.equal(question.correctId, `n:${left * right}`);
+        assert.equal(question.expression, `${left} × ${right}`);
       }
       if (question.kind === 'missing') {
         const known = Number(item[3]);

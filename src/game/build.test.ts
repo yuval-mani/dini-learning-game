@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { syllables, words } from '../content/bank.ts';
+import { WORD_ART, picturesConfusable } from '../content/pictures.ts';
+import { consonantLetter } from '../content/hebrew.ts';
 import { mulberry32 } from '../engine/math.ts';
 import { buildFromPlan, type BuildCtx } from './build.ts';
 
@@ -22,12 +24,25 @@ test('a level 1 word uses three pictures and no hard distractors', () => {
   }
 });
 
-test('a hard word question prefers the curated distractors', () => {
-  const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level: 6 }, ctx(5));
-  const word = words.find((item) => item.id === question.correctId);
-  assert.equal(question.choices.length, 4);
-  const used = question.choices.filter((choice) => choice.id !== question.correctId).map((choice) => choice.id);
-  assert.ok(used.some((id) => word?.distractors.includes(id)));
+test('picture questions use only real images and skip confusable pairs', () => {
+  let pictures = 0;
+  for (let seed = 1; seed <= 30; seed += 1) {
+    for (const level of [1, 3, 6]) {
+      const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level }, ctx(seed));
+      if (question.choiceMode !== 'image') continue;
+      pictures += 1;
+      const ids = question.choices.map((choice) => choice.imageId ?? choice.id);
+      assert.ok(ids.includes(question.correctId));
+      assert.equal(new Set(ids).size, ids.length);
+      for (const id of ids) assert.equal(WORD_ART.has(id), true, id);
+      for (let left = 0; left < ids.length; left += 1) {
+        for (let right = left + 1; right < ids.length; right += 1) {
+          assert.equal(picturesConfusable(ids[left]!, ids[right]!), false);
+        }
+      }
+    }
+  }
+  assert.ok(pictures > 0);
 });
 
 test('hearing a syllable does not offer the same sound', () => {
@@ -48,12 +63,30 @@ test('hearing a syllable does not offer the same sound', () => {
 });
 
 test('a later syllable question can ask for the missing piece', () => {
-  const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'current', level: 6 }, ctx(2));
-  assert.equal(question.stimulus.type, 'slots');
-  if (question.stimulus.type === 'slots') {
+  let saw = false;
+  for (let seed = 1; seed <= 24; seed += 1) {
+    const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'current', level: 6 }, ctx(seed));
+    if (question.stimulus.type !== 'slots') continue;
     const correct = question.choices.find((choice) => choice.id === question.correctId);
     assert.equal(correct?.label, question.stimulus.parts[question.stimulus.blank]);
+    saw = true;
   }
+  assert.equal(saw, true);
+});
+
+test('new syllable choices keep one consonant and change only the vowel', () => {
+  let saw = false;
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'current', level: 5 }, ctx(seed));
+    if (question.activity !== 'syllable-first' && question.activity !== 'syllable-vowel') continue;
+    const letter = consonantLetter(question.choices.find((choice) => choice.id === question.correctId)?.label ?? '');
+    assert.ok(letter);
+    for (const choice of question.choices) assert.equal(consonantLetter(choice.label ?? ''), letter);
+    assert.equal(new Set(question.choices.map((choice) => choice.label)).size, question.choices.length);
+    assert.ok(question.choices.some((choice) => choice.id === question.correctId));
+    saw = true;
+  }
+  assert.equal(saw, true);
 });
 
 test('math questions keep the expression left to right', () => {
@@ -63,8 +96,8 @@ test('math questions keep the expression left to right', () => {
 });
 
 test('a missed word comes back as the same word', () => {
-  const question = buildFromPlan('words', { phase: 'mix', bucket: 'recycle', level: 1, itemId: 'w:aba' }, ctx(2));
-  assert.equal(question.correctId, 'aba');
+  const question = buildFromPlan('words', { phase: 'mix', bucket: 'recycle', level: 1, itemId: 'w:dag' }, ctx(2));
+  assert.equal(question.correctId, 'dag');
 });
 
 test('without sound, a heard syllable stays visible', () => {

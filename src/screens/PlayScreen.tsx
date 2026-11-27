@@ -4,12 +4,14 @@ import { QuestionView, SpeakerIcon } from '../components/QuestionView.tsx';
 import type { Choice } from '../game/build.ts';
 import { Dini, type DiniPose } from '../components/Dini.tsx';
 import { GoalMoment, NavIcon, ScreenDressing, StarMark } from '../components/Sport.tsx';
+import { LevelBadge } from '../components/LevelBadge.tsx';
 import { words, syllables } from '../content/bank.ts';
 import { applyAnswer, beginSession, RULES } from '../engine/adaptive.ts';
+import { levelTitle } from '../engine/levels.ts';
 import { buildFromPlan, type Question } from '../game/build.ts';
 import { currentBias, planQuestion } from '../engine/select.ts';
 import type { SessionState, WorldId, WorldState } from '../engine/types.ts';
-import { speechRate, type SaveData } from '../storage/save.ts';
+import { activeProfile, speechRate, type SaveData, type TypeStat } from '../storage/save.ts';
 
 const PRAISE = ['כָּל הַכָּבוֹד!', 'מְעוּלֶּה!', 'יוֹפִי!', 'נָכוֹן מְאֹד!', 'אֵיזֶה יוֹפִי!'];
 
@@ -24,9 +26,21 @@ export function PlayScreen({
   save: SaveData;
   onWorld: (world: WorldState, star: boolean) => void;
   onExit: () => void;
-  onDone: (summary: { worldState: WorldState; stars: number; asked: number; level: number; leveledUp: boolean }) => void;
+  onDone: (summary: {
+    worldState: WorldState;
+    stars: number;
+    asked: number;
+    correct: number;
+    level: number;
+    levelStart: number;
+    durationMs: number;
+    challengesSolved: number;
+    byType: Record<string, TypeStat>;
+    leveledUp: boolean;
+  }) => void;
 }) {
-  const [boot] = useState(() => beginSession(save.worlds[worldId]));
+  const profile = save.profiles.find((item) => item.id === save.activeProfileId) ?? save.profiles[0];
+  const [boot] = useState(() => beginSession(profile?.worlds[worldId] ?? save.profiles[0]!.worlds[worldId]));
   const [world, setWorld] = useState<WorldState>(boot.world);
   const [session, setSession] = useState<SessionState>(boot.session);
   const [question, setQuestion] = useState<Question>(() => makeQuestion(worldId, boot.world, boot.session, null, save));
@@ -39,7 +53,15 @@ export function PlayScreen({
   const [leaving, setLeaving] = useState(false);
   const [reading, setReading] = useState(false);
   const [readingId, setReadingId] = useState<string | null>(null);
+  const [levelNote, setLevelNote] = useState<string | null>(null);
   const shownAt = useRef(0);
+  const stats = useRef({
+    startedAt: Date.now(),
+    levelStart: boot.world.level,
+    byType: {} as Record<string, TypeStat>,
+    challengesSolved: 0,
+    correct: 0,
+  });
   const lock = useRef(false);
   const finished = useRef(false);
   const timer = useRef<number | null>(null);
@@ -64,10 +86,10 @@ export function PlayScreen({
     const think = window.setTimeout(() => {
       setPose((current) => (current === 'pointing' ? 'thinking' : current));
     }, 8000);
-    const current = saveRef.current;
-    if (current.settings.sound) {
+    const current = activeProfile(saveRef.current);
+    if (current?.settings.sound) {
       setReading(true);
-      void playSequence(question.speak, speechRate(current)).then(() => {
+      void playSequence(question.speak, speechRate(saveRef.current)).then(() => {
         if (live.current) setReading(false);
       });
     }
@@ -79,13 +101,40 @@ export function PlayScreen({
     };
   }, [question]);
 
+  function payload(nextWorld: WorldState, nextSession: SessionState, leveledUp: boolean) {
+    return {
+      worldState: nextWorld,
+      stars: nextSession.stars,
+      asked: nextSession.asked,
+      correct: stats.current.correct,
+      level: nextWorld.level,
+      levelStart: stats.current.levelStart,
+      durationMs: Date.now() - stats.current.startedAt,
+      challengesSolved: stats.current.challengesSolved,
+      byType: stats.current.byType,
+      leveledUp,
+    };
+  }
+
+  function note(correct: boolean) {
+    const key = question.activity ?? question.world;
+    const row = stats.current.byType[key] ?? { asked: 0, correct: 0 };
+    row.asked += 1;
+    if (correct) {
+      row.correct += 1;
+      stats.current.correct += 1;
+      if (question.challenge) stats.current.challengesSolved += 1;
+    }
+    stats.current.byType[key] = row;
+  }
+
   function finishLater(nextWorld: WorldState, nextSession: SessionState, correct: boolean, leveledUp: boolean) {
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       if (!live.current || finished.current) return;
       if (nextSession.asked >= RULES.sessionLength) {
         finished.current = true;
-        onDone({ worldState: nextWorld, stars: nextSession.stars, asked: nextSession.asked, level: nextWorld.level, leveledUp });
+        onDone(payload(nextWorld, nextSession, leveledUp));
         return;
       }
       lock.current = false;
@@ -94,12 +143,13 @@ export function PlayScreen({
       setWrongIds([]);
       setReveal(false);
       setPose('pointing');
+      setLevelNote(null);
       setQuestion(makeQuestion(worldId, nextWorld, nextSession, nextSession.lastItemId, save));
     }, correct ? 1200 : 1800);
   }
 
   function speakLine(text: string, audioId?: string) {
-    if (!saveRef.current.settings.sound) return;
+    if (!activeProfile(saveRef.current)?.settings.sound) return;
     void playSequence([{ text, audioId }], speechRate(saveRef.current));
   }
 
@@ -170,22 +220,29 @@ export function PlayScreen({
       setWorld(applied.world);
       setSession(applied.session);
       onWorld(applied.world, applied.outcome.star);
+      note(correct);
       const levelChange = applied.outcome.type === 'scored' ? applied.outcome.levelChange : null;
+      if (levelChange === 'down') setLevelNote(`בְּסֵדֶר גָּמוּר. ${levelTitle(applied.world.level)}`);
+      if (levelChange === 'up') setLevelNote(null);
       if (!correct) {
         setAttempt(2);
         setWrongIds([choiceId]);
         setPose('encouraging');
         setFeedback({ correct: false, pickedId: choiceId, phrase: 'נַסֵּה שׁוּב' });
-        if (save.settings.sound) softMiss();
+        if (profile?.settings.sound) softMiss();
         speakLine('נַסֵּה שׁוּב');
         shownAt.current = performance.now();
         return;
       }
       lock.current = true;
-      const phrase = PRAISE[applied.session.asked % PRAISE.length]!;
+      const phrase = levelChange === 'up'
+        ? `עָלִיתָ! ${levelTitle(applied.world.level)}`
+        : applied.outcome.type === 'placement' && applied.outcome.placedNow
+          ? `${PRAISE[applied.session.asked % PRAISE.length]!} ${levelTitle(applied.world.level)}`
+          : PRAISE[applied.session.asked % PRAISE.length]!;
       setPose(levelChange === 'up' ? 'celebrating' : 'happy');
       setFeedback({ correct: true, pickedId: choiceId, phrase, goal: levelChange === 'up' });
-      if (save.settings.sound) sparkle();
+      if (profile?.settings.sound) sparkle();
       speakLine(phrase);
       finishLater(applied.world, applied.session, true, levelChange === 'up');
       return;
@@ -194,7 +251,7 @@ export function PlayScreen({
       lock.current = true;
       setPose('happy');
       setFeedback({ correct: true, pickedId: choiceId, phrase: 'נָכוֹן!' });
-      if (save.settings.sound) sparkle();
+      if (profile?.settings.sound) sparkle();
       speakLine('נָכוֹן!');
       finishLater(world, session, true, false);
       return;
@@ -205,7 +262,7 @@ export function PlayScreen({
     setPose('encouraging');
     const answer = question.choices.find((choice) => choice.id === question.correctId);
     setFeedback({ correct: false, pickedId: choiceId, phrase: 'הִנֵּה הַתְּשׁוּבָה' });
-    if (save.settings.sound) {
+    if (profile?.settings.sound) {
       softMiss();
       const spoken = answerSpeech(answer);
       if (spoken.text) void playSequence([spoken], speechRate(save));
@@ -220,15 +277,17 @@ export function PlayScreen({
         <button type="button" className="icon-button" data-testid="home" onClick={() => setLeaving(true)} aria-label="לַמַּפָּה">
           <NavIcon name="home" />
         </button>
-        <div className="dots" aria-label={`שְׁאֵלָה ${Math.min(session.asked + 1, RULES.sessionLength)} מִתּוֹךְ ${RULES.sessionLength}`}>
+        <LevelBadge world={world} />
+      </header>
+      <div className="dots" aria-label={`שְׁאֵלָה ${Math.min(session.asked + 1, RULES.sessionLength)} מִתּוֹךְ ${RULES.sessionLength}`}>
           {Array.from({ length: RULES.sessionLength }, (_, index) => (
             <StarMark key={index} filled={index < session.asked} />
           ))}
         </div>
-      </header>
+      {levelNote ? <p className="level-note">{levelNote}</p> : null}
       <div className="play-main">
         <div className="dini-col">
-          <Dini pose={pose} size={148} />
+          <Dini pose={pose} size={112} />
         </div>
         <div className="prompt-row">
           <button
@@ -272,13 +331,7 @@ export function PlayScreen({
               if (finished.current) return;
               if (session.asked >= RULES.sessionLength) {
                 finished.current = true;
-                onDone({
-                  worldState: world,
-                  stars: session.stars,
-                  asked: session.asked,
-                  level: world.level,
-                  leveledUp: pose === 'celebrating',
-                });
+                onDone(payload(world, session, pose === 'celebrating'));
                 return;
               }
               lock.current = false;
@@ -317,7 +370,8 @@ function makeQuestion(worldId: WorldId, world: WorldState, session: SessionState
     syllables,
     rng: Math.random,
     avoidId,
-    soundOn: save.settings.sound,
+    soundOn: activeProfile(save)?.settings.sound !== false,
+    avoidIds: session.seenIds,
     bias: currentBias(world),
   });
 }
