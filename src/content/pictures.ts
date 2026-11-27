@@ -1,0 +1,51 @@
+import wordArtIds from './word-art.json' with { type: 'json' };
+
+/** Words whose picture is unclear or shows a different object. Kept on disk for a later redraw. */
+export const PICTURE_BLOCKED = new Set([
+  'daf',
+  'ima',
+  'pita',
+  'barvaz',
+  'gag',
+  'gdi',
+  'kadur',
+  'kapit',
+  'yam',
+]);
+
+/** Never show both of these in one picture question. */
+export const CONFUSABLE_PAIRS: readonly (readonly [string, string])[] = [
+  ['ez', 'gdi'],
+  ['kaf', 'kapit'],
+  ['kad', 'kankan'],
+  ['barvaz', 'efroach'],
+  ['mayim', 'yam'],
+  ['magash', 'tsalachat'],
+  ['bayit', 'gag'],
+  ['zeev', 'kelev'],
+  ['lechem', 'chala'],
+  ['lechem', 'pita'],
+  ['chala', 'pita'],
+  ['chamanit', 'perach'],
+  ['naal', 'sandal'],
+  ['naal', 'magaf'],
+  ['etsba', 'yad'],
+  ['anan', 'geshem'],
+  ['tsipor', 'chasida'],
+  ['tsipor', 'yanshuf'],
+  ['yatush', 'zvuv'],
+  ['mechonit', 'masait'],
+  ['safam', 'zakan'],
+  ['shual', 'kelev'],
+];
+
+export const WORD_ART_IDS = wordArtIds as readonly string[];
+const WORD_ART = new Set(WORD_ART_IDS);
+
+export function hasWordArt(id: string): boolean {
+  return WORD_ART.has(id) && !PICTURE_BLOCKED.has(id);
+}
+
+export function wordsConflict(a: string, b: string): boolean {
+  return CONFUSABLE_PAIRS.some(([left, right]) => (left === a && right === b) || (left === b && right === a));
+}

@@ -6,32 +6,13 @@ const syllablesIn = JSON.parse(readFileSync(`${upload}/syllables_0c48.json`, 'ut
 const previous = JSON.parse(readFileSync(new URL('../src/content/words.json', import.meta.url), 'utf8'));
 const emojiById = new Map(previous.map((word) => [word.id, word.emoji]));
 
-const categoryEmoji = {
-  animals: '🐾',
-  food: '🍎',
-  nature: '🌿',
-  home: '🏠',
-  objects: '📦',
-  people: '🧒',
-  body: '✋',
-  vehicles: '🚗',
-  kitchen: '🍳',
-  school: '📚',
-  clothes: '👕',
-  toys: '🎈',
-  places: '🗺️',
-  tools: '🔧',
-  house: '🏡',
-  music: '🎵',
-};
-
 const words = wordsIn.map((word) => ({
   id: word.id,
   word: word.word_niqqud,
   plain: word.word_plain,
   syllables: word.syllables,
   syllableCount: word.syllable_count,
-  emoji: emojiById.get(word.id) ?? categoryEmoji[word.category] ?? '✨',
+  emoji: emojiById.get(word.id) ?? '',
   category: word.category,
   level: word.level,
   difficulty: word.difficulty_score,

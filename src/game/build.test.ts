@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { syllables, words } from '../content/bank.ts';
-import { mulberry32 } from '../engine/math.ts';
-import { buildFromPlan, type BuildCtx } from './build.ts';
+import { hasWordArt, wordsConflict } from '../content/pictures.ts';
+import { generateMathQuestion, mulberry32 } from '../engine/math.ts';
+import { buildFromPlan, VOWEL_META, type BuildCtx } from './build.ts';
+import { analyzeSyllable, onsetKey, signFamily } from './hebrew.ts';
 
 function ctx(seed: number, soundOn = true): BuildCtx {
   return { words, syllables, rng: mulberry32(seed), avoidId: null, soundOn, bias: 'any' };
@@ -65,6 +67,114 @@ test('math questions keep the expression left to right', () => {
 test('a missed word comes back as the same word', () => {
   const question = buildFromPlan('words', { phase: 'mix', bucket: 'recycle', level: 1, itemId: 'w:aba' }, ctx(2));
   assert.equal(question.correctId, 'aba');
+});
+
+test('picture questions use a real picture for every card', () => {
+  const seen = new Set<string>();
+  for (let seed = 1; seed <= 40; seed += 1) {
+    for (const level of [1, 2, 3, 4, 5, 6]) {
+      const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level }, ctx(seed * 10 + level));
+      assert.equal(question.choiceMode, 'image');
+      const ids = question.choices.map((choice) => choice.imageId);
+      assert.equal(new Set(ids).size, ids.length);
+      assert.ok(ids.includes(question.correctId));
+      for (const id of ids) {
+        assert.equal(hasWordArt(id ?? ''), true, id);
+        seen.add(id ?? '');
+      }
+      for (let i = 0; i < ids.length; i += 1) {
+        for (let j = i + 1; j < ids.length; j += 1) {
+          assert.equal(wordsConflict(ids[i] ?? '', ids[j] ?? ''), false);
+        }
+      }
+    }
+  }
+  assert.ok(seen.size > 20);
+});
+
+test('a missed count question stays a count question', () => {
+  const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'recycle', level: 3, itemId: 'sd:banana' }, ctx(3));
+  assert.equal(question.prompt, 'כַּמָּה הֲבָרוֹת יֵשׁ בַּמִּלָּה?');
+  assert.equal(question.correctId, '3');
+  assert.equal(question.world, 'syllables');
+});
+
+test('first-syllable options share a consonant and differ by vowel', () => {
+  let saw = false;
+  for (let seed = 1; seed <= 30; seed += 1) {
+    const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'current', level: 3 }, ctx(seed));
+    if (question.prompt !== 'מַה הַהֲבָרָה הָרִאשׁוֹנָה?') continue;
+    saw = true;
+    const labels = question.choices.map((choice) => choice.label ?? '');
+    assert.equal(new Set(labels).size, labels.length);
+    assert.ok(labels.includes(question.correctId));
+    const keys = new Set(labels.map((label) => onsetKey(label)));
+    assert.equal(keys.size, 1);
+    const sounds = labels.map((label) => analyzeSyllable(label).sound);
+    assert.equal(new Set(sounds).size, sounds.length);
+    const word = words.find((item) => item.id === question.itemId.slice(3));
+    assert.equal(question.correctId, word?.syllables[0]);
+  }
+  assert.equal(saw, true);
+});
+
+test('a missing syllable is not given away by its first letter', () => {
+  const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'current', level: 6 }, ctx(2));
+  assert.equal(question.stimulus.type, 'slots');
+  const labels = question.choices.map((choice) => choice.label ?? '');
+  assert.equal(new Set(labels.map((label) => onsetKey(label))).size, 1);
+  assert.equal(new Set(labels.map((label) => analyzeSyllable(label).sound)).size, labels.length);
+});
+
+test('the same vowel sign is not also marked wrong', () => {
+  let saw = false;
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'current', level: 2 }, ctx(seed));
+    if (question.prompt !== 'אֵיפֹה יֵשׁ אֶת אוֹתוֹ סִימָן?') continue;
+    saw = true;
+    const target = syllables.find((item) => item.id === question.itemId.slice(3));
+    assert.ok(target);
+    const chosen = question.choices.map((choice) => syllables.find((item) => item.id === choice.id));
+    assert.ok(chosen.every((item) => item));
+    const sounds = chosen.map((item) => item?.soundId);
+    assert.equal(new Set(sounds).size, sounds.length);
+    const correct = chosen.find((item) => item?.id === question.correctId);
+    assert.equal(signFamily(correct?.vowel ?? ''), signFamily(target?.vowel ?? ''));
+    for (const item of chosen) {
+      if (item?.id === question.correctId) continue;
+      assert.notEqual(signFamily(item?.vowel ?? ''), signFamily(target?.vowel ?? ''));
+      assert.notEqual(item?.soundId, target?.soundId);
+    }
+  }
+  assert.equal(saw, true);
+});
+
+test('a vowel question does not say the answer and does not repeat a name', () => {
+  let saw = false;
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const question = buildFromPlan('syllables', { phase: 'mix', bucket: 'recycle', level: 3, itemId: 'sy:alef_holam_4' }, ctx(seed));
+    if (question.choiceMode !== 'vowel') continue;
+    saw = true;
+    const labels = question.choices.map((choice) => choice.label);
+    assert.equal(new Set(labels).size, labels.length);
+    const names = question.speak.map((line) => line.text);
+    assert.ok(!names.includes(VOWEL_META.holam?.name));
+    assert.equal(question.correctId, 'holam');
+    for (const choice of question.choices) {
+      if (choice.id === 'holam') continue;
+      assert.notEqual(signFamily(choice.id), 'holam');
+    }
+  }
+  assert.equal(saw, true);
+});
+
+test('story sums do not say one balls', () => {
+  for (let seed = 1; seed <= 80; seed += 1) {
+    const question = generateMathQuestion(5, mulberry32(seed));
+    if (question.kind !== 'story') continue;
+    assert.equal(question.prompt.includes('\u20661\u2069 כַּדּוּר'), false);
+    assert.equal(question.prompt.includes('\u20661\u2069 מַדְלִי'), false);
+  }
 });
 
 test('without sound, a heard syllable stays visible', () => {

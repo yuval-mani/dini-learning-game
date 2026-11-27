@@ -295,8 +295,8 @@ function storyQuestion(level: number, rng: () => number): MathQuestion {
   let b = 1;
   let result = 0;
   if (story.op === 'add') {
-    result = integer(rng, 3, 10);
-    a = integer(rng, 1, result - 1);
+    result = integer(rng, 4, 10);
+    a = integer(rng, 2, result - 1);
     b = result - a;
   } else {
     a = integer(rng, 3, 10);

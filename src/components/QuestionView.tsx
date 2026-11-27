@@ -53,7 +53,7 @@ function Stimulus({ question }: { question: Question }) {
   if (stimulus.type === 'word') {
     return (
       <div className="stimulus paper">
-        {stimulus.imageId ? <WordArt id={stimulus.imageId} emoji={stimulus.emoji ?? '✨'} alt="" /> : null}
+        {stimulus.imageId ? <WordArt id={stimulus.imageId} alt="" /> : null}
         <p className="vowels stimulus-word">{stimulus.text}</p>
       </div>
     );
@@ -96,7 +96,7 @@ function Stimulus({ question }: { question: Question }) {
   if (stimulus.type === 'slots') {
     return (
       <div className="stimulus paper">
-        <WordArt id={stimulus.imageId} emoji={stimulus.emoji} alt="" />
+        {stimulus.imageId ? <WordArt id={stimulus.imageId} alt="" /> : null}
         <p className="slots" dir="rtl">
           {stimulus.parts.map((part, index) => (
             <span key={`${part}-${index}`} className={index === stimulus.blank ? 'slot blank' : 'slot'}>
@@ -148,7 +148,7 @@ function ChoiceButton({
         onClick={() => onChoose(choice.id)}
         aria-label={mode === 'image' ? `תְּמוּנָה ${index + 1}` : choice.label}
       >
-        {mode === 'image' && choice.imageId ? <WordArt id={choice.imageId} emoji={choice.emoji ?? '✨'} alt="" /> : null}
+        {mode === 'image' && choice.imageId ? <WordArt id={choice.imageId} alt="" /> : null}
         {mode === 'vowel' ? <span className="vowels vowel-sample">{choice.sample}</span> : null}
         {mode === 'cluster' ? (
           <span className="cluster" data-count={choice.label}>
