@@ -25,21 +25,27 @@ export function stopAudio(): void {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
-function hebrewVoice(): SpeechSynthesisVoice | undefined {
+export type SpeechLang = 'he' | 'en';
+
+function voiceFor(lang: SpeechLang): SpeechSynthesisVoice | undefined {
   if (!('speechSynthesis' in window)) return undefined;
-  return window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith('he'));
+  return window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(lang));
 }
 
-function speak(text: string, rate: number, mine: number): Promise<void> {
+function hebrewVoice(): SpeechSynthesisVoice | undefined {
+  return voiceFor('he');
+}
+
+function speak(text: string, rate: number, mine: number, lang: SpeechLang = 'he'): Promise<void> {
   return new Promise((resolve) => {
     if (mine !== token || !('speechSynthesis' in window)) {
       resolve();
       return;
     }
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'he-IL';
+    utter.lang = lang === 'en' ? 'en-US' : 'he-IL';
     utter.rate = rate;
-    const voice = hebrewVoice();
+    const voice = voiceFor(lang);
     if (voice) utter.voice = voice;
     utter.onend = () => resolve();
     utter.onerror = () => resolve();
@@ -84,12 +90,12 @@ function tryFile(id: string, mine: number): Promise<boolean> {
   });
 }
 
-export async function playSequence(parts: { text: string; audioId?: string }[], rate: number): Promise<boolean> {
+export async function playSequence(parts: { text: string; audioId?: string; lang?: SpeechLang }[], rate: number): Promise<boolean> {
   const mine = ++token;
   for (const part of parts) {
     if (mine !== token) return false;
     const played = part.audioId ? await tryFile(part.audioId, mine) : false;
-    if (!played) await speak(part.text, rate, mine);
+    if (!played) await speak(part.text, rate, mine, part.lang);
     if (mine !== token) return false;
   }
   return mine === token;

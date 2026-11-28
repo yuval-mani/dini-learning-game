@@ -104,7 +104,7 @@ export function PlayScreen({
   }
 
   function answerSpeech(choice: Choice | undefined) {
-    return { text: choice?.speakText ?? choice?.label ?? '', audioId: choice?.audioId };
+    return { text: choice?.speakText ?? choice?.label ?? '', audioId: choice?.audioId, lang: choice?.speakLang };
   }
 
   async function readAloud() {
@@ -122,7 +122,7 @@ export function PlayScreen({
       setReadingId(null);
       return;
     }
-    if (worldId !== 'words') {
+    if (worldId !== 'words' && worldId !== 'english') {
       for (const choice of question.choices) {
         setReadingId(choice.id);
         const heard = await playSequence([answerSpeech(choice)], rate);
