@@ -40,6 +40,11 @@ export function PlayScreen({
   const [reading, setReading] = useState(false);
   const [readingId, setReadingId] = useState<string | null>(null);
   const shownAt = useRef(0);
+  // Every item asked this round, so a word is not asked twice (in any form) while fresh ones remain.
+  const asked = useRef<string[]>([]);
+  useEffect(() => {
+    asked.current.push(question.itemId);
+  }, [question.itemId]);
   const lock = useRef(false);
   const finished = useRef(false);
   const timer = useRef<number | null>(null);
@@ -94,7 +99,7 @@ export function PlayScreen({
       setWrongIds([]);
       setReveal(false);
       setPose('pointing');
-      setQuestion(makeQuestion(worldId, nextWorld, nextSession, nextSession.lastItemId, save));
+      setQuestion(makeQuestion(worldId, nextWorld, nextSession, nextSession.lastItemId, save, asked.current));
     }, correct ? 1200 : 1800);
   }
 
@@ -287,7 +292,7 @@ export function PlayScreen({
               setAttempt(1);
               setWrongIds([]);
               setReveal(false);
-              setQuestion(makeQuestion(worldId, world, session, session.lastItemId, save));
+              setQuestion(makeQuestion(worldId, world, session, session.lastItemId, save, asked.current));
             }}
           >
             הַמְשֵׁךְ
@@ -311,7 +316,7 @@ export function PlayScreen({
   );
 }
 
-function makeQuestion(worldId: WorldId, world: WorldState, session: SessionState, avoidId: string | null, save: SaveData): Question {
+function makeQuestion(worldId: WorldId, world: WorldState, session: SessionState, avoidId: string | null, save: SaveData, recent: readonly string[] = []): Question {
   const plan = planQuestion(world, session, Math.random);
   return buildFromPlan(worldId, plan, {
     words,
@@ -321,5 +326,6 @@ function makeQuestion(worldId: WorldId, world: WorldState, session: SessionState
     grade: save.grades[worldId],
     soundOn: save.settings.sound,
     bias: currentBias(world),
+    recent,
   });
 }

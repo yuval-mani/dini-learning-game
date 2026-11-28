@@ -53,3 +53,22 @@ test('a missed English question comes back the same', () => {
     assert.equal(again.correctId, first.correctId);
   }
 });
+
+test('a round does not repeat a word while fresh ones are left, in any kind of question', () => {
+  for (const grade of [1, 2]) {
+    for (let level = 1; level <= 6; level += 1) {
+      const recent: string[] = [];
+      for (let round = 0; round < 10; round += 1) {
+        const question = buildFromPlan('english', { phase: 'mix', bucket: 'current', level }, { ...ctx(level * 100 + round + grade, grade), recent, avoidId: recent[recent.length - 1] ?? null });
+        const word = question.itemId.split(':').pop()!;
+        assert.equal(recent.some((itemId) => itemId.split(':').pop() === word), false, `grade ${grade} step ${level}: ${word} came back`);
+        recent.push(question.itemId);
+      }
+    }
+  }
+});
+
+test('enough English words for a fresh round at every step', () => {
+  assert.ok(englishWords.length >= 170);
+  for (let level = 1; level <= 3; level += 1) assert.ok(englishWords.filter((word) => word.level === level).length >= 12, `level ${level}`);
+});
