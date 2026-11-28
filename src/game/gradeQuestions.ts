@@ -544,12 +544,13 @@ export function gradeWordActivity(grade: number, level: number, ctx: BuildCtx): 
     return question ?? read();
   };
   const sen = () => {
-    const pool = nearby(sentences.filter((item) => item.grade <= grade), grade === 2 ? level : 6);
+    // Grade ג׳ reads its own sentences, written without nikud; grade ב׳ reads the vowelled ones.
+    const pool = nearby(sentences.filter((item) => (grade >= 3 ? item.grade === 3 : item.grade <= grade)), level);
     return retag(sentenceQuestion(pool[Math.floor(ctx.rng() * pool.length)]!, ctx), level);
   };
   const menu: Record<number, (() => Question)[]> =
     grade >= 3
-      ? { 1: [read], 2: [read, pic], 3: [read, pic, opp], 4: [pic, opp, plu], 5: [odd, opp, plu], 6: [odd, pic, opp, plu] }
+      ? { 1: [read, sen], 2: [read, pic, sen], 3: [read, pic, opp, sen], 4: [pic, opp, plu, sen], 5: [odd, opp, plu, sen], 6: [odd, pic, opp, plu, sen] }
       : { 1: [read, sen], 2: [read, pic, sen], 3: [read, pic, plu, sen], 4: [pic, plu, opp, sen], 5: [read, plu, opp, sen, odd], 6: [pic, opp, plu, sen, odd] };
   const options = menu[level] ?? menu[1]!;
   return options[Math.floor(roll * options.length)]!();

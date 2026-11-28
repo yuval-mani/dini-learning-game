@@ -180,5 +180,11 @@
   {"id": "trumpet", "art": "chatsotsra", "level": 6},
   {"id": "sunflower", "art": "chamanit", "level": 6},
   {"id": "wallet", "art": "arnak", "level": 6},
-  {"id": "kettle", "art": "kankan", "level": 6}
+  {"id": "kettle", "art": "kankan", "level": 6},
+  {"id": "river", "art": "nachal", "level": 3},
+  {"id": "backpack", "art": "tarmil", "level": 3},
+  {"id": "wagon", "art": "agala", "level": 4},
+  {"id": "flute", "art": "chalil", "level": 4},
+  {"id": "squid", "art": "kalmar", "level": 5},
+  {"id": "jug", "art": "kad", "level": 5}
 ]

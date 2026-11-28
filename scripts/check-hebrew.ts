@@ -62,7 +62,8 @@ for (const item of plurals) {
   item.wrongFull.forEach((form, index) => add(`plural ${item.id}.wrongFull${index}`, form));
 }
 for (const item of sentences) {
-  add(`sentence ${item.id}`, item.text.replace('___', 'מָה'));
+  // Grade ג׳ sentences are written without nikud, so the blank gets a plain word too.
+  add(`sentence ${item.id}`, item.text.replace('___', item.grade >= 3 ? 'מה' : 'מָה'));
   add(`sentence ${item.id}.answer`, item.answer);
   item.wrong.forEach((form, index) => add(`sentence ${item.id}.wrong${index}`, form));
 }
