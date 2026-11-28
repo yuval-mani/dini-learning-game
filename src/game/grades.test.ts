@@ -233,3 +233,15 @@ test('a wrong plural never sounds the same as the right one (צִפּוֹרִי�
   }
   assert.equal(say('צִפּוֹרִים'), say('צִפֳּרִים'), 'the check itself hears these two as one word');
 });
+
+test('new stickers stay new until the album is opened; old saves see their stickers as seen', async () => {
+  const { markStickersSeen, unseenStickers, loadSave } = await import('../storage/save.ts');
+  const save = { ...defaultSave(), stickers: ['chatul', 'kelev'], seenStickers: ['chatul'] };
+  assert.deepEqual(unseenStickers(save), ['kelev']);
+  assert.deepEqual(unseenStickers(markStickersSeen(save)), []);
+  // A save written before seenStickers existed: nothing collected earlier is shown as new.
+  const store = new Map<string, string>([['old', JSON.stringify({ version: 1, stickers: ['chatul', 'medal'] })]]);
+  (globalThis as { localStorage?: unknown }).localStorage = { getItem: (key: string) => store.get(key) ?? null };
+  assert.deepEqual(unseenStickers(loadSave('old')), []);
+  delete (globalThis as { localStorage?: unknown }).localStorage;
+});

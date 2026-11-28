@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dini, HeadIcon, Wings } from '../components/Dini.tsx';
+import { StickerReveal } from '../components/StickerReveal.tsx';
 import { GoalMoment, NavIcon, ScreenDressing, SlotImage, StarMark, StickerFace } from '../components/Sport.tsx';
 import { stickerSets, stickers } from '../content/bank.ts';
 import { RULES } from '../engine/adaptive.ts';
 import { GRADE_LETTER, GRADE_NAME, WORLD_GRADES, type Grade } from '../engine/grades.ts';
 import { nextStarSticker, roundScore, starsUntilNextWing, wingStage } from '../engine/rewards.ts';
 import type { WorldId } from '../engine/types.ts';
-import { cleanName, resetProgress, setWorldLevel, type SaveData } from '../storage/save.ts';
+import { cleanName, resetProgress, setWorldLevel, type SaveData, speechRate, unseenStickers } from '../storage/save.ts';
 
 export const WORLDS: { id: WorldId; title: string; blurb: string; icon: string; emoji?: string }[] = [
   { id: 'words', title: 'אִי הַמִּלִּים', blurb: 'קוֹרְאִים מִלָּה וּבוֹחֲרִים תְּמוּנָה', icon: 'world_words' },
@@ -119,7 +120,10 @@ export function MapScreen({
       ) : null}
       <nav className="map-nav">
         <button type="button" className="text-button" data-testid="activity-button" onClick={onProgress}>הַפְּעִילוּת שֶׁלִּי</button>
-        <button type="button" className="text-button" data-testid="stickers" onClick={onAlbum}>הַמַּדְבֵּקוֹת</button>
+        <button type="button" className="text-button album-button" data-testid="stickers" onClick={onAlbum}>
+          הַמַּדְבֵּקוֹת
+          {unseenStickers(save).length > 0 ? <span className="new-count" data-testid="new-count" aria-label={`${unseenStickers(save).length} חֲדָשׁוֹת`}>{unseenStickers(save).length}</span> : null}
+        </button>
         <button type="button" className="text-button ghost parent-lock" data-testid="parent" onClick={onParent}><NavIcon name="parent_lock" /> לְמְבֻגָּרִים</button>
       </nav>
     </section>
@@ -134,6 +138,7 @@ export function ProgressScreen({
   onMap,
   onAgain,
   world,
+  onAlbum,
 }: {
   save: SaveData;
   celebrate: boolean;
@@ -142,7 +147,9 @@ export function ProgressScreen({
   world?: WorldId;
   onMap: () => void;
   onAgain?: () => void;
+  onAlbum?: (id: string) => void;
 }) {
+  const [revealed, setRevealed] = useState(false);
   const stage = wingStage(save.totalStars);
   const remaining = starsUntilNextWing(save.totalStars);
   const next = nextStarSticker(stickers, save.stickers, save.totalStars);
@@ -151,6 +158,16 @@ export function ProgressScreen({
     <section className="screen progress-screen dressed" data-testid="progress">
       <ScreenDressing />
       {celebrate ? <GoalMoment /> : null}
+      {newStickers.length > 0 && !revealed ? (
+        <StickerReveal
+          ids={newStickers}
+          owned={save.stickers}
+          soundOn={save.settings.sound}
+          rate={speechRate(save)}
+          onAlbum={onAlbum}
+          onDone={() => setRevealed(true)}
+        />
+      ) : null}
       <h1 className="vowels">{title}</h1>
       {sessionStars != null ? (
         <div className="round-score" aria-label={`צִיּוּן ${roundScore(sessionStars)} מִתּוֹךְ 3`} data-testid="round-score">
@@ -194,8 +211,25 @@ export function ProgressScreen({
   );
 }
 
-export function AlbumScreen({ save, onBack }: { save: SaveData; onBack: () => void }) {
+export function AlbumScreen({
+  save,
+  onBack,
+  onSeen,
+  highlight,
+}: {
+  save: SaveData;
+  onBack: () => void;
+  onSeen?: () => void;
+  highlight?: string;
+}) {
   const owned = new Set(save.stickers);
+  // What was new when the album opened stays marked for this visit, then counts as seen.
+  const [fresh] = useState(() => new Set(unseenStickers(save)));
+  useEffect(() => {
+    onSeen?.();
+    if (highlight) document.querySelector(`[data-sticker="${highlight}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <section className="screen album-screen">
       <header className="topbar">
@@ -218,8 +252,13 @@ export function AlbumScreen({ save, onBack }: { save: SaveData; onBack: () => vo
               {inSet.map((sticker) => {
                 const open = owned.has(sticker.id);
                 return (
-                  <article key={sticker.id} className={open ? 'sticker open' : 'sticker locked'}>
-                    {open ? <StickerFace id={sticker.id} emoji={sticker.emoji} art={sticker.art} label={sticker.name} /> : <span>◌</span>}
+                  <article
+                    key={sticker.id}
+                    data-sticker={sticker.id}
+                    className={[open ? 'sticker open' : 'sticker locked', fresh.has(sticker.id) ? 'fresh' : '', highlight === sticker.id ? 'just-stuck' : ''].join(' ').trim()}
+                  >
+                    {fresh.has(sticker.id) ? <span className="new-ribbon">חָדָשׁ</span> : null}
+                    {open ? <StickerFace id={sticker.id} emoji={sticker.emoji} art={sticker.art} label={sticker.name} /> : <span className="locked-mark" aria-hidden="true">?</span>}
                     <strong>{open ? sticker.name : sticker.hint}</strong>
                   </article>
                 );

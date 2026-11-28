@@ -7,7 +7,7 @@ import { ChooseScreen, EnglishApp, EnglishLogin } from './english/EnglishScreens
 import { rememberedLogin, type Login } from './english/roster.ts';
 import type { Grade } from './engine/grades.ts';
 import type { WorldId, WorldState } from './engine/types.ts';
-import { loadSave, recordAnswer, recordSession, speechRate, switchGrade, writeSave, type SaveData } from './storage/save.ts';
+import { loadSave, markStickersSeen, recordAnswer, recordSession, speechRate, switchGrade, writeSave, type SaveData } from './storage/save.ts';
 
 type Screen =
   | { name: 'choose' }
@@ -17,7 +17,7 @@ type Screen =
   | { name: 'map' }
   | { name: 'play'; world: WorldId }
   | { name: 'progress'; celebrate: boolean; world?: WorldId; sessionStars?: number; newStickers: string[] }
-  | { name: 'album' }
+  | { name: 'album'; highlight?: string }
   | { name: 'activity' }
   | { name: 'gate' }
   | { name: 'settings' };
@@ -112,12 +112,24 @@ export default function App() {
           world={screen.world}
           onMap={() => setScreen({ name: 'map' })}
           onAgain={screen.world ? () => setScreen({ name: 'play', world: screen.world! }) : undefined}
+          onAlbum={(id) => setScreen({ name: 'album', highlight: id })}
         />
       ) : null}
       {screen.name === 'activity' ? (
         <ActivityScreen save={save} onBack={() => setScreen({ name: 'map' })} onAlbum={() => setScreen({ name: 'album' })} />
       ) : null}
-      {screen.name === 'album' ? <AlbumScreen save={save} onBack={() => setScreen({ name: 'map' })} /> : null}
+      {screen.name === 'album' ? (
+        <AlbumScreen
+          save={save}
+          highlight={screen.highlight}
+          onSeen={() => {
+            const next = markStickersSeen(saveRef.current);
+            saveRef.current = next;
+            setSave(next);
+          }}
+          onBack={() => setScreen({ name: 'map' })}
+        />
+      ) : null}
       {screen.name === 'gate' ? (
         <GateScreen onCancel={() => setScreen({ name: 'map' })} onPass={() => setScreen({ name: 'settings' })} />
       ) : null}
