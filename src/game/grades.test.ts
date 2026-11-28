@@ -189,3 +189,22 @@ test('nothing a child sees carries a marker or a placeholder', () => {
     }
   }
 });
+
+test('the activity summary counts stars per world, rounds, days and accuracy across grades', async () => {
+  const { activitySummary, recordAnswer, recordSession } = await import('../storage/save.ts');
+  let save = defaultSave();
+  const state = { ...freshWorld(), totalAnswered: 10, totalCorrect: 8 };
+  for (let index = 0; index < 7; index += 1) save = recordAnswer(save, 'math', state, true);
+  save = recordAnswer(save, 'math', state, false);
+  save = recordSession(save, { world: 'math', worldState: state, stars: 7, asked: 10, level: 2 }, '2026-11-28').save;
+  save = { ...save, shelf: { 'math:2': { ...freshWorld(), totalAnswered: 10, totalCorrect: 4 } } };
+  const summary = activitySummary(save);
+  const math = summary.worlds.find((item) => item.world === 'math')!;
+  assert.equal(summary.totalStars, 7);
+  assert.equal(math.stars, 7);
+  assert.equal(math.answered, 20);
+  assert.equal(math.accuracy, 60);
+  assert.equal(math.rounds, 1);
+  assert.equal(summary.daysPlayed, 1);
+  assert.equal(summary.recent[0]?.world, 'math');
+});

@@ -31,6 +31,8 @@ export type SaveData = {
   /** Different days with at least one finished round, and the last such day (YYYY-MM-DD, local). */
   daysPlayed: number;
   lastDay: string;
+  /** Stars earned in each world, all grades together. Older saves start counting from now. */
+  starsByWorld: Record<WorldId, number>;
   /** Progress in the grade each world is set to now. */
   worlds: Record<WorldId, WorldState>;
   /** The grade each world is set to. */
@@ -41,6 +43,8 @@ export type SaveData = {
 };
 
 const KEY = 'dini-save-v1';
+/** Rounds kept for the activity screen. */
+const SESSION_LOG = 100;
 
 export function defaultSave(): SaveData {
   return {
@@ -51,6 +55,7 @@ export function defaultSave(): SaveData {
     finishedAny: false,
     daysPlayed: 0,
     lastDay: '',
+    starsByWorld: { words: 0, syllables: 0, math: 0, clock: 0, english: 0 },
     worlds: { words: freshWorld(), syllables: freshWorld(), math: freshWorld(), clock: freshWorld(), english: freshWorld() },
     grades: { words: 1, syllables: 1, math: 1, clock: 1, english: 1 },
     shelf: {},
@@ -89,10 +94,11 @@ function normalize(raw: unknown): SaveData {
     finishedAny: Boolean(value.finishedAny),
     daysPlayed: Math.max(0, Math.floor(Number(value.daysPlayed) || 0)),
     lastDay: typeof value.lastDay === 'string' ? value.lastDay : '',
+    starsByWorld: Object.fromEntries(WORLD_IDS.map((id) => [id, Math.max(0, Number(value.starsByWorld?.[id]) || 0)])) as Record<WorldId, number>,
     worlds,
     grades,
     shelf,
-    sessions: Array.isArray(value.sessions) ? value.sessions.slice(-12) : [],
+    sessions: Array.isArray(value.sessions) ? value.sessions.slice(-SESSION_LOG) : [],
   };
 }
 
@@ -176,6 +182,7 @@ export function recordAnswer(save: SaveData, world: WorldId, worldState: WorldSt
   return withNewStickers({
     ...save,
     totalStars: save.totalStars + (star ? 1 : 0),
+    starsByWorld: { ...save.starsByWorld, [world]: (save.starsByWorld[world] ?? 0) + (star ? 1 : 0) },
     worlds: { ...save.worlds, [world]: worldState },
   });
 }
@@ -197,7 +204,7 @@ export function recordSession(
       sessions: [
         ...save.sessions,
         { world: summary.world, stars: summary.stars, asked: summary.asked, level: summary.level, grade: save.grades[summary.world], at: Date.now() },
-      ].slice(-12),
+      ].slice(-SESSION_LOG),
     },
     { world: summary.world, stars: summary.stars, grade: save.grades[summary.world] },
   );
@@ -216,4 +223,32 @@ export function setWorldLevel(save: SaveData, world: WorldId, level: number | 'a
 
 export function speechRate(save: SaveData): number {
   return save.settings.rate === 'steady' ? 0.96 : 0.82;
+}
+
+/** Everything the activity screen shows, worked out from the save. */
+export function activitySummary(save: SaveData) {
+  const worlds = WORLD_IDS.map((world) => {
+    const states = [save.worlds[world], ...Object.entries(save.shelf).filter(([key]) => key.startsWith(`${world}:`)).map(([, state]) => state)];
+    const answered = states.reduce((sum, state) => sum + state.totalAnswered, 0);
+    const correct = states.reduce((sum, state) => sum + state.totalCorrect, 0);
+    const rounds = save.sessions.filter((session) => session.world === world).length;
+    return {
+      world,
+      grade: save.grades[world],
+      level: save.worlds[world].level,
+      placed: save.worlds[world].placed,
+      stars: save.starsByWorld[world] ?? 0,
+      answered,
+      accuracy: answered ? Math.round((100 * correct) / answered) : null,
+      rounds,
+    };
+  });
+  return {
+    totalStars: save.totalStars,
+    stickers: save.stickers.length,
+    daysPlayed: save.daysPlayed,
+    rounds: save.sessions.length,
+    worlds,
+    recent: [...save.sessions].sort((a, b) => b.at - a.at).slice(0, 12),
+  };
 }
