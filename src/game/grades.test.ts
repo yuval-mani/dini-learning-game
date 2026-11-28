@@ -174,3 +174,18 @@ test('a finished round counts a new day only once', async () => {
   assert.equal(two.daysPlayed, 1);
   assert.equal(three.daysPlayed, 2);
 });
+
+test('nothing a child sees carries a marker or a placeholder', () => {
+  let seed = 1;
+  for (const world of WORLD_IDS) {
+    for (const grade of WORLD_GRADES[world]) {
+      for (let level = 1; level <= 6; level += 1) {
+        for (let round = 0; round < 40; round += 1) {
+          const question = buildFromPlan(world, { phase: 'mix', bucket: 'current', level }, ctx((seed += 1), grade));
+          const texts = [question.prompt, ...question.choices.map((choice) => choice.label ?? ''), 'text' in question.stimulus ? String(question.stimulus.text) : ''];
+          for (const text of texts) assert.equal(/[*]|undefined|NaN/.test(text), false, `${question.itemId}: ${text}`);
+        }
+      }
+    }
+  }
+});

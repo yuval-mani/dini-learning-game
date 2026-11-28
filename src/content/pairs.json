@@ -196,7 +196,7 @@
       "aFull": "רך",
       "b": "קָשֶׁה",
       "bFull": "קשה",
-      "family": "hard",
+      "family": "strength",
       "grade": 2,
       "level": 5
     },
@@ -206,7 +206,7 @@
       "aFull": "אור",
       "b": "חֹשֶׁךְ",
       "bFull": "חושך",
-      "family": "light",
+      "family": "color",
       "grade": 2,
       "level": 5
     },
@@ -216,7 +216,7 @@
       "aFull": "ראשון",
       "b": "אַחֲרוֹן",
       "bFull": "אחרון",
-      "family": "order",
+      "family": "time",
       "grade": 2,
       "level": 6
     },
@@ -226,7 +226,7 @@
       "aFull": "עולה",
       "b": "יוֹרֵד",
       "bFull": "יורד",
-      "family": "move",
+      "family": "place",
       "grade": 2,
       "level": 6
     },
@@ -236,7 +236,7 @@
       "aFull": "נכנס",
       "b": "יוֹצֵא",
       "bFull": "יוצא",
-      "family": "move",
+      "family": "place",
       "grade": 2,
       "level": 6
     },
@@ -316,7 +316,7 @@
       "aFull": "לפני",
       "b": "אַחֲרֵי",
       "bFull": "אחרי",
-      "family": "order",
+      "family": "time",
       "grade": 3,
       "level": 4
     },
@@ -356,7 +356,7 @@
       "aFull": "מתחיל",
       "b": "מְסַיֵּם",
       "bFull": "מסיים",
-      "family": "order",
+      "family": "time",
       "grade": 3,
       "level": 6
     },
@@ -386,7 +386,7 @@
       "aFull": "בא",
       "b": "הוֹלֵךְ",
       "bFull": "הולך",
-      "family": "move",
+      "family": "place",
       "grade": 2,
       "level": 2
     },
@@ -446,7 +446,7 @@
       "aFull": "מוקדם",
       "b": "מְאֻחָר",
       "bFull": "מאוחר",
-      "family": "order",
+      "family": "time",
       "grade": 2,
       "level": 5
     },
@@ -728,11 +728,11 @@
       "manyFull": "עיניים",
       "wrong": [
         "עַיִנִים",
-        "עֵינוֹת"
+        "עַיִנוֹת"
       ],
       "wrongFull": [
         null,
-        "עינות"
+        null
       ],
       "grade": 2,
       "level": 5
@@ -762,11 +762,11 @@
       "manyFull": "נשים",
       "wrong": [
         "אִשּׁוֹת",
-        "אִשִּׁים"
+        "נָשׁוֹת"
       ],
       "wrongFull": [
-        "אישות",
-        "אישים"
+        null,
+        null
       ],
       "grade": 2,
       "level": 6
@@ -778,12 +778,12 @@
       "many": "אֲנָשִׁים",
       "manyFull": "אנשים",
       "wrong": [
-        "אִישִׁים*",
-        "אִישׁוֹת"
+        "אִישׁוֹת",
+        "אֲנָשׁוֹת"
       ],
       "wrongFull": [
         null,
-        null
+        "אנשות"
       ],
       "grade": 2,
       "level": 6
@@ -931,12 +931,12 @@
       "many": "יוֹנִים",
       "manyFull": "יונים",
       "wrong": [
-        "יוֹנוֹת",
-        "יוֹנָתִים"
+        "יוֹנָתִים",
+        "יוֹנָתוֹת"
       ],
       "wrongFull": [
-        "יונות",
-        "יונתים"
+        "יונתים",
+        "יונתות"
       ],
       "grade": 3,
       "level": 5

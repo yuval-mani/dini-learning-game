@@ -68,7 +68,7 @@
 | aniva | עֲנִיבָה | 2 | a shirt with a tie | `public/assets/words/aniva.png` |
 | brokoli | בְּרוֹקוֹלִי | 2 | broccoli | `public/assets/words/brokoli.png` |
 | shokolad | שׁוֹקוֹלָד | 2 | a chocolate bar | `public/assets/words/shokolad.png` |
-| chavita | חֲבִיתָה | 2 | a fried egg in a pan | `public/assets/words/chavita.png` |
+| mits | מִיץ | 2 | a juice box with a straw | `public/assets/words/mits.png` |
 | kanguru | קַנְגּוּרוּ | 2 | a kangaroo | `public/assets/words/kanguru.png` |
 | tola | תּוֹלַעַת | 2 | a worm | `public/assets/words/tola.png` |
 | gorila | גּוֹרִילָה | 2 | a gorilla | `public/assets/words/gorila.png` |
@@ -138,7 +138,7 @@
 | shum | שׁוּם | 3 | a head of garlic | `public/assets/words/shum.png` |
 | salat | סָלָט | 3 | a bowl of salad | `public/assets/words/salat.png` |
 | nura | נוּרָה | 3 | a light bulb | `public/assets/words/nura.png` |
-| chalalit | חֲלָלִית | 3 | a flying saucer | `public/assets/words/chalalit.png` |
+| chalalit | חֲלָלִית | 3 | a small friendly spaceship | `public/assets/words/chalalit.png` |
 | barbur | בַּרְבּוּר | 3 | a white swan | `public/assets/words/barbur.png` |
 | tavas | טַוָּס | 3 | a peacock with an open tail | `public/assets/words/tavas.png` |
 | tsartsar | צְרָצַר | 3 | a cricket | `public/assets/words/tsartsar.png` |
@@ -149,7 +149,7 @@
 | ogen | עוֹגֶן | 3 | an anchor | `public/assets/words/ogen.png` |
 | garzen | גַּרְזֶן | 3 | an axe | `public/assets/words/garzen.png` |
 | midbar | מִדְבָּר | 3 | a desert with sand dunes | `public/assets/words/midbar.png` |
-| tenis | טֶנִיס | 3 | a tennis ball | `public/assets/words/tenis.png` |
+| tenis | טֶנִיס | 3 | a tennis racket next to a tennis ball | `public/assets/words/tenis.png` |
 | gavia | גָּבִיעַ | 3 | a gold trophy cup | `public/assets/words/gavia.png` |
 | teleskop | טֶלֶסְקוֹפּ | 3 | a telescope | `public/assets/words/teleskop.png` |
 | har-gaash | הַר גַּעַשׁ | 3 | a volcano | `public/assets/words/har-gaash.png` |

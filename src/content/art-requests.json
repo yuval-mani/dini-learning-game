@@ -603,14 +603,14 @@
       "file": "public/assets/words/shokolad.png"
     },
     {
-      "id": "chavita",
-      "word": "חֲבִיתָה",
-      "full": "חביתה",
+      "id": "mits",
+      "word": "מִיץ",
+      "full": "מיץ",
       "grade": 2,
       "category": "food",
-      "draw": "a fried egg in a pan",
-      "prompt": "a fried egg in a pan. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/chavita.png"
+      "draw": "a juice box with a straw",
+      "prompt": "a juice box with a straw. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
+      "file": "public/assets/words/mits.png"
     },
     {
       "id": "kanguru",
@@ -1308,8 +1308,8 @@
       "full": "חללית",
       "grade": 3,
       "category": "vehicles",
-      "draw": "a flying saucer",
-      "prompt": "a flying saucer. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
+      "draw": "a small friendly spaceship",
+      "prompt": "a small friendly spaceship. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
       "file": "public/assets/words/chalalit.png"
     },
     {
@@ -1418,8 +1418,8 @@
       "full": "טניס",
       "grade": 3,
       "category": "toys",
-      "draw": "a tennis ball",
-      "prompt": "a tennis ball. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
+      "draw": "a tennis racket next to a tennis ball",
+      "prompt": "a tennis racket next to a tennis ball. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
       "file": "public/assets/words/tenis.png"
     },
     {

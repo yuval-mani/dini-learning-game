@@ -812,43 +812,39 @@
     ]
   },
   {
-    "id": "chavita",
-    "word": "חֲבִיתָה",
-    "plain": "חביתה",
-    "full": "חביתה",
+    "id": "mits",
+    "word": "מִיץ",
+    "plain": "מיץ",
+    "full": "מיץ",
     "syllables": [
-      "חֲ",
-      "בִי",
-      "תָה"
+      "מִיץ"
     ],
-    "syllableCount": 3,
-    "emoji": "🍳",
+    "syllableCount": 1,
+    "emoji": "🧃",
     "category": "food",
     "level": 2,
     "grade": 2,
     "difficulty": 0.2,
-    "art": "a fried egg in a pan",
+    "art": "a juice box with a straw",
     "vowelsUsed": [
-      "chatafPatach",
-      "hiriq",
-      "kamatz"
+      "hiriq"
     ],
     "distractors": [
+      "mayim",
       "kokos",
-      "chatsil",
-      "pasta"
+      "chatsil"
     ],
     "hardDistractors": [
+      {
+        "id": "mayim",
+        "type": "one_letter_diff"
+      },
       {
         "id": "kokos",
         "type": "same_category"
       },
       {
         "id": "chatsil",
-        "type": "same_category"
-      },
-      {
-        "id": "pasta",
         "type": "same_category"
       }
     ]
@@ -3676,7 +3672,7 @@
     "level": 2,
     "grade": 3,
     "difficulty": 0.2,
-    "art": "a flying saucer",
+    "art": "a small friendly spaceship",
     "vowelsUsed": [
       "chatafPatach",
       "kamatz",
@@ -4107,7 +4103,7 @@
     "level": 2,
     "grade": 3,
     "difficulty": 0.2,
-    "art": "a tennis ball",
+    "art": "a tennis racket next to a tennis ball",
     "vowelsUsed": [
       "segol",
       "hiriq"
