@@ -180,7 +180,10 @@ function ChoiceButton({
           </span>
         ) : null}
         {mode === 'text' || mode === 'number' || mode === 'vowel' ? (
-          <span className={mode === 'number' ? 'num' : 'vowels choice-label'} dir={mode === 'number' ? 'ltr' : undefined}>
+          <span
+            className={mode === 'number' ? 'num' : /^[\u05D0-\u05EA]$/.test(choice.label ?? '') ? 'vowels choice-label single-letter' : 'vowels choice-label'}
+            dir={mode === 'number' ? 'ltr' : undefined}
+          >
             {choice.label}
           </span>
         ) : null}

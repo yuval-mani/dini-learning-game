@@ -1,10 +1,12 @@
 import type { WorldId } from './types.ts';
 
-export type Grade = 1 | 2 | 3 | 4 | 5 | 6;
+/** 0 is kindergarten (גַּן); 1-6 are grades א׳ to ו׳. */
+export type Grade = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-export const ALL_GRADES: readonly Grade[] = [1, 2, 3, 4, 5, 6];
+export const ALL_GRADES: readonly Grade[] = [0, 1, 2, 3, 4, 5, 6];
 
 export const GRADE_LETTER: Record<Grade, string> = {
+  0: 'גַּן',
   1: 'א׳',
   2: 'ב׳',
   3: 'ג׳',
@@ -14,6 +16,7 @@ export const GRADE_LETTER: Record<Grade, string> = {
 };
 
 export const GRADE_NAME: Record<Grade, string> = {
+  0: 'גַּן',
   1: 'כִּתָּה א׳',
   2: 'כִּתָּה ב׳',
   3: 'כִּתָּה ג׳',
@@ -27,9 +30,9 @@ export const GRADE_NAME: Record<Grade, string> = {
  * its own questions, so a world never shows a grade that would repeat another.
  */
 export const WORLD_GRADES: Record<WorldId, readonly Grade[]> = {
-  words: [1, 2, 3],
+  words: [0, 1, 2, 3],
   syllables: [1, 2],
-  math: [1, 2, 3, 4],
+  math: [0, 1, 2, 3, 4],
   clock: [1, 2],
   english: [1, 2],
 };
@@ -45,11 +48,12 @@ export function gradeFor(world: WorldId, value: unknown): Grade {
     const lower = offered.filter((grade) => grade <= value);
     return lower[lower.length - 1] ?? offered[0]!;
   }
-  return offered[0]!;
+  return offered.includes(1) ? 1 : offered[0]!;
 }
 
 /** Older grades answer at their own pace: longer numbers and longer words take longer. */
 export function gradePace(world: WorldId, grade: Grade): number {
-  if (world === 'math') return [1, 1.2, 1.5, 1.9, 2.2, 2.5][grade - 1]!;
-  return [1, 1.15, 1.3, 1.4, 1.5, 1.6][grade - 1]!;
+  // Kindergarten children get more time than first grade.
+  if (world === 'math') return [1.3, 1, 1.2, 1.5, 1.9, 2.2, 2.5][grade]!;
+  return [1.3, 1, 1.15, 1.3, 1.4, 1.5, 1.6][grade]!;
 }

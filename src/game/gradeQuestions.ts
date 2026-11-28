@@ -370,6 +370,101 @@ export function sentenceQuestion(item: Sentence, ctx: BuildCtx): Question {
   };
 }
 
+/*
+ * Kindergarten letters (גַּן): recognising letters, not reading. Item ids:
+ *   gl:s:<letter>:<others>   find the same letter        gl:o:<letter><odd>:<place>  which letter is different
+ *   gl:h:<letter>:<others>   hear a letter, find it       gl:q:<first>:<others>       what letter comes next
+ */
+function letterCard(letter: string, id = `l:${letter}`): Choice {
+  return { id, label: letter, speakText: LETTER_NAMES[letter] ?? letter };
+}
+
+function lookAlike(a: string, b: string): boolean {
+  return LOOK_ALIKE.some((group) => group.includes(a) && group.includes(b));
+}
+
+/** Three other letters: clearly different shapes when `close` is false, a look-alike first when it is true. */
+function otherLetters(target: string, ctx: BuildCtx, close: boolean): string[] {
+  const near = close ? shuffle(ctx.rng, [...(LOOK_ALIKE.find((group) => group.includes(target)) ?? '')]).filter((letter) => letter !== target) : [];
+  const picked: string[] = [];
+  for (const letter of [...near, ...shuffle(ctx.rng, LETTERS)]) {
+    if (picked.length >= 3) break;
+    if (letter === target || picked.includes(letter) || soundsAlike(letter, target)) continue;
+    if (!close && (lookAlike(letter, target) || picked.some((other) => lookAlike(other, letter)))) continue;
+    picked.push(letter);
+  }
+  return picked;
+}
+
+function ganQuestion(itemId: string, level: number, prompt: string, speak: Question['speak'], stimulus: Question['stimulus'], choices: Choice[], correctId: string): Question {
+  return { id: questionId(itemId, choices), world: 'words', level, itemId, prompt, speak, stimulus, choices, correctId, choiceMode: 'text' };
+}
+
+function sameLetter(target: string, others: string[], level: number, ctx: BuildCtx): Question {
+  const prompt = 'מְצָא אֶת הָאוֹת הַזֹּאת';
+  const choices = shuffle(ctx.rng, [target, ...others]).map((letter) => letterCard(letter));
+  return ganQuestion(`gl:s:${target}:${others.join('')}`, level, prompt, [{ text: prompt }, { text: LETTER_NAMES[target] ?? target }], { type: 'word', text: target }, choices, `l:${target}`);
+}
+
+function oddLetter(same: string, odd: string, place: number, level: number): Question {
+  const prompt = 'אֵיזוֹ אוֹת שׁוֹנָה?';
+  const choices = [0, 1, 2, 3].map((index) => letterCard(index === place ? odd : same, `o:${index}`));
+  return ganQuestion(`gl:o:${same}${odd}:${place}`, level, prompt, [{ text: prompt }], { type: 'expression', text: '' }, choices, `o:${place}`);
+}
+
+function hearLetter(target: string, others: string[], level: number, ctx: BuildCtx): Question {
+  const prompt = 'אֵיפֹה הָאוֹת שֶׁשָּׁמַעְתָּ?';
+  const name = LETTER_NAMES[target] ?? target;
+  const choices = shuffle(ctx.rng, [target, ...others]).map((letter) => letterCard(letter));
+  return ganQuestion(`gl:h:${target}:${others.join('')}`, level, prompt, [{ text: prompt }, { text: name }], { type: 'syllable', text: name, hidden: ctx.soundOn }, choices, `l:${target}`);
+}
+
+function nextLetter(first: string, others: string[], level: number, ctx: BuildCtx): Question | null {
+  const start = LETTERS.indexOf(first);
+  const answer = LETTERS[start + 3];
+  if (start < 0 || !answer) return null;
+  const shown = LETTERS.slice(start, start + 3);
+  const prompt = 'מָה הָאוֹת הַבָּאָה?';
+  const choices = shuffle(ctx.rng, [answer, ...others]).map((letter) => letterCard(letter));
+  return ganQuestion(
+    `gl:q:${first}:${others.join('')}`,
+    level,
+    prompt,
+    [{ text: prompt }, ...shown.map((letter) => ({ text: LETTER_NAMES[letter] ?? letter }))],
+    { type: 'word', text: `${shown.join(' ')} __` },
+    choices,
+    `l:${answer}`,
+  );
+}
+
+export function ganLetterActivity(level: number, ctx: BuildCtx): Question {
+  const target = LETTERS[Math.floor(ctx.rng() * LETTERS.length)]!;
+  const pictured = ctx.words.filter((word) => hasWordArt(word.id) && (word.grade ?? 1) === 1 && word.level <= 3 && Boolean(LETTER_NAMES[firstLetter(word)]));
+  const same = () => sameLetter(target, otherLetters(target, ctx, false), level, ctx);
+  const odd = (close: boolean) => () => {
+    const other = otherLetters(target, ctx, close)[0]!;
+    return oddLetter(target, other, Math.floor(ctx.rng() * 4), level);
+  };
+  const hear = (close: boolean) => () => hearLetter(target, otherLetters(target, ctx, close), level, ctx);
+  const order = () => {
+    const first = LETTERS[Math.floor(ctx.rng() * (LETTERS.length - 3))]!;
+    const answer = LETTERS[LETTERS.indexOf(first) + 3]!;
+    return nextLetter(first, otherLetters(answer, ctx, false), level, ctx) ?? same();
+  };
+  const toPicture = () => letterPictureQuestion(pickFrom(pictured, ctx, ['lp:']), ctx, level);
+  const fromPicture = () => retag(firstLetterQuestion(pickFrom(pictured, ctx, ['fl:']), ctx), level);
+  const menu: Record<number, (() => Question)[]> = {
+    1: [same],
+    2: [same, odd(false)],
+    3: [hear(false), same, odd(false)],
+    4: [hear(true), odd(true)],
+    5: [toPicture, fromPicture, hear(true)],
+    6: [order, toPicture, fromPicture],
+  };
+  const options = menu[level] ?? menu[1]!;
+  return options[Math.floor(ctx.rng() * options.length)]!();
+}
+
 /** Grade א׳ words: read and pick a picture, plus letters and picture-to-word as the steps go up. */
 export function gradeOneWordActivity(level: number, ctx: BuildCtx): Question {
   const pictured = ctx.words.filter((word) => hasWordArt(word.id));
@@ -505,6 +600,18 @@ export function rebuildGradeQuestion(itemId: string, ctx: BuildCtx): Question | 
     return item ? pluralQuestion(item, grade, ctx) : null;
   }
   if (parts[0] === 'oo') return oddOneFrom((parts[2] ?? '').split('.'), grade, ctx, 5);
+  if (parts[0] === 'gl') {
+    const [, kind, letters = '', rest = ''] = parts;
+    const others = [...rest];
+    if (kind === 's') return sameLetter(letters, others, 2, ctx);
+    if (kind === 'h') return hearLetter(letters, others, 4, ctx);
+    if (kind === 'q') return nextLetter(letters, others, 6, ctx);
+    if (kind === 'o') {
+      const [same = 'א', odd = 'ב'] = [...letters];
+      return oddLetter(same, odd, Number(rest) || 0, 3);
+    }
+    return null;
+  }
   if (parts[0] === 'fl') {
     const word = findWord(parts[1]);
     return word ? firstLetterQuestion(word, ctx) : null;

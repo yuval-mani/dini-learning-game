@@ -1,12 +1,13 @@
 import { hasWordArt, wordsConflict } from '../content/pictures.ts';
 import { generateMathQuestion, rebuildMath, type MathQuestion } from '../engine/math.ts';
 import { generateGradeMath, rebuildGradeMath } from '../engine/mathGrades.ts';
+import { generateGan, rebuildGan } from '../engine/gan.ts';
 import { generateClock, rebuildClock, type ClockQuestion } from '../engine/clock.ts';
 import { englishActivity, rebuildEnglish } from './english.ts';
 import { pickWeighted } from '../engine/select.ts';
 import type { Plan } from '../engine/select.ts';
 import type { QuestionKind, WorldId } from '../engine/types.ts';
-import { gradeOneWordActivity, gradeSyllableActivity, gradeWordActivity, lastQuestion, rebuildGradeQuestion, cleanEnding, simpleSyllable } from './gradeQuestions.ts';
+import { ganLetterActivity, gradeOneWordActivity, gradeSyllableActivity, gradeWordActivity, lastQuestion, rebuildGradeQuestion, cleanEnding, simpleSyllable } from './gradeQuestions.ts';
 import { signFamily, syllableOptions } from './hebrew.ts';
 
 export type Word = {
@@ -385,6 +386,10 @@ function sayExpression(expression: string): string {
 }
 
 function spokenMath(question: MathQuestion): string {
+  // Kindergarten: pictures speak for themselves; say the prompt, and the number for what-comes-next.
+  if (question.itemId.startsWith('gm:')) {
+    return question.itemId.includes(':next:') ? `${question.prompt} ${question.expression?.replace(' , __', '')}` : question.prompt;
+  }
   if (question.kind === 'sequence' && question.sequence) return `${question.prompt} ${question.sequence.join(', ')}`;
   if (question.itemId.startsWith('mg:') && question.kind === 'story') return question.prompt;
   if (question.itemId.startsWith('mg:') && question.expression?.match(/[⅓¼⅕⅔¾⅖⅗]/)) return question.prompt;
@@ -539,6 +544,10 @@ function rebuild(itemId: string, ctx: BuildCtx): Question | null {
     const clock = rebuildClock(itemId, ctx.rng);
     return clock ? wrapClock(clock) : null;
   }
+  if (itemId.startsWith('gm:')) {
+    const gan = rebuildGan(itemId, ctx.rng);
+    return gan ? wrapMath(gan) : null;
+  }
   if (itemId.startsWith('mg:')) {
     const math = rebuildGradeMath(itemId, ctx.rng);
     return math ? wrapMath(math) : null;
@@ -576,7 +585,7 @@ function kindFor(plan: Plan): QuestionKind {
 export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Question {
   const level = plan.level;
   const grade = ctx.grade ?? 1;
-  const own: BuildCtx = grade === 1 ? { ...ctx, words: ctx.words.filter((item) => (item.grade ?? 1) === 1) } : ctx;
+  const own: BuildCtx = grade <= 1 ? { ...ctx, words: ctx.words.filter((item) => (item.grade ?? 1) === 1) } : ctx;
   let question: Question | null = null;
   if (plan.phase === 'mix' && plan.itemId) question = rebuild(plan.itemId, own);
   if (!question) {
@@ -585,9 +594,10 @@ export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Questi
     else if (world === 'math') {
       // Grade א׳ mixes the classic questions with the newer kinds from mathGrades.ts.
       const newer = grade >= 2 || ctx.rng() < 0.35;
-      question = wrapMath(newer ? generateGradeMath(grade, level, ctx.rng) : generateMathQuestion(level, ctx.rng));
+      question = wrapMath(grade === 0 ? generateGan(level, ctx.rng) : newer ? generateGradeMath(grade, level, ctx.rng) : generateMathQuestion(level, ctx.rng));
     } else if (grade >= 2 && world === 'words') question = gradeWordActivity(grade, level, own);
     else if (grade >= 2) question = gradeSyllableActivity(grade, level, own);
+    else if (world === 'words' && grade === 0) question = ganLetterActivity(level, own);
     else if (world === 'words') question = gradeOneWordActivity(level, own);
     else question = syllableActivity(level, own);
   }

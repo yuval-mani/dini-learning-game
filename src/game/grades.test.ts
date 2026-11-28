@@ -34,7 +34,8 @@ function check(question: Question, label: string) {
   assert.equal(new Set(ids).size, ids.length, `${label}: repeated option`);
   assert.ok(ids.includes(question.correctId), `${label}: answer missing`);
   const labels = question.choices.map((choice) => choice.label ?? choice.emoji ?? choice.imageId);
-  assert.equal(new Set(labels).size, labels.length, `${label}: two options look the same ${labels.join(',')}`);
+  // "Which letter is different?" shows the same letter three times on purpose.
+  if (!question.itemId.startsWith('gl:o:')) assert.equal(new Set(labels).size, labels.length, `${label}: two options look the same ${labels.join(',')}`);
   for (const choice of question.choices) assert.ok(choice.label || choice.emoji || choice.imageId || choice.cluster, `${label}: empty option`);
 }
 
