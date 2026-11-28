@@ -16,7 +16,7 @@ export type MathQuestion = {
   correctId: string;
 };
 
-const COUNTERS = [
+export const COUNTERS = [
   { id: 'soccer_ball', emoji: '⚽' },
   { id: 'basketball', emoji: '🏀' },
   { id: 'ball', emoji: '⚾' },
