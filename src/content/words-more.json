@@ -714,11 +714,16 @@
       "kamatz"
     ],
     "distractors": [
-      "sharsheret"
+      "sharsheret",
+      "michnasayim"
     ],
     "hardDistractors": [
       {
         "id": "sharsheret",
+        "type": "same_category"
+      },
+      {
+        "id": "michnasayim",
         "type": "same_category"
       }
     ]
@@ -1363,21 +1368,21 @@
       "kamatz"
     ],
     "distractors": [
+      "sika",
       "mora",
-      "talmid",
-      "rakdanit"
+      "talmid"
     ],
     "hardDistractors": [
+      {
+        "id": "sika",
+        "type": "one_letter_diff"
+      },
       {
         "id": "mora",
         "type": "same_category"
       },
       {
         "id": "talmid",
-        "type": "same_category"
-      },
-      {
-        "id": "rakdanit",
         "type": "same_category"
       }
     ]
@@ -1600,11 +1605,16 @@
       "segol"
     ],
     "distractors": [
-      "aniva"
+      "aniva",
+      "michnasayim"
     ],
     "hardDistractors": [
       {
         "id": "aniva",
+        "type": "same_category"
+      },
+      {
+        "id": "michnasayim",
         "type": "same_category"
       }
     ]
@@ -2395,8 +2405,15 @@
       "shva",
       "kamatz"
     ],
-    "distractors": [],
-    "hardDistractors": []
+    "distractors": [
+      "sfog"
+    ],
+    "hardDistractors": [
+      {
+        "id": "sfog",
+        "type": "same_category"
+      }
+    ]
   },
   {
     "id": "dinozaur",
@@ -2438,6 +2455,890 @@
       },
       {
         "id": "kanguru",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "vafel",
+    "word": "וָפֶל",
+    "plain": "ופל",
+    "full": "וופל",
+    "syllables": [
+      "וָ",
+      "פֶל"
+    ],
+    "syllableCount": 2,
+    "emoji": "🧇",
+    "category": "food",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "a waffle",
+    "vowelsUsed": [
+      "kamatz",
+      "segol"
+    ],
+    "distractors": [
+      "kokos",
+      "chatsil",
+      "pasta"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kokos",
+        "type": "same_category"
+      },
+      {
+        "id": "chatsil",
+        "type": "same_category"
+      },
+      {
+        "id": "pasta",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "orez",
+    "word": "אֹרֶז",
+    "plain": "ארז",
+    "full": "אורז",
+    "syllables": [
+      "אֹ",
+      "רֶז"
+    ],
+    "syllableCount": 2,
+    "emoji": "🍚",
+    "category": "food",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "a bowl of rice",
+    "vowelsUsed": [
+      "holam",
+      "segol"
+    ],
+    "distractors": [
+      "kokos",
+      "chatsil",
+      "pasta"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kokos",
+        "type": "same_category"
+      },
+      {
+        "id": "chatsil",
+        "type": "same_category"
+      },
+      {
+        "id": "pasta",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "sushi",
+    "word": "סוּשִׁי",
+    "plain": "סושי",
+    "full": "סושי",
+    "syllables": [
+      "סוּ",
+      "שִׁי"
+    ],
+    "syllableCount": 2,
+    "emoji": "🍣",
+    "category": "food",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "two pieces of sushi",
+    "vowelsUsed": [
+      "hiriq",
+      "shuruk"
+    ],
+    "distractors": [
+      "kokos",
+      "chatsil",
+      "pasta"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kokos",
+        "type": "same_category"
+      },
+      {
+        "id": "chatsil",
+        "type": "same_category"
+      },
+      {
+        "id": "pasta",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "dekel",
+    "word": "דֶּקֶל",
+    "plain": "דקל",
+    "full": "דקל",
+    "syllables": [
+      "דֶּ",
+      "קֶל"
+    ],
+    "syllableCount": 2,
+    "emoji": "🌴",
+    "category": "nature",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "a palm tree",
+    "vowelsUsed": [
+      "segol"
+    ],
+    "distractors": [
+      "degel",
+      "sheleg",
+      "tsedef"
+    ],
+    "hardDistractors": [
+      {
+        "id": "degel",
+        "type": "one_letter_diff"
+      },
+      {
+        "id": "sheleg",
+        "type": "same_category"
+      },
+      {
+        "id": "tsedef",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "dli",
+    "word": "דְּלִי",
+    "plain": "דלי",
+    "full": "דלי",
+    "syllables": [
+      "דְּלִי"
+    ],
+    "syllableCount": 1,
+    "emoji": "🪣",
+    "category": "objects",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "a beach bucket",
+    "vowelsUsed": [
+      "shva",
+      "hiriq"
+    ],
+    "distractors": [
+      "delet",
+      "kartis",
+      "solela"
+    ],
+    "hardDistractors": [
+      {
+        "id": "delet",
+        "type": "one_letter_diff"
+      },
+      {
+        "id": "kartis",
+        "type": "same_category"
+      },
+      {
+        "id": "solela",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "sfog",
+    "word": "סְפוֹג",
+    "plain": "ספוג",
+    "full": "ספוג",
+    "syllables": [
+      "סְפוֹג"
+    ],
+    "syllableCount": 1,
+    "emoji": "🧽",
+    "category": "home",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "a kitchen sponge",
+    "vowelsUsed": [
+      "shva",
+      "holam"
+    ],
+    "distractors": [
+      "televizya"
+    ],
+    "hardDistractors": [
+      {
+        "id": "televizya",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "sika",
+    "word": "סִכָּה",
+    "plain": "סכה",
+    "full": "סיכה",
+    "syllables": [
+      "סִ",
+      "כָּה"
+    ],
+    "syllableCount": 2,
+    "emoji": "🧷",
+    "category": "objects",
+    "level": 1,
+    "grade": 2,
+    "difficulty": 0,
+    "art": "a safety pin",
+    "vowelsUsed": [
+      "hiriq",
+      "kamatz"
+    ],
+    "distractors": [
+      "sira",
+      "nesicha",
+      "kartis"
+    ],
+    "hardDistractors": [
+      {
+        "id": "sira",
+        "type": "one_letter_diff"
+      },
+      {
+        "id": "nesicha",
+        "type": "one_letter_diff"
+      },
+      {
+        "id": "kartis",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "beygele",
+    "word": "בֵּיגֶלֶה",
+    "plain": "ביגלה",
+    "full": "בייגלה",
+    "syllables": [
+      "בֵּי",
+      "גֶ",
+      "לֶה"
+    ],
+    "syllableCount": 3,
+    "emoji": "🥨",
+    "category": "food",
+    "level": 2,
+    "grade": 2,
+    "difficulty": 0.2,
+    "art": "a pretzel",
+    "vowelsUsed": [
+      "tsere",
+      "segol"
+    ],
+    "distractors": [
+      "kokos",
+      "chatsil",
+      "pasta"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kokos",
+        "type": "same_category"
+      },
+      {
+        "id": "chatsil",
+        "type": "same_category"
+      },
+      {
+        "id": "pasta",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "matspen",
+    "word": "מַצְפֵּן",
+    "plain": "מצפן",
+    "full": "מצפן",
+    "syllables": [
+      "מַצְ",
+      "פֵּן"
+    ],
+    "syllableCount": 2,
+    "emoji": "🧭",
+    "category": "objects",
+    "level": 2,
+    "grade": 2,
+    "difficulty": 0.2,
+    "art": "a compass",
+    "vowelsUsed": [
+      "patach",
+      "shva",
+      "tsere"
+    ],
+    "distractors": [
+      "kartis",
+      "solela",
+      "michtav"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kartis",
+        "type": "same_category"
+      },
+      {
+        "id": "solela",
+        "type": "same_category"
+      },
+      {
+        "id": "michtav",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "koala",
+    "word": "קוֹאָלָה",
+    "plain": "קואלה",
+    "full": "קואלה",
+    "syllables": [
+      "קוֹ",
+      "אָ",
+      "לָה"
+    ],
+    "syllableCount": 3,
+    "emoji": "🐨",
+    "category": "animals",
+    "level": 2,
+    "grade": 2,
+    "difficulty": 0.2,
+    "art": "a koala",
+    "vowelsUsed": [
+      "holam",
+      "kamatz"
+    ],
+    "distractors": [
+      "zebra",
+      "tsvi",
+      "kanguru"
+    ],
+    "hardDistractors": [
+      {
+        "id": "zebra",
+        "type": "same_category"
+      },
+      {
+        "id": "tsvi",
+        "type": "same_category"
+      },
+      {
+        "id": "kanguru",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "rakun",
+    "word": "רָקוּן",
+    "plain": "רקון",
+    "full": "רקון",
+    "syllables": [
+      "רָ",
+      "קוּן"
+    ],
+    "syllableCount": 2,
+    "emoji": "🦝",
+    "category": "animals",
+    "level": 2,
+    "grade": 2,
+    "difficulty": 0.2,
+    "art": "a raccoon",
+    "vowelsUsed": [
+      "kamatz",
+      "shuruk"
+    ],
+    "distractors": [
+      "zebra",
+      "tsvi",
+      "kanguru"
+    ],
+    "hardDistractors": [
+      {
+        "id": "zebra",
+        "type": "same_category"
+      },
+      {
+        "id": "tsvi",
+        "type": "same_category"
+      },
+      {
+        "id": "kanguru",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "plaster",
+    "word": "פְּלַסְטֶר",
+    "plain": "פלסטר",
+    "full": "פלסטר",
+    "syllables": [
+      "פְּלַסְ",
+      "טֶר"
+    ],
+    "syllableCount": 2,
+    "emoji": "🩹",
+    "category": "objects",
+    "level": 2,
+    "grade": 2,
+    "difficulty": 0.2,
+    "art": "a bandage strip",
+    "vowelsUsed": [
+      "shva",
+      "patach",
+      "segol"
+    ],
+    "distractors": [
+      "kartis",
+      "solela",
+      "michtav"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kartis",
+        "type": "same_category"
+      },
+      {
+        "id": "solela",
+        "type": "same_category"
+      },
+      {
+        "id": "michtav",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "kruason",
+    "word": "קְרוּאָסוֹן",
+    "plain": "קרואסון",
+    "full": "קרואסון",
+    "syllables": [
+      "קְרוּ",
+      "אָ",
+      "סוֹן"
+    ],
+    "syllableCount": 3,
+    "emoji": "🥐",
+    "category": "food",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a croissant",
+    "vowelsUsed": [
+      "shva",
+      "kamatz",
+      "holam",
+      "shuruk"
+    ],
+    "distractors": [
+      "kokos",
+      "chatsil",
+      "pasta"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kokos",
+        "type": "same_category"
+      },
+      {
+        "id": "chatsil",
+        "type": "same_category"
+      },
+      {
+        "id": "pasta",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "makledet",
+    "word": "מַקְלֶדֶת",
+    "plain": "מקלדת",
+    "full": "מקלדת",
+    "syllables": [
+      "מַקְ",
+      "לֶ",
+      "דֶת"
+    ],
+    "syllableCount": 3,
+    "emoji": "⌨️",
+    "category": "objects",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a computer keyboard",
+    "vowelsUsed": [
+      "patach",
+      "shva",
+      "segol"
+    ],
+    "distractors": [
+      "kartis",
+      "solela",
+      "michtav"
+    ],
+    "hardDistractors": [
+      {
+        "id": "kartis",
+        "type": "same_category"
+      },
+      {
+        "id": "solela",
+        "type": "same_category"
+      },
+      {
+        "id": "michtav",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "michnasayim",
+    "word": "מִכְנָסַיִם",
+    "plain": "מכנסים",
+    "full": "מכנסיים",
+    "syllables": [
+      "מִכְ",
+      "נָ",
+      "סַ",
+      "יִם"
+    ],
+    "syllableCount": 4,
+    "emoji": "👖",
+    "category": "clothes",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a pair of jeans",
+    "vowelsUsed": [
+      "hiriq",
+      "shva",
+      "kamatz",
+      "patach"
+    ],
+    "distractors": [
+      "aniva",
+      "sharsheret"
+    ],
+    "hardDistractors": [
+      {
+        "id": "aniva",
+        "type": "same_category"
+      },
+      {
+        "id": "sharsheret",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "bizon",
+    "word": "בִּיזוֹן",
+    "plain": "ביזון",
+    "full": "ביזון",
+    "syllables": [
+      "בִּי",
+      "זוֹן"
+    ],
+    "syllableCount": 2,
+    "emoji": "🦬",
+    "category": "animals",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a bison",
+    "vowelsUsed": [
+      "hiriq",
+      "holam"
+    ],
+    "distractors": [
+      "zebra",
+      "tsvi",
+      "kanguru"
+    ],
+    "hardDistractors": [
+      {
+        "id": "zebra",
+        "type": "same_category"
+      },
+      {
+        "id": "tsvi",
+        "type": "same_category"
+      },
+      {
+        "id": "kanguru",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "lutra",
+    "word": "לוּטְרָה",
+    "plain": "לוטרה",
+    "full": "לוטרה",
+    "syllables": [
+      "לוּטְ",
+      "רָה"
+    ],
+    "syllableCount": 2,
+    "emoji": "🦦",
+    "category": "animals",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "an otter",
+    "vowelsUsed": [
+      "shva",
+      "kamatz",
+      "shuruk"
+    ],
+    "distractors": [
+      "zebra",
+      "tsvi",
+      "kanguru"
+    ],
+    "hardDistractors": [
+      {
+        "id": "zebra",
+        "type": "same_category"
+      },
+      {
+        "id": "tsvi",
+        "type": "same_category"
+      },
+      {
+        "id": "kanguru",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "atslan",
+    "word": "עַצְלָן",
+    "plain": "עצלן",
+    "full": "עצלן",
+    "syllables": [
+      "עַצְ",
+      "לָן"
+    ],
+    "syllableCount": 2,
+    "emoji": "🦥",
+    "category": "animals",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a sloth hanging from a branch",
+    "vowelsUsed": [
+      "patach",
+      "shva",
+      "kamatz"
+    ],
+    "distractors": [
+      "zebra",
+      "tsvi",
+      "kanguru"
+    ],
+    "hardDistractors": [
+      {
+        "id": "zebra",
+        "type": "same_category"
+      },
+      {
+        "id": "tsvi",
+        "type": "same_category"
+      },
+      {
+        "id": "kanguru",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "katnoa",
+    "word": "קַטְנוֹעַ",
+    "plain": "קטנוע",
+    "full": "קטנוע",
+    "syllables": [
+      "קַטְ",
+      "נוֹעַ"
+    ],
+    "syllableCount": 2,
+    "emoji": "🛵",
+    "category": "vehicles",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a motor scooter",
+    "vowelsUsed": [
+      "patach",
+      "shva",
+      "holam"
+    ],
+    "distractors": [
+      "monit",
+      "til",
+      "otobus"
+    ],
+    "hardDistractors": [
+      {
+        "id": "monit",
+        "type": "same_category"
+      },
+      {
+        "id": "til",
+        "type": "same_category"
+      },
+      {
+        "id": "otobus",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "rakevel",
+    "word": "רַכֶּבֶל",
+    "plain": "רכבל",
+    "full": "רכבל",
+    "syllables": [
+      "רַ",
+      "כֶּ",
+      "בֶל"
+    ],
+    "syllableCount": 3,
+    "emoji": "🚡",
+    "category": "vehicles",
+    "level": 3,
+    "grade": 2,
+    "difficulty": 0.4,
+    "art": "a cable car",
+    "vowelsUsed": [
+      "patach",
+      "segol"
+    ],
+    "distractors": [
+      "rakevet",
+      "monit",
+      "til"
+    ],
+    "hardDistractors": [
+      {
+        "id": "rakevet",
+        "type": "one_letter_diff"
+      },
+      {
+        "id": "monit",
+        "type": "same_category"
+      },
+      {
+        "id": "til",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "tarnegolet",
+    "word": "תַּרְנְגֹלֶת",
+    "plain": "תרנגלת",
+    "full": "תרנגולת",
+    "syllables": [
+      "תַּרְ",
+      "נְגֹ",
+      "לֶת"
+    ],
+    "syllableCount": 3,
+    "emoji": "🐔",
+    "category": "animals",
+    "level": 4,
+    "grade": 2,
+    "difficulty": 0.6,
+    "art": "a hen",
+    "vowelsUsed": [
+      "patach",
+      "shva",
+      "holam",
+      "segol"
+    ],
+    "distractors": [
+      "tarnegol",
+      "zebra",
+      "tsvi"
+    ],
+    "hardDistractors": [
+      {
+        "id": "tarnegol",
+        "type": "one_letter_diff"
+      },
+      {
+        "id": "zebra",
+        "type": "same_category"
+      },
+      {
+        "id": "tsvi",
+        "type": "same_category"
+      }
+    ]
+  },
+  {
+    "id": "mifrasit",
+    "word": "מִפְרָשִׂית",
+    "plain": "מפרשית",
+    "full": "מפרשית",
+    "syllables": [
+      "מִפְ",
+      "רָ",
+      "שִׂית"
+    ],
+    "syllableCount": 3,
+    "emoji": "⛵",
+    "category": "vehicles",
+    "level": 4,
+    "grade": 2,
+    "difficulty": 0.6,
+    "art": "a sailboat",
+    "vowelsUsed": [
+      "hiriq",
+      "shva",
+      "kamatz"
+    ],
+    "distractors": [
+      "monit",
+      "til",
+      "otobus"
+    ],
+    "hardDistractors": [
+      {
+        "id": "monit",
+        "type": "same_category"
+      },
+      {
+        "id": "til",
+        "type": "same_category"
+      },
+      {
+        "id": "otobus",
         "type": "same_category"
       }
     ]

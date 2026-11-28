@@ -91,8 +91,8 @@ function Stimulus({ question }: { question: Question }) {
   }
   if (stimulus.type === 'story') {
     return (
-      <div className="stimulus paper story">
-        <p>{stimulus.text}</p>
+      <div className={stimulus.sentence ? 'stimulus paper story sentence' : 'stimulus paper story'}>
+        <p className={stimulus.sentence ? 'vowels' : undefined}>{stimulus.text}</p>
         {stimulus.expression ? (
           <p className="expression" dir="ltr">
             {stimulus.expression}

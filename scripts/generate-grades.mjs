@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { FULL_SPELLING, GRADE2_WORDS, GRADE3_WORDS, OPPOSITES, PLURALS } from './grade-content-source.mjs';
+import { FULL_SPELLING, GRADE2_WORDS, GRADE3_WORDS, OPPOSITES, PLURALS, SENTENCES } from './grade-content-source.mjs';
 
 const here = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => JSON.parse(readFileSync(here(path), 'utf8'));
@@ -121,7 +121,8 @@ const plurals = PLURALS.map(([one, oneFull, many, manyFull, wrong, wrongFull, gr
   grade,
   level,
 }));
-write('src/content/pairs.json', { opposites, plurals });
+const sentences = SENTENCES.map(([text, answer, wrong, level], index) => ({ id: `sn${index}`, text, answer, wrong, grade: 2, level }));
+write('src/content/pairs.json', { opposites, plurals, sentences });
 
 // 4. Picture requests for the image agent: every word without a finished picture.
 const art = new Set(read('src/content/word-art.json'));
@@ -165,4 +166,4 @@ writeFileSync(here('docs/IMAGE-REQUESTS.md'), lines.join('\n'));
 
 console.log(`grade 1: ${words.length} words, ${syllables.length} syllables`);
 console.log(`grade 2: ${more.filter((word) => word.grade === 2).length} words, grade 3: ${more.filter((word) => word.grade === 3).length} words`);
-console.log(`${opposites.length} opposites, ${plurals.length} plurals, ${requests.length} pictures to draw (${illustrations.length} described already)`);
+console.log(`${opposites.length} opposites, ${plurals.length} plurals, ${sentences.length} sentences, ${requests.length} pictures to draw (${illustrations.length} described already)`);

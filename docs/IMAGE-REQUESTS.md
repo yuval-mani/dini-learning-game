@@ -4,7 +4,7 @@
 
 סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
 
-סך הכול: 139
+סך הכול: 161
 
 | id | מילה | כיתה | מה לצייר | קובץ |
 | --- | --- | --- | --- | --- |
@@ -108,6 +108,28 @@
 | sufganiya | סֻפְגָּנִיָּה | 2 | a doughnut | `public/assets/words/sufganiya.png` |
 | televizya | טֶלֶוִיזְיָה | 2 | a television | `public/assets/words/televizya.png` |
 | dinozaur | דִּינוֹזָאוּר | 2 | a long-necked dinosaur | `public/assets/words/dinozaur.png` |
+| vafel | וָפֶל | 2 | a waffle | `public/assets/words/vafel.png` |
+| orez | אֹרֶז | 2 | a bowl of rice | `public/assets/words/orez.png` |
+| sushi | סוּשִׁי | 2 | two pieces of sushi | `public/assets/words/sushi.png` |
+| dekel | דֶּקֶל | 2 | a palm tree | `public/assets/words/dekel.png` |
+| dli | דְּלִי | 2 | a beach bucket | `public/assets/words/dli.png` |
+| sfog | סְפוֹג | 2 | a kitchen sponge | `public/assets/words/sfog.png` |
+| sika | סִכָּה | 2 | a safety pin | `public/assets/words/sika.png` |
+| beygele | בֵּיגֶלֶה | 2 | a pretzel | `public/assets/words/beygele.png` |
+| matspen | מַצְפֵּן | 2 | a compass | `public/assets/words/matspen.png` |
+| koala | קוֹאָלָה | 2 | a koala | `public/assets/words/koala.png` |
+| rakun | רָקוּן | 2 | a raccoon | `public/assets/words/rakun.png` |
+| plaster | פְּלַסְטֶר | 2 | a bandage strip | `public/assets/words/plaster.png` |
+| kruason | קְרוּאָסוֹן | 2 | a croissant | `public/assets/words/kruason.png` |
+| makledet | מַקְלֶדֶת | 2 | a computer keyboard | `public/assets/words/makledet.png` |
+| michnasayim | מִכְנָסַיִם | 2 | a pair of jeans | `public/assets/words/michnasayim.png` |
+| bizon | בִּיזוֹן | 2 | a bison | `public/assets/words/bizon.png` |
+| lutra | לוּטְרָה | 2 | an otter | `public/assets/words/lutra.png` |
+| atslan | עַצְלָן | 2 | a sloth hanging from a branch | `public/assets/words/atslan.png` |
+| katnoa | קַטְנוֹעַ | 2 | a motor scooter | `public/assets/words/katnoa.png` |
+| rakevel | רַכֶּבֶל | 2 | a cable car | `public/assets/words/rakevel.png` |
+| tarnegolet | תַּרְנְגֹלֶת | 2 | a hen | `public/assets/words/tarnegolet.png` |
+| mifrasit | מִפְרָשִׂית | 2 | a sailboat | `public/assets/words/mifrasit.png` |
 | panda | פַּנְדָּה | 3 | a panda | `public/assets/words/panda.png` |
 | nesher | נֶשֶׁר | 3 | an eagle | `public/assets/words/nesher.png` |
 | yona | יוֹנָה | 3 | a white dove | `public/assets/words/yona.png` |

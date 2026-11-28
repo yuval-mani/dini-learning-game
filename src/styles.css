@@ -539,3 +539,4 @@ img { max-width: 100%; }
 .sticker-set h2 small { color: var(--turquoise-deep); font-weight: 400; }
 .sticker-set.full .album-grid { outline: 3px solid var(--turquoise); outline-offset: 4px; border-radius: 18px; }
 .set-done { color: var(--turquoise-deep); font-size: 1rem; }
+.story.sentence p { font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.6; font-weight: 700; margin: 0; }

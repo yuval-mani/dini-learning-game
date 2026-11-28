@@ -1,4 +1,4 @@
-import { opposites, plurals, type Opposite, type Plural } from '../content/bank.ts';
+import { opposites, plurals, sentences, type Opposite, type Plural, type Sentence } from '../content/bank.ts';
 import { hasWordArt, wordsConflict } from '../content/pictures.ts';
 import {
   completeQuestion,
@@ -12,6 +12,7 @@ import {
   shuffle,
   textChoices,
   vowelQuestion,
+  wordQuestion,
   type BuildCtx,
   type Choice,
   type Question,
@@ -113,12 +114,13 @@ export function readPictureQuestion(target: Word, grade: number, ctx: BuildCtx):
   };
 }
 
-/** Look-alike words: one or two letters apart, so the child has to read to the end. */
+/** Look-alike words: one or two letters apart, so the child has to read to the end, but never a word that also fits the picture. */
 function lookAlikes(target: Word, grade: number, ctx: BuildCtx): Word[] {
   const text = shown(target, 3);
   const ranked = ctx.words
-    .filter((word) => word.id !== target.id && single(word) && shown(word, 3) !== text && gradeOf(word) <= grade)
-    .map((word) => ({ word, gap: distance(shown(word, 3), text) + (word.category === target.category ? -0.3 : 0) + ctx.rng() * 0.5 }))
+    .filter((word) => word.id !== target.id && single(word) && shown(word, 3) !== text && gradeOf(word) <= grade && !wordsConflict(word.id, target.id))
+    // Same-category words could also fit the picture (a taxi for a car), so they rank last.
+    .map((word) => ({ word, gap: distance(shown(word, 3), text) + (word.category === target.category ? 3 : 0) + ctx.rng() * 0.5 }))
     .sort((a, b) => a.gap - b.gap);
   const picked: Word[] = [];
   for (const { word } of ranked) {
@@ -237,7 +239,7 @@ export function oddOneQuestion(grade: number, level: number, ctx: BuildCtx): Que
   return oddOneFrom([...group.map((word) => word.id), odd.id], grade, ctx, level);
 }
 
-function lastQuestion(word: Word, ctx: BuildCtx): Question {
+export function lastQuestion(word: Word, ctx: BuildCtx): Question {
   const correct = word.syllables[word.syllables.length - 1] ?? word.word;
   const choices = textChoices(correct, ctx, word.syllables);
   const itemId = `sl:${word.id}`;
@@ -256,6 +258,138 @@ function lastQuestion(word: Word, ctx: BuildCtx): Question {
   };
 }
 
+const LETTER_NAMES: Record<string, string> = {
+  א: 'אָלֶף', ב: 'בֵּית', ג: 'גִּימֶל', ד: 'דָּלֶת', ה: 'הֵא', ו: 'וָו', ז: 'זַיִן', ח: 'חֵית', ט: 'טֵית', י: 'יוֹד', כ: 'כַּף',
+  ל: 'לָמֶד', מ: 'מֵם', נ: 'נוּן', ס: 'סָמֶךְ', ע: 'עַיִן', פ: 'פֵּא', צ: 'צָדִי', ק: 'קוֹף', ר: 'רֵישׁ', ש: 'שִׁין', ת: 'תָּו',
+};
+const LETTERS = Object.keys(LETTER_NAMES);
+/** Letters that sound alike. A child who only hears the word cannot tell these apart, so they never compete. */
+const SOUND_ALIKE = ['אעה', 'כק', 'תט', 'סש', 'חכ', 'בו'];
+/** Letters that look alike: the useful wrong answers. */
+const LOOK_ALIKE = ['בכפ', 'דר', 'הח', 'וזן', 'גנ', 'טמ', 'סם', 'עצ'];
+
+function firstLetter(word: Word): string {
+  return [...word.word].find((ch) => ch >= 'א' && ch <= 'ת') ?? '';
+}
+
+function soundsAlike(a: string, b: string): boolean {
+  return a === b || SOUND_ALIKE.some((group) => group.includes(a) && group.includes(b));
+}
+
+function letterChoice(letter: string): Choice {
+  return { id: `l:${letter}`, label: letter, speakText: LETTER_NAMES[letter] ?? letter };
+}
+
+function letterOptions(correct: string, ctx: BuildCtx): string[] {
+  const look = LOOK_ALIKE.find((group) => group.includes(correct)) ?? '';
+  const picked: string[] = [];
+  for (const letter of [...shuffle(ctx.rng, [...look]), ...shuffle(ctx.rng, LETTERS)]) {
+    if (picked.length >= 3) break;
+    if (soundsAlike(letter, correct) || picked.some((item) => soundsAlike(item, letter))) continue;
+    picked.push(letter);
+  }
+  return picked;
+}
+
+/** See a picture, hear its name, pick the letter it starts with. */
+export function firstLetterQuestion(word: Word, ctx: BuildCtx): Question {
+  const correct = firstLetter(word);
+  const choices = shuffle(ctx.rng, [correct, ...letterOptions(correct, ctx)]).map(letterChoice);
+  const itemId = `fl:${word.id}`;
+  const prompt = 'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?';
+  return {
+    id: questionId(itemId, choices),
+    world: 'words',
+    level: word.level,
+    itemId,
+    prompt,
+    speak: [{ text: prompt, audioId: 'prompt-first-letter' }, { text: word.word, audioId: word.id }],
+    stimulus: { type: 'picture', ...picturedStimulus(word) },
+    choices,
+    correctId: `l:${correct}`,
+    choiceMode: 'text',
+  };
+}
+
+function letterPictureFrom(ids: string[], ctx: BuildCtx, level: number): Question | null {
+  const found = ids.map((id) => ctx.words.find((word) => word.id === id));
+  if (found.some((word) => !word)) return null;
+  const items = found as Word[];
+  const target = items[0]!;
+  const letter = firstLetter(target);
+  const choices = shuffle(ctx.rng, items).map((word) => ({ id: word.id, imageId: word.id, speakText: word.word, audioId: word.id }));
+  const itemId = `lp:${ids.join('.')}`;
+  const prompt = 'אֵיזוֹ תְּמוּנָה מַתְחִילָה בָּאוֹת הַזֹּאת?';
+  return {
+    id: questionId(itemId, choices),
+    world: 'words',
+    level,
+    itemId,
+    prompt,
+    speak: [{ text: prompt, audioId: 'prompt-letter-picture' }, { text: LETTER_NAMES[letter] ?? letter }],
+    stimulus: { type: 'word', text: letter },
+    choices,
+    correctId: target.id,
+    choiceMode: 'image',
+  };
+}
+
+/** See a letter, pick the picture whose name starts with it. */
+export function letterPictureQuestion(target: Word, ctx: BuildCtx, level: number): Question {
+  const letter = firstLetter(target);
+  const pool = shuffle(ctx.rng, ctx.words.filter((word) => hasWordArt(word.id) && word.id !== target.id));
+  const chosen: Word[] = [];
+  for (const word of pool) {
+    if (chosen.length >= 2) break;
+    const start = firstLetter(word);
+    if (soundsAlike(start, letter) || chosen.some((item) => soundsAlike(firstLetter(item), start))) continue;
+    if (wordsConflict(word.id, target.id) || chosen.some((item) => wordsConflict(item.id, word.id))) continue;
+    chosen.push(word);
+  }
+  return letterPictureFrom([target.id, ...chosen.map((word) => word.id)], ctx, level)!;
+}
+
+export function sentenceQuestion(item: Sentence, ctx: BuildCtx): Question {
+  const choices = shuffle(ctx.rng, [
+    { id: 'answer', label: item.answer, speakText: item.answer },
+    ...item.wrong.map((label, index) => ({ id: `w${index}`, label, speakText: label })),
+  ]);
+  const itemId = `sn:${item.id}`;
+  const prompt = 'אֵיזוֹ מִלָּה מַשְׁלִימָה אֶת הַמִּשְׁפָּט?';
+  return {
+    id: questionId(itemId, choices),
+    world: 'words',
+    level: item.level,
+    itemId,
+    prompt,
+    speak: [{ text: prompt, audioId: 'prompt-sentence' }, { text: item.text.replace('___', 'מָה') }],
+    stimulus: { type: 'story', text: item.text.replace('___', '_____'), expression: null, sentence: true },
+    choices,
+    correctId: 'answer',
+    choiceMode: 'text',
+  };
+}
+
+/** Grade א׳ words: read and pick a picture, plus letters and picture-to-word as the steps go up. */
+export function gradeOneWordActivity(level: number, ctx: BuildCtx): Question {
+  const pictured = ctx.words.filter((word) => hasWordArt(word.id));
+  const startsClean = (word: Word) => Boolean(LETTER_NAMES[firstLetter(word)]);
+  const read = () => wordQuestion(pickFrom(nearby(pictured, level), ctx, ['w:']), ctx);
+  const letter = () => retag(firstLetterQuestion(pickFrom(nearby(pictured.filter(startsClean), Math.min(level, 3)), ctx, ['fl:']), ctx), level);
+  const letterPic = () => letterPictureQuestion(pickFrom(nearby(pictured.filter(startsClean), Math.min(level, 3)), ctx, ['lp:']), ctx, level);
+  const pic = () => retag(pictureWordQuestion(pickFrom(nearby(pictured.filter(single), level), ctx, ['wp:1:']), 1, ctx), level);
+  const menu: Record<number, (() => Question)[]> = {
+    1: [read, read, letterPic],
+    2: [read, letter, letterPic],
+    3: [read, letter, pic],
+    4: [read, read, pic, letter],
+    5: [read, pic],
+    6: [read, pic],
+  };
+  const options = menu[level] ?? menu[1]!;
+  return options[Math.floor(ctx.rng() * options.length)]!();
+}
+
 /** Syllable counts are only asked where every teacher would clap the same: no shva, no hidden patach. */
 function clearCount(word: Word): boolean {
   return single(word) && !word.word.includes('ְ') && !/[חעה]ַ$/.test(word.word) && word.syllables.length <= 4;
@@ -263,11 +397,11 @@ function clearCount(word: Word): boolean {
 
 /**
  * A last syllable makes a fair question only when changing its vowel gives a real-looking syllable:
- * not a silent ה ending (כָּה), not a hidden patach (דֵּעַ), and no consonant vav inside (גְּוִין).
+ * not a silent ה or א ending (כָּה, פֵא), not a hidden patach (דֵּעַ), and no consonant vav inside (גְּוִין).
  */
-function cleanEnding(word: Word): boolean {
+export function cleanEnding(word: Word): boolean {
   const last = word.syllables[word.syllables.length - 1] ?? '';
-  if (/ה$/.test(last) || /[חעה]\u05B7$/.test(last)) return false;
+  if (/[הא]$/.test(last) || /[חעה]\u05B7$/.test(last)) return false;
   const bare = last.replace(/[\u0591-\u05C7]/g, '');
   return !bare.slice(1).includes('ו') || /וּ|וֹ/.test(last);
 }
@@ -276,10 +410,10 @@ function cleanEnding(word: Word): boolean {
  * Syllables whose vowel can be swapped cleanly. A vav or yod after the first letter that is not
  * itself the vowel (וִיזְ, יָּה) turns the wrong options into look-alikes that are not real syllables.
  */
-function simpleSyllable(part: string): boolean {
+export function simpleSyllable(part: string): boolean {
   const bare = part.replace(/[\u0591-\u05C7]/g, '');
   if (bare.startsWith('ו')) return false;
-  const tail = part.replace(/וּ|וֹ|\u05B4י/g, '');
+  const tail = part.replace(/וּ|וֹ/g, '');
   return !/[וי]/.test(tail.replace(/[\u0591-\u05C7]/g, '').slice(1)) || bare.length <= 1;
 }
 
@@ -310,10 +444,14 @@ export function gradeWordActivity(grade: number, level: number, ctx: BuildCtx): 
     const question = oddOneQuestion(grade, level, ctx);
     return question ?? read();
   };
+  const sen = () => {
+    const pool = nearby(sentences.filter((item) => item.grade <= grade), grade === 2 ? level : 6);
+    return retag(sentenceQuestion(pool[Math.floor(ctx.rng() * pool.length)]!, ctx), level);
+  };
   const menu: Record<number, (() => Question)[]> =
     grade >= 3
       ? { 1: [read], 2: [read, pic], 3: [read, pic, opp], 4: [pic, opp, plu], 5: [odd, opp, plu], 6: [odd, pic, opp, plu] }
-      : { 1: [read], 2: [read, pic], 3: [read, pic, plu], 4: [pic, plu, opp], 5: [read, plu, opp], 6: [pic, opp, plu] };
+      : { 1: [read, sen], 2: [read, pic, sen], 3: [read, pic, plu, sen], 4: [pic, plu, opp, sen], 5: [read, plu, opp, sen, odd], 6: [pic, opp, plu, sen, odd] };
   const options = menu[level] ?? menu[1]!;
   return options[Math.floor(roll * options.length)]!();
 }
@@ -363,6 +501,15 @@ export function rebuildGradeQuestion(itemId: string, ctx: BuildCtx): Question | 
     return item ? pluralQuestion(item, grade, ctx) : null;
   }
   if (parts[0] === 'oo') return oddOneFrom((parts[2] ?? '').split('.'), grade, ctx, 5);
+  if (parts[0] === 'fl') {
+    const word = findWord(parts[1]);
+    return word ? firstLetterQuestion(word, ctx) : null;
+  }
+  if (parts[0] === 'lp') return letterPictureFrom((parts[1] ?? '').split('.'), ctx, 2);
+  if (parts[0] === 'sn') {
+    const item = sentences.find((entry) => entry.id === parts[1]);
+    return item ? sentenceQuestion(item, ctx) : null;
+  }
   if (parts[0] === 'sl') {
     const word = findWord(parts[1]);
     return word ? lastQuestion(word, ctx) : null;
