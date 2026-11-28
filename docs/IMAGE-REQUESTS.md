@@ -4,11 +4,10 @@
 
 סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
 
-סך הכול: 215
+סך הכול: 210
 
 | id | מילה | כיתה | מה לצייר | קובץ |
 | --- | --- | --- | --- | --- |
-| menora | מְנוֹרָה | 1 | lamp | `public/assets/words/menora.png` |
 | karit | כָּרִית | 1 | pillow | `public/assets/words/karit.png` |
 | smicha | שְׂמִיכָה | 1 | blanket | `public/assets/words/smicha.png` |
 | mivreshet | מִבְרֶשֶׁת | 1 | brush | `public/assets/words/mivreshet.png` |
@@ -23,7 +22,6 @@
 | machshev | מַחְשֵׁב | 1 | computer | `public/assets/words/machshev.png` |
 | telefon | טֶלֶפוֹן | 1 | telephone | `public/assets/words/telefon.png` |
 | paamon | פַּעֲמוֹן | 1 | bell | `public/assets/words/paamon.png` |
-| tut | תּוּת | 1 | strawberry | `public/assets/words/tut.png` |
 | melafefon | מְלָפְפוֹן | 1 | cucumber | `public/assets/words/melafefon.png` |
 | pilpel | פִּלְפֵּל | 1 | bell pepper | `public/assets/words/pilpel.png` |
 | tapuz | תַּפּוּז | 1 | orange | `public/assets/words/tapuz.png` |
@@ -39,7 +37,6 @@
 | masmer | מַסְמֵר | 1 | nail | `public/assets/words/masmer.png` |
 | mavreg | מַבְרֵג | 1 | screwdriver | `public/assets/words/mavreg.png` |
 | masor | מַסּוֹר | 1 | saw | `public/assets/words/masor.png` |
-| rofe | רוֹפֵא | 1 | doctor | `public/assets/words/rofe.png` |
 | shoter | שׁוֹטֵר | 1 | police officer | `public/assets/words/shoter.png` |
 | kabai | כַּבַּאי | 1 | firefighter | `public/assets/words/kabai.png` |
 | tinok | תִּינוֹק | 1 | baby | `public/assets/words/tinok.png` |
@@ -50,7 +47,6 @@
 | shoko | שׁוֹקוֹ | 1 | a mug of chocolate milk | `public/assets/words/shoko.png` |
 | gav | גַּב | 1 | a child's back | `public/assets/words/gav.png` |
 | rosh | רֹאשׁ | 1 | a child's head | `public/assets/words/rosh.png` |
-| gur | גּוּר | 1 | a puppy | `public/assets/words/gur.png` |
 | cheder | חֶדֶר | 1 | a child's bedroom | `public/assets/words/cheder.png` |
 | gir | גִּיר | 1 | a piece of chalk | `public/assets/words/gir.png` |
 | chaver | חָבֵר | 1 | two friends holding hands | `public/assets/words/chaver.png` |
@@ -74,7 +70,6 @@
 | tmuna | תְּמוּנָה | 1 | a framed picture on a wall | `public/assets/words/tmuna.png` |
 | madregot | מַדְרֵגוֹת | 1 | a flight of stairs | `public/assets/words/madregot.png` |
 | maalit | מַעֲלִית | 1 | an elevator | `public/assets/words/maalit.png` |
-| tachana | תַּחֲנָה | 1 | a bus stop | `public/assets/words/tachana.png` |
 | hafsaka | הַפְסָקָה | 1 | children playing at recess | `public/assets/words/hafsaka.png` |
 | mishpacha | מִשְׁפָּחָה | 1 | a family together | `public/assets/words/mishpacha.png` |
 | chanut | חֲנוּת | 2 | a small shop with an awning | `public/assets/words/chanut.png` |
