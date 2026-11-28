@@ -16,6 +16,23 @@ export const PICTURE_BLOCKED = new Set([
 /** Never show both of these in one picture question. */
 export const CONFUSABLE_PAIRS: readonly (readonly [string, string])[] = [
   ['ez', 'gdi'],
+  // Words added with the content boost whose drawings sit close to an older one.
+  ['gur', 'kelev'],
+  ['shoko', 'chalav'],
+  ['orev', 'tsipor'],
+  ['rosh', 'panim'],
+  ['tmuna', 'misgeret'],
+  ['gir', 'iparon'],
+  ['gina', 'perach'],
+  ['oren', 'ets'],
+  ['dekel', 'ets'],
+  ['melon', 'avatiach'],
+  ['klementina', 'tapuz'],
+  ['chema', 'gvina'],
+  ['achot', 'ima'],
+  ['gananet', 'mora'],
+  ['chaver', 'talmid'],
+  ['shazif', 'duvdevan'],
   ['kaf', 'kapit'],
   ['kad', 'kankan'],
   ['barvaz', 'efroach'],

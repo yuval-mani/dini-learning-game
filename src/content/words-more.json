@@ -5000,48 +5000,6 @@
     ]
   },
   {
-    "id": "tut-sade",
-    "word": "תּוּת שָׂדֶה",
-    "plain": "תות שדה",
-    "full": "תות שדה",
-    "syllables": [
-      "תּוּת",
-      "שָׂ",
-      "דֶה"
-    ],
-    "syllableCount": 3,
-    "emoji": "🍓",
-    "category": "food",
-    "level": 3,
-    "grade": 2,
-    "difficulty": 0.4,
-    "art": "a strawberry",
-    "vowelsUsed": [
-      "kamatz",
-      "segol",
-      "shuruk"
-    ],
-    "distractors": [
-      "kokos",
-      "chatsil",
-      "pasta"
-    ],
-    "hardDistractors": [
-      {
-        "id": "kokos",
-        "type": "same_category"
-      },
-      {
-        "id": "chatsil",
-        "type": "same_category"
-      },
-      {
-        "id": "pasta",
-        "type": "same_category"
-      }
-    ]
-  },
-  {
     "id": "klementina",
     "word": "קְלֶמֶנְטִינָה",
     "plain": "קלמנטינה",
