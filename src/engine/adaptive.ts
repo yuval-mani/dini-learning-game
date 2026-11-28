@@ -8,6 +8,7 @@ import type {
   WorldId,
   WorldState,
 } from './types.ts';
+import { gradePace, isGrade } from './grades.ts';
 
 /**
  * Adaptive practice, following the design's section 6.
@@ -45,9 +46,10 @@ const FAST_SEC: Record<WorldId, readonly number[]> = {
   math: [4, 5, 6, 7, 9, 11],
 };
 
-export function fastLimitMs(worldId: WorldId, level: number): number {
+export function fastLimitMs(worldId: WorldId, level: number, grade: number = 1): number {
   const row = FAST_SEC[worldId];
-  return (row[clampLevel(level) - 1] ?? row[0]!) * 1000;
+  const pace = isGrade(grade) ? gradePace(worldId, grade) : 1;
+  return Math.round((row[clampLevel(level) - 1] ?? row[0]!) * 1000 * pace);
 }
 
 export function freshWorld(): WorldState {
@@ -184,7 +186,7 @@ export function applyAnswer(
 
   const assisted = Boolean(input.assisted);
   const rtValid = input.rtMs >= RULES.minRtMs && input.rtMs <= RULES.maxRtMs && !input.backgrounded;
-  const fast = rtValid && !assisted && input.rtMs <= fastLimitMs(input.worldId, input.level);
+  const fast = rtValid && !assisted && input.rtMs <= fastLimitMs(input.worldId, input.level, input.grade);
   const star = score === 1;
   const totalAnswered = world.totalAnswered + 1;
   let next: WorldState = {
@@ -300,7 +302,7 @@ export function applyAnswer(
     nextSession.levelUps < RULES.maxLevelUpsPerSession &&
     accuracy != null &&
     accuracy >= RULES.levelUpAccuracy &&
-    medRt <= fastLimitMs(input.worldId, next.level) &&
+    medRt <= fastLimitMs(input.worldId, next.level, input.grade) &&
     fastCorrect >= 4
   ) {
     const changed = changeLevel(next, nextSession, 'up');

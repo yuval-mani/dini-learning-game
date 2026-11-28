@@ -57,6 +57,7 @@ export type AnswerInput = {
   kind: QuestionKind;
   worldId: WorldId;
   backgrounded?: boolean;
+  grade?: number;
 };
 
 export type Outcome =

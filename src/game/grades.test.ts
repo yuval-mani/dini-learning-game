@@ -1,0 +1,148 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { opposites, plurals, syllables, words } from '../content/bank.ts';
+import { hasWordArt } from '../content/pictures.ts';
+import { mulberry32 } from '../engine/math.ts';
+import { gradeFor, WORLD_GRADES } from '../engine/grades.ts';
+import { freshWorld } from '../engine/adaptive.ts';
+import { WORLD_IDS } from '../engine/types.ts';
+import { defaultSave, switchGrade, worldIn } from '../storage/save.ts';
+import { buildFromPlan, type BuildCtx, type Question } from './build.ts';
+
+const MARKS = /[֑-ׇ]/g;
+const strip = (text: string) => text.replace(MARKS, '');
+
+/** כתיב מלא only adds vav and yod to the vowelled spelling, so the bare letters must appear in order. */
+function onlyAddsMatres(vowelled: string, full: string): boolean {
+  const bare = strip(vowelled).replace(/\s/g, '');
+  const target = full.replace(/\s/g, '');
+  let index = 0;
+  for (const ch of target) {
+    if (ch === bare[index]) index += 1;
+    else if (ch !== 'ו' && ch !== 'י' && ch !== 'א') return false;
+  }
+  return index === bare.length;
+}
+
+function ctx(seed: number, grade: number): BuildCtx {
+  return { words, syllables, rng: mulberry32(seed), avoidId: null, soundOn: true, bias: 'any', grade };
+}
+
+function check(question: Question, label: string) {
+  const ids = question.choices.map((choice) => choice.id);
+  assert.ok(ids.length >= 2, `${label} has ${ids.length} options`);
+  assert.equal(new Set(ids).size, ids.length, `${label}: repeated option`);
+  assert.ok(ids.includes(question.correctId), `${label}: answer missing`);
+  const labels = question.choices.map((choice) => choice.label ?? choice.emoji ?? choice.imageId);
+  assert.equal(new Set(labels).size, labels.length, `${label}: two options look the same ${labels.join(',')}`);
+  for (const choice of question.choices) assert.ok(choice.label || choice.emoji || choice.imageId || choice.cluster, `${label}: empty option`);
+}
+
+test('every existing word and syllable is catalogued as grade א׳', () => {
+  const first = words.filter((word) => word.grade === 1);
+  assert.equal(first.length, 243);
+  assert.ok(syllables.every((item) => item.grade === 1));
+});
+
+test('new words are well formed', () => {
+  const ids = new Set<string>();
+  for (const word of words) {
+    assert.equal(ids.has(word.id), false, `duplicate ${word.id}`);
+    ids.add(word.id);
+    assert.ok(word.full && !MARKS.test(word.full), `${word.id} full spelling`);
+    assert.ok(onlyAddsMatres(word.word, word.full!), `${word.id}: ${word.word} vs ${word.full}`);
+    if ((word.grade ?? 1) === 1) continue;
+    assert.equal(word.syllables.join(''), word.word.replaceAll(' ', ''), word.id);
+    for (const part of word.syllables) assert.ok(/[ְ-ֻ]|וּ|וֹ/.test(part), `${word.id}: syllable ${part} has no vowel`);
+    assert.ok(word.level >= 1 && word.level <= 6, word.id);
+    assert.ok(word.emoji, `${word.id} needs an emoji until its picture arrives`);
+  }
+  const emoji = words.filter((word) => (word.grade ?? 1) > 1 && !hasWordArt(word.id)).map((word) => word.emoji);
+  assert.equal(new Set(emoji).size, emoji.length, 'two new words share an emoji');
+});
+
+test('opposites and plurals spell the same with and without nikud', () => {
+  for (const pair of opposites) {
+    assert.ok(onlyAddsMatres(pair.a, pair.aFull), `${pair.a} ${pair.aFull}`);
+    assert.ok(onlyAddsMatres(pair.b, pair.bFull), `${pair.b} ${pair.bFull}`);
+  }
+  for (const item of plurals) {
+    assert.ok(onlyAddsMatres(item.one, item.oneFull), `${item.one} ${item.oneFull}`);
+    assert.ok(onlyAddsMatres(item.many, item.manyFull), `${item.many} ${item.manyFull}`);
+    assert.equal(item.wrong.length, 2, item.one);
+    assert.ok(!item.wrong.includes(item.many), item.one);
+    item.wrongFull.forEach((form, index) => {
+      if (form) {
+        assert.notEqual(form, item.manyFull, item.one);
+        assert.ok(onlyAddsMatres(item.wrong[index]!, form), `${item.wrong[index]} ${form}`);
+      }
+    });
+  }
+  const families = new Set(opposites.map((pair) => pair.family));
+  assert.ok(families.size >= 10);
+});
+
+test('every grade and step of every world builds sound questions', () => {
+  let seed = 1;
+  for (const world of WORLD_IDS) {
+    for (const grade of WORLD_GRADES[world]) {
+      for (let level = 1; level <= 6; level += 1) {
+        for (let round = 0; round < 60; round += 1) {
+          const question = buildFromPlan(world, { phase: 'mix', bucket: 'current', level }, ctx((seed += 1), grade));
+          check(question, `${world} grade ${grade} step ${level} ${question.itemId}`);
+        }
+      }
+    }
+  }
+});
+
+test('grade א׳ never shows a word from a higher grade', () => {
+  const higher = new Set(words.filter((word) => (word.grade ?? 1) > 1).map((word) => word.id));
+  for (let seed = 1; seed < 400; seed += 1) {
+    for (const world of ['words', 'syllables'] as const) {
+      const question = buildFromPlan(world, { phase: 'mix', bucket: 'current', level: 1 + (seed % 6) }, ctx(seed, 1));
+      for (const choice of question.choices) assert.equal(higher.has(choice.id), false, question.itemId);
+      assert.equal(higher.has(question.itemId.split(':').pop()!), false, question.itemId);
+    }
+  }
+});
+
+test('grade ג׳ reads without nikud', () => {
+  for (let seed = 1; seed < 300; seed += 1) {
+    const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level: 1 + (seed % 6) }, ctx(seed, 3));
+    if (question.stimulus.type === 'word') assert.equal(MARKS.test(question.stimulus.text), false, question.itemId);
+    if (question.choiceMode === 'text' && !question.itemId.startsWith('pl:')) {
+      for (const choice of question.choices) assert.equal(MARKS.test(choice.label ?? ''), false, `${question.itemId} ${choice.label}`);
+    }
+  }
+});
+
+test('a missed grade question comes back as the same question', () => {
+  for (let seed = 1; seed < 200; seed += 1) {
+    for (const world of WORLD_IDS) {
+      const grade = WORLD_GRADES[world][seed % WORLD_GRADES[world].length]!;
+      const first = buildFromPlan(world, { phase: 'mix', bucket: 'current', level: 1 + (seed % 6) }, ctx(seed, grade));
+      // A missing-syllable question picks a new gap, and a single syllable a new task, each time: that is by design.
+      if (first.itemId.startsWith('sc:') || first.itemId.startsWith('sy:')) continue;
+      const again = buildFromPlan(world, { phase: 'mix', bucket: 'recycle', level: first.level, itemId: first.itemId }, ctx(seed + 1000, grade));
+      assert.equal(again.itemId, first.itemId);
+      assert.equal(again.prompt, first.prompt);
+      const answer = (question: Question) => question.choices.find((choice) => choice.id === question.correctId)?.label ?? question.correctId;
+      assert.equal(answer(again), answer(first), first.itemId);
+    }
+  }
+});
+
+test('grades keep separate progress and old saves land in grade א׳', () => {
+  const save = defaultSave();
+  assert.equal(save.grades.math, 1);
+  const played = { ...save, worlds: { ...save.worlds, math: { ...freshWorld(), level: 5, placed: true } } };
+  const second = switchGrade(played, 'math', 2);
+  assert.equal(second.grades.math, 2);
+  assert.equal(second.worlds.math.placed, false);
+  assert.equal(worldIn(second, 'math', 1).level, 5);
+  const back = switchGrade(second, 'math', 1);
+  assert.equal(back.worlds.math.level, 5);
+  assert.equal(gradeFor('syllables', 4), 2);
+  assert.equal(gradeFor('words', 9), 1);
+});

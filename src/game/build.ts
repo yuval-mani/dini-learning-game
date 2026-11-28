@@ -1,8 +1,10 @@
 import { hasWordArt, wordsConflict } from '../content/pictures.ts';
 import { generateMathQuestion, rebuildMath, type MathQuestion } from '../engine/math.ts';
+import { generateGradeMath, rebuildGradeMath } from '../engine/mathGrades.ts';
 import { pickWeighted } from '../engine/select.ts';
 import type { Plan } from '../engine/select.ts';
 import type { QuestionKind, WorldId } from '../engine/types.ts';
+import { gradeSyllableActivity, gradeWordActivity, rebuildGradeQuestion } from './gradeQuestions.ts';
 import { signFamily, syllableOptions } from './hebrew.ts';
 
 export type Word = {
@@ -19,6 +21,10 @@ export type Word = {
   distractors: string[];
   hardDistractors?: { id: string; type: string }[];
   vowelsUsed?: string[];
+  /** School grade the word is taught in. Missing means grade א׳. */
+  grade?: number;
+  /** Full spelling without vowel marks (כתיב מלא), for grades that read without nikud. */
+  full?: string;
 };
 
 export type Syllable = {
@@ -50,7 +56,8 @@ export type Choice = {
 };
 
 export type Stimulus =
-  | { type: 'word'; text: string; imageId?: string; emoji?: string }
+  | { type: 'word'; text: string; imageId?: string; emoji?: string; plain?: boolean }
+  | { type: 'picture'; imageId?: string; emoji?: string }
   | { type: 'syllable'; text: string; hidden: boolean }
   | { type: 'count'; emoji: string; count: number; icon?: string }
   | { type: 'expression'; text: string }
@@ -79,6 +86,7 @@ export type BuildCtx = {
   avoidId: string | null;
   soundOn: boolean;
   bias: 'easy' | 'hard' | 'any';
+  grade?: number;
 };
 
 export const VOWEL_META: Record<string, { name: string; sample: string }> = {
@@ -119,7 +127,7 @@ const AMBIGUOUS_COUNT = new Set([
   'ofanoa',
 ]);
 
-function shuffle<T>(rng: () => number, items: readonly T[]): T[] {
+export function shuffle<T>(rng: () => number, items: readonly T[]): T[] {
   const next = [...items];
   for (let index = next.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(rng() * (index + 1));
@@ -130,7 +138,7 @@ function shuffle<T>(rng: () => number, items: readonly T[]): T[] {
   return next;
 }
 
-function sample<T>(rng: () => number, items: readonly T[], count: number): T[] {
+export function sample<T>(rng: () => number, items: readonly T[], count: number): T[] {
   return shuffle(rng, items).slice(0, count);
 }
 
@@ -140,7 +148,7 @@ function allowed<T extends { id: string }>(items: readonly T[], avoidId: string 
   return filtered.length ? filtered : [...items];
 }
 
-function pickFrom<T extends { id: string; difficulty: number }>(
+export function pickFrom<T extends { id: string; difficulty: number }>(
   items: readonly T[],
   ctx: BuildCtx,
   prefixes: string[],
@@ -150,7 +158,7 @@ function pickFrom<T extends { id: string; difficulty: number }>(
   return pickWeighted(pool, ctx.rng, ctx.bias);
 }
 
-function nearby<T extends { level: number }>(items: readonly T[], level: number): T[] {
+export function nearby<T extends { level: number }>(items: readonly T[], level: number): T[] {
   for (const delta of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) {
     const found = items.filter((item) => item.level === level + delta);
     if (found.length > 0) return found;
@@ -158,7 +166,7 @@ function nearby<T extends { level: number }>(items: readonly T[], level: number)
   return [...items];
 }
 
-function questionId(itemId: string, choices: Choice[]): string {
+export function questionId(itemId: string, choices: Choice[]): string {
   return `${itemId}:${choices.map((choice) => choice.id).join('~')}`;
 }
 
@@ -236,7 +244,7 @@ function hearQuestion(target: Syllable, ctx: BuildCtx, mode: 'easy' | 'hard'): Q
   };
 }
 
-function vowelQuestion(target: Syllable, ctx: BuildCtx): Question {
+export function vowelQuestion(target: Syllable, ctx: BuildCtx): Question {
   const meta = VOWEL_META[target.vowel] ?? VOWEL_META.kamatz!;
   const family = signFamily(target.vowel);
   const present = [...new Set(ctx.syllables.map((item) => item.vowel))].filter((vowel) => VOWEL_META[vowel] && signFamily(vowel) !== family);
@@ -300,16 +308,17 @@ function homoQuestion(target: Syllable, ctx: BuildCtx): Question | null {
   };
 }
 
-function textChoices(correct: string, ctx: BuildCtx, avoid: readonly string[]): Choice[] {
+export function textChoices(correct: string, ctx: BuildCtx, avoid: readonly string[]): Choice[] {
   const options = syllableOptions(correct, avoid);
   return shuffle(ctx.rng, options).map((part) => ({ id: part, label: part, speakText: part }));
 }
 
-function picturedStimulus(word: Word): { imageId?: string } {
-  return hasWordArt(word.id) ? { imageId: word.id } : {};
+export function picturedStimulus(word: Word): { imageId?: string; emoji?: string } {
+  if (hasWordArt(word.id)) return { imageId: word.id };
+  return (word.grade ?? 1) > 1 && word.emoji ? { emoji: word.emoji } : {};
 }
 
-function firstQuestion(word: Word, ctx: BuildCtx): Question {
+export function firstQuestion(word: Word, ctx: BuildCtx): Question {
   const correct = word.syllables[0] ?? word.word;
   const choices = textChoices(correct, ctx, word.syllables);
   const itemId = `sf:${word.id}`;
@@ -330,7 +339,7 @@ function firstQuestion(word: Word, ctx: BuildCtx): Question {
   };
 }
 
-function completeQuestion(word: Word, ctx: BuildCtx): Question {
+export function completeQuestion(word: Word, ctx: BuildCtx): Question {
   const blank = Math.floor(ctx.rng() * word.syllables.length);
   const correct = word.syllables[blank] ?? word.word;
   const choices = textChoices(correct, ctx, word.syllables);
@@ -352,9 +361,25 @@ function completeQuestion(word: Word, ctx: BuildCtx): Question {
   };
 }
 
+function sayExpression(expression: string): string {
+  return expression
+    .replaceAll('×', ' כָּפוּל ')
+    .replaceAll(' : ', ' חֲלַקִּי ')
+    .replaceAll('−', ' פָּחוֹת ')
+    .replaceAll('__', ' כַּמָּה ')
+    .replaceAll('½', 'חֲצִי')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function spokenMath(question: MathQuestion): string {
   if (question.kind === 'sequence' && question.sequence) return `${question.prompt} ${question.sequence.join(', ')}`;
-  if (question.expression && question.kind !== 'story') return `${question.prompt} ${question.expression}`;
+  if (question.itemId.startsWith('mg:') && question.kind === 'story') return question.prompt;
+  if (question.itemId.startsWith('mg:') && question.expression?.match(/[⅓¼⅕⅔¾⅖⅗]/)) return question.prompt;
+  if (question.expression && question.kind !== 'story') {
+    const said = question.itemId.startsWith('mg:') ? sayExpression(question.expression) : question.expression;
+    return `${question.prompt} ${said}`;
+  }
   return question.prompt;
 }
 
@@ -385,7 +410,7 @@ function wrapMath(question: MathQuestion): Question {
   };
 }
 
-function countQuestion(word: Word): Question {
+export function countQuestion(word: Word): Question {
   const choices = [1, 2, 3, 4].map((count) => ({ id: String(count), label: String(count), speakText: String(count) }));
   const itemId = `sd:${word.id}`;
   return {
@@ -466,6 +491,8 @@ function syllableActivity(level: number, ctx: BuildCtx): Question {
 }
 
 function rebuild(itemId: string, ctx: BuildCtx): Question | null {
+  const graded = rebuildGradeQuestion(itemId, ctx);
+  if (graded) return graded;
   if (itemId.startsWith('w:')) {
     const word = ctx.words.find((item) => item.id === itemId.slice(2));
     return word ? wordQuestion(word, ctx) : null;
@@ -489,6 +516,10 @@ function rebuild(itemId: string, ctx: BuildCtx): Question | null {
     if (syllable.level === 5) return homoQuestion(syllable, ctx) ?? hearQuestion(syllable, ctx, 'hard');
     return hearQuestion(syllable, ctx, syllable.level >= 2 ? 'hard' : 'easy');
   }
+  if (itemId.startsWith('mg:')) {
+    const math = rebuildGradeMath(itemId, ctx.rng);
+    return math ? wrapMath(math) : null;
+  }
   if (itemId.startsWith('m:')) {
     const math = rebuildMath(itemId, ctx.rng);
     return math ? wrapMath(math) : null;
@@ -506,14 +537,19 @@ function kindFor(plan: Plan): QuestionKind {
 
 export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Question {
   const level = plan.level;
-  let question: Question;
-  if (plan.phase === 'mix' && plan.itemId) {
-    question = rebuild(plan.itemId, ctx) ?? wordQuestion(ctx.words[0]!, ctx);
-  } else if (world === 'words') {
-    const pictured = ctx.words.filter((item) => hasWordArt(item.id));
-    question = wordQuestion(pickFrom(nearby(pictured, level), ctx, ['w:']), ctx);
+  const grade = ctx.grade ?? 1;
+  const own: BuildCtx = grade === 1 ? { ...ctx, words: ctx.words.filter((item) => (item.grade ?? 1) === 1) } : ctx;
+  let question: Question | null = null;
+  if (plan.phase === 'mix' && plan.itemId) question = rebuild(plan.itemId, own);
+  if (!question) {
+    if (world === 'math') {
+      question = wrapMath(grade >= 2 ? generateGradeMath(grade, level, ctx.rng) : generateMathQuestion(level, ctx.rng));
+    } else if (grade >= 2 && world === 'words') question = gradeWordActivity(grade, level, own);
+    else if (grade >= 2) question = gradeSyllableActivity(grade, level, own);
+    else if (world === 'words') {
+      const pictured = own.words.filter((item) => hasWordArt(item.id));
+      question = wordQuestion(pickFrom(nearby(pictured, level), own, ['w:']), own);
+    } else question = syllableActivity(level, own);
   }
-  else if (world === 'math') question = wrapMath(generateMathQuestion(level, ctx.rng));
-  else question = syllableActivity(level, ctx);
   return { ...question, kind: kindFor(plan), level: question.level || level };
 }

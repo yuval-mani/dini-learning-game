@@ -3,7 +3,9 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PICTURE_BLOCKED, WORD_ART_IDS, hasWordArt } from './pictures.ts';
-import { syllables, words } from './bank.ts';
+import { syllables, words as allWords } from './bank.ts';
+
+const words = allWords.filter((word) => (word.grade ?? 1) === 1);
 
 test('the curated word bank is intact', () => {
   assert.equal(words.length, 243);

@@ -1,6 +1,7 @@
 import { stickers } from '../content/bank.ts';
 import { clampLevel, freshWorld, replayPlacement, setStartingLevel } from '../engine/adaptive.ts';
 import { newlyUnlocked } from '../engine/rewards.ts';
+import { gradeFor, type Grade } from '../engine/grades.ts';
 import { WORLD_IDS, type WorldId, type WorldState } from '../engine/types.ts';
 
 export type RateName = 'gentle' | 'steady';
@@ -17,6 +18,7 @@ export type SessionLog = {
   stars: number;
   asked: number;
   level: number;
+  grade?: Grade;
   at: number;
 };
 
@@ -26,7 +28,12 @@ export type SaveData = {
   totalStars: number;
   stickers: string[];
   finishedAny: boolean;
+  /** Progress in the grade each world is set to now. */
   worlds: Record<WorldId, WorldState>;
+  /** The grade each world is set to. */
+  grades: Record<WorldId, Grade>;
+  /** Progress kept for the other grades, keyed `${world}:${grade}`. */
+  shelf: Record<string, WorldState>;
   sessions: SessionLog[];
 };
 
@@ -40,6 +47,8 @@ export function defaultSave(): SaveData {
     stickers: [],
     finishedAny: false,
     worlds: { words: freshWorld(), syllables: freshWorld(), math: freshWorld() },
+    grades: { words: 1, syllables: 1, math: 1 },
+    shelf: {},
     sessions: [],
   };
 }
@@ -49,17 +58,19 @@ function normalize(raw: unknown): SaveData {
   if (!raw || typeof raw !== 'object') return base;
   const value = raw as Partial<SaveData>;
   const worlds = { ...base.worlds };
+  const grades = { ...base.grades };
   for (const id of WORLD_IDS) {
     const incoming = value.worlds?.[id];
-    if (incoming && typeof incoming === 'object') {
-      worlds[id] = {
-        ...freshWorld(),
-        ...incoming,
-        level: clampLevel(incoming.level ?? 2),
-        window: Array.isArray(incoming.window) ? incoming.window : [],
-        mistakeQueue: Array.isArray(incoming.mistakeQueue) ? incoming.mistakeQueue : [],
-        lastDirection: incoming.lastDirection === 'up' || incoming.lastDirection === 'down' ? incoming.lastDirection : 'none',
-      };
+    if (incoming && typeof incoming === 'object') worlds[id] = cleanWorld(incoming);
+    grades[id] = gradeFor(id, value.grades?.[id]);
+  }
+  const shelf: Record<string, WorldState> = {};
+  if (value.shelf && typeof value.shelf === 'object') {
+    for (const [key, incoming] of Object.entries(value.shelf)) {
+      const [world, grade] = key.split(':');
+      if (!WORLD_IDS.includes(world as WorldId) || !incoming || typeof incoming !== 'object') continue;
+      if (gradeFor(world as WorldId, Number(grade)) !== Number(grade)) continue;
+      shelf[key] = cleanWorld(incoming);
     }
   }
   const settings = { ...base.settings, ...(value.settings ?? {}) };
@@ -72,7 +83,46 @@ function normalize(raw: unknown): SaveData {
     stickers: Array.isArray(value.stickers) ? value.stickers.filter((id): id is string => typeof id === 'string') : [],
     finishedAny: Boolean(value.finishedAny),
     worlds,
+    grades,
+    shelf,
     sessions: Array.isArray(value.sessions) ? value.sessions.slice(-12) : [],
+  };
+}
+
+function cleanWorld(incoming: Partial<WorldState>): WorldState {
+  return {
+    ...freshWorld(),
+    ...incoming,
+    level: clampLevel(incoming.level ?? 2),
+    window: Array.isArray(incoming.window) ? incoming.window : [],
+    mistakeQueue: Array.isArray(incoming.mistakeQueue) ? incoming.mistakeQueue : [],
+    lastDirection: incoming.lastDirection === 'up' || incoming.lastDirection === 'down' ? incoming.lastDirection : 'none',
+  };
+}
+
+export function shelfKey(world: WorldId, grade: Grade): string {
+  return `${world}:${grade}`;
+}
+
+/** Progress for a world in a given grade, whether it is the active grade or kept on the shelf. */
+export function worldIn(save: SaveData, world: WorldId, grade: Grade): WorldState {
+  if (save.grades[world] === grade) return save.worlds[world];
+  return save.shelf[shelfKey(world, grade)] ?? freshWorld();
+}
+
+/** Move a world to another grade. The current grade's progress is kept for later. */
+export function switchGrade(save: SaveData, world: WorldId, grade: Grade): SaveData {
+  const target = gradeFor(world, grade);
+  const current = save.grades[world];
+  if (current === target) return save;
+  const shelf = { ...save.shelf, [shelfKey(world, current)]: save.worlds[world] };
+  const next = shelf[shelfKey(world, target)] ?? freshWorld();
+  delete shelf[shelfKey(world, target)];
+  return {
+    ...save,
+    worlds: { ...save.worlds, [world]: next },
+    grades: { ...save.grades, [world]: target },
+    shelf,
   };
 }
 
@@ -129,7 +179,7 @@ export function recordSession(
       worlds: { ...save.worlds, [summary.world]: summary.worldState },
       sessions: [
         ...save.sessions,
-        { world: summary.world, stars: summary.stars, asked: summary.asked, level: summary.level, at: Date.now() },
+        { world: summary.world, stars: summary.stars, asked: summary.asked, level: summary.level, grade: save.grades[summary.world], at: Date.now() },
       ].slice(-12),
     },
     { world: summary.world, stars: summary.stars },
@@ -138,7 +188,7 @@ export function recordSession(
 }
 
 export function resetProgress(save: SaveData): SaveData {
-  return { ...defaultSave(), settings: save.settings };
+  return { ...defaultSave(), settings: save.settings, grades: save.grades };
 }
 
 export function setWorldLevel(save: SaveData, world: WorldId, level: number | 'adaptive'): SaveData {

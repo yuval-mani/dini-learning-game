@@ -1,0 +1,1257 @@
+{
+  "style": "Same style as public/assets/words: one object, centered, soft flat colors, thick friendly outline, transparent background, 1024x1024 PNG, no text.",
+  "count": 139,
+  "requests": [
+    {
+      "id": "menora",
+      "word": "מְנוֹרָה",
+      "full": "מנורה",
+      "grade": 1,
+      "category": "home",
+      "draw": "lamp",
+      "file": "public/assets/words/menora.png"
+    },
+    {
+      "id": "karit",
+      "word": "כָּרִית",
+      "full": "כרית",
+      "grade": 1,
+      "category": "home",
+      "draw": "pillow",
+      "file": "public/assets/words/karit.png"
+    },
+    {
+      "id": "smicha",
+      "word": "שְׂמִיכָה",
+      "full": "שמיכה",
+      "grade": 1,
+      "category": "home",
+      "draw": "blanket",
+      "file": "public/assets/words/smicha.png"
+    },
+    {
+      "id": "mivreshet",
+      "word": "מִבְרֶשֶׁת",
+      "full": "מברשת",
+      "grade": 1,
+      "category": "home",
+      "draw": "brush",
+      "file": "public/assets/words/mivreshet.png"
+    },
+    {
+      "id": "sabon",
+      "word": "סַבּוֹן",
+      "full": "סבון",
+      "grade": 1,
+      "category": "home",
+      "draw": "soap",
+      "file": "public/assets/words/sabon.png"
+    },
+    {
+      "id": "magevet",
+      "word": "מַגֶּבֶת",
+      "full": "מגבת",
+      "grade": 1,
+      "category": "home",
+      "draw": "towel",
+      "file": "public/assets/words/magevet.png"
+    },
+    {
+      "id": "masrek",
+      "word": "מַסְרֵק",
+      "full": "מסרק",
+      "grade": 1,
+      "category": "home",
+      "draw": "comb",
+      "file": "public/assets/words/masrek.png"
+    },
+    {
+      "id": "mitriya",
+      "word": "מִטְרִיָּה",
+      "full": "מטרייה",
+      "grade": 1,
+      "category": "objects",
+      "draw": "umbrella",
+      "file": "public/assets/words/mitriya.png"
+    },
+    {
+      "id": "machberet",
+      "word": "מַחְבֶּרֶת",
+      "full": "מחברת",
+      "grade": 1,
+      "category": "school",
+      "draw": "notebook",
+      "file": "public/assets/words/machberet.png"
+    },
+    {
+      "id": "machded",
+      "word": "מְחַדֵּד",
+      "full": "מחדד",
+      "grade": 1,
+      "category": "school",
+      "draw": "pencil sharpener",
+      "file": "public/assets/words/machded.png"
+    },
+    {
+      "id": "sargel",
+      "word": "סַרְגֵּל",
+      "full": "סרגל",
+      "grade": 1,
+      "category": "school",
+      "draw": "ruler",
+      "file": "public/assets/words/sargel.png"
+    },
+    {
+      "id": "luach",
+      "word": "לוּחַ",
+      "full": "לוח",
+      "grade": 1,
+      "category": "school",
+      "draw": "blackboard",
+      "file": "public/assets/words/luach.png"
+    },
+    {
+      "id": "machshev",
+      "word": "מַחְשֵׁב",
+      "full": "מחשב",
+      "grade": 1,
+      "category": "objects",
+      "draw": "computer",
+      "file": "public/assets/words/machshev.png"
+    },
+    {
+      "id": "telefon",
+      "word": "טֶלֶפוֹן",
+      "full": "טלפון",
+      "grade": 1,
+      "category": "objects",
+      "draw": "telephone",
+      "file": "public/assets/words/telefon.png"
+    },
+    {
+      "id": "paamon",
+      "word": "פַּעֲמוֹן",
+      "full": "פעמון",
+      "grade": 1,
+      "category": "objects",
+      "draw": "bell",
+      "file": "public/assets/words/paamon.png"
+    },
+    {
+      "id": "tut",
+      "word": "תּוּת",
+      "full": "תות",
+      "grade": 1,
+      "category": "food",
+      "draw": "strawberry",
+      "file": "public/assets/words/tut.png"
+    },
+    {
+      "id": "melafefon",
+      "word": "מְלָפְפוֹן",
+      "full": "מלפפון",
+      "grade": 1,
+      "category": "food",
+      "draw": "cucumber",
+      "file": "public/assets/words/melafefon.png"
+    },
+    {
+      "id": "pilpel",
+      "word": "פִּלְפֵּל",
+      "full": "פלפל",
+      "grade": 1,
+      "category": "food",
+      "draw": "bell pepper",
+      "file": "public/assets/words/pilpel.png"
+    },
+    {
+      "id": "tapuz",
+      "word": "תַּפּוּז",
+      "full": "תפוז",
+      "grade": 1,
+      "category": "food",
+      "draw": "orange",
+      "file": "public/assets/words/tapuz.png"
+    },
+    {
+      "id": "uga",
+      "word": "עוּגָה",
+      "full": "עוגה",
+      "grade": 1,
+      "category": "food",
+      "draw": "cake",
+      "file": "public/assets/words/uga.png"
+    },
+    {
+      "id": "lechem",
+      "word": "לֶחֶם",
+      "full": "לחם",
+      "grade": 1,
+      "category": "food",
+      "draw": "bread",
+      "file": "public/assets/words/lechem.png"
+    },
+    {
+      "id": "pitriya",
+      "word": "פִּטְרִיָּה",
+      "full": "פטרייה",
+      "grade": 1,
+      "category": "nature",
+      "draw": "mushroom",
+      "file": "public/assets/words/pitriya.png"
+    },
+    {
+      "id": "meara",
+      "word": "מְעָרָה",
+      "full": "מערה",
+      "grade": 1,
+      "category": "places",
+      "draw": "cave",
+      "file": "public/assets/words/meara.png"
+    },
+    {
+      "id": "yaar",
+      "word": "יַעַר",
+      "full": "יער",
+      "grade": 1,
+      "category": "nature",
+      "draw": "forest",
+      "file": "public/assets/words/yaar.png"
+    },
+    {
+      "id": "maglesha",
+      "word": "מַגְלֵשָׁה",
+      "full": "מגלשה",
+      "grade": 1,
+      "category": "toys",
+      "draw": "slide (playground)",
+      "file": "public/assets/words/maglesha.png"
+    },
+    {
+      "id": "nadneda",
+      "word": "נַדְנֵדָה",
+      "full": "נדנדה",
+      "grade": 1,
+      "category": "toys",
+      "draw": "swing",
+      "file": "public/assets/words/nadneda.png"
+    },
+    {
+      "id": "kubiya",
+      "word": "קֻבִּיָּה",
+      "full": "קובייה",
+      "grade": 1,
+      "category": "toys",
+      "draw": "toy block",
+      "file": "public/assets/words/kubiya.png"
+    },
+    {
+      "id": "robot",
+      "word": "רוֹבּוֹט",
+      "full": "רובוט",
+      "grade": 1,
+      "category": "toys",
+      "draw": "robot",
+      "file": "public/assets/words/robot.png"
+    },
+    {
+      "id": "masmer",
+      "word": "מַסְמֵר",
+      "full": "מסמר",
+      "grade": 1,
+      "category": "tools",
+      "draw": "nail",
+      "file": "public/assets/words/masmer.png"
+    },
+    {
+      "id": "mavreg",
+      "word": "מַבְרֵג",
+      "full": "מברג",
+      "grade": 1,
+      "category": "tools",
+      "draw": "screwdriver",
+      "file": "public/assets/words/mavreg.png"
+    },
+    {
+      "id": "masor",
+      "word": "מַסּוֹר",
+      "full": "מסור",
+      "grade": 1,
+      "category": "tools",
+      "draw": "saw",
+      "file": "public/assets/words/masor.png"
+    },
+    {
+      "id": "rofe",
+      "word": "רוֹפֵא",
+      "full": "רופא",
+      "grade": 1,
+      "category": "people",
+      "draw": "doctor",
+      "file": "public/assets/words/rofe.png"
+    },
+    {
+      "id": "shoter",
+      "word": "שׁוֹטֵר",
+      "full": "שוטר",
+      "grade": 1,
+      "category": "people",
+      "draw": "police officer",
+      "file": "public/assets/words/shoter.png"
+    },
+    {
+      "id": "kabai",
+      "word": "כַּבַּאי",
+      "full": "כבאי",
+      "grade": 1,
+      "category": "people",
+      "draw": "firefighter",
+      "file": "public/assets/words/kabai.png"
+    },
+    {
+      "id": "tinok",
+      "word": "תִּינוֹק",
+      "full": "תינוק",
+      "grade": 1,
+      "category": "people",
+      "draw": "baby",
+      "file": "public/assets/words/tinok.png"
+    },
+    {
+      "id": "pe",
+      "word": "פֶּה",
+      "full": "פה",
+      "grade": 1,
+      "category": "body",
+      "draw": "mouth",
+      "file": "public/assets/words/pe.png"
+    },
+    {
+      "id": "etsba",
+      "word": "אֶצְבַּע",
+      "full": "אצבע",
+      "grade": 1,
+      "category": "body",
+      "draw": "finger",
+      "file": "public/assets/words/etsba.png"
+    },
+    {
+      "id": "safam",
+      "word": "שָׂפָם",
+      "full": "שפם",
+      "grade": 1,
+      "category": "body",
+      "draw": "mustache",
+      "file": "public/assets/words/safam.png"
+    },
+    {
+      "id": "beten",
+      "word": "בֶּטֶן",
+      "full": "בטן",
+      "grade": 1,
+      "category": "body",
+      "draw": "belly",
+      "file": "public/assets/words/beten.png"
+    },
+    {
+      "id": "chanut",
+      "word": "חֲנוּת",
+      "full": "חנות",
+      "grade": 2,
+      "category": "places",
+      "draw": "a small shop with an awning",
+      "file": "public/assets/words/chanut.png"
+    },
+    {
+      "id": "monit",
+      "word": "מוֹנִית",
+      "full": "מונית",
+      "grade": 2,
+      "category": "vehicles",
+      "draw": "a yellow taxi",
+      "file": "public/assets/words/monit.png"
+    },
+    {
+      "id": "til",
+      "word": "טִיל",
+      "full": "טיל",
+      "grade": 2,
+      "category": "vehicles",
+      "draw": "a rocket",
+      "file": "public/assets/words/til.png"
+    },
+    {
+      "id": "sheleg",
+      "word": "שֶׁלֶג",
+      "full": "שלג",
+      "grade": 2,
+      "category": "nature",
+      "draw": "snow falling, a snowflake",
+      "file": "public/assets/words/sheleg.png"
+    },
+    {
+      "id": "tsedef",
+      "word": "צֶדֶף",
+      "full": "צדף",
+      "grade": 2,
+      "category": "nature",
+      "draw": "a sea shell",
+      "file": "public/assets/words/tsedef.png"
+    },
+    {
+      "id": "vered",
+      "word": "וֶרֶד",
+      "full": "ורד",
+      "grade": 2,
+      "category": "nature",
+      "draw": "a red rose",
+      "file": "public/assets/words/vered.png"
+    },
+    {
+      "id": "esh",
+      "word": "אֵשׁ",
+      "full": "אש",
+      "grade": 2,
+      "category": "nature",
+      "draw": "a campfire flame",
+      "file": "public/assets/words/esh.png"
+    },
+    {
+      "id": "kerach",
+      "word": "קֶרַח",
+      "full": "קרח",
+      "grade": 2,
+      "category": "nature",
+      "draw": "ice cubes",
+      "file": "public/assets/words/kerach.png"
+    },
+    {
+      "id": "mora",
+      "word": "מוֹרָה",
+      "full": "מורה",
+      "grade": 2,
+      "category": "people",
+      "draw": "a teacher at a board",
+      "file": "public/assets/words/mora.png"
+    },
+    {
+      "id": "lashon",
+      "word": "לָשׁוֹן",
+      "full": "לשון",
+      "grade": 2,
+      "category": "body",
+      "draw": "a tongue sticking out",
+      "file": "public/assets/words/lashon.png"
+    },
+    {
+      "id": "etsem",
+      "word": "עֶצֶם",
+      "full": "עצם",
+      "grade": 2,
+      "category": "body",
+      "draw": "a bone",
+      "file": "public/assets/words/etsem.png"
+    },
+    {
+      "id": "zebra",
+      "word": "זֶבְּרָה",
+      "full": "זברה",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a zebra",
+      "file": "public/assets/words/zebra.png"
+    },
+    {
+      "id": "kokos",
+      "word": "קוֹקוֹס",
+      "full": "קוקוס",
+      "grade": 2,
+      "category": "food",
+      "draw": "a coconut cut open",
+      "file": "public/assets/words/kokos.png"
+    },
+    {
+      "id": "chatsil",
+      "word": "חָצִיל",
+      "full": "חציל",
+      "grade": 2,
+      "category": "food",
+      "draw": "an eggplant",
+      "file": "public/assets/words/chatsil.png"
+    },
+    {
+      "id": "pasta",
+      "word": "פַּסְטָה",
+      "full": "פסטה",
+      "grade": 2,
+      "category": "food",
+      "draw": "a plate of spaghetti",
+      "file": "public/assets/words/pasta.png"
+    },
+    {
+      "id": "tsvi",
+      "word": "צְבִי",
+      "full": "צבי",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a deer",
+      "file": "public/assets/words/tsvi.png"
+    },
+    {
+      "id": "kartis",
+      "word": "כַּרְטִיס",
+      "full": "כרטיס",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a ticket",
+      "file": "public/assets/words/kartis.png"
+    },
+    {
+      "id": "kric",
+      "word": "כְּרִיךְ",
+      "full": "כריך",
+      "grade": 2,
+      "category": "food",
+      "draw": "a sandwich",
+      "file": "public/assets/words/kric.png"
+    },
+    {
+      "id": "aniva",
+      "word": "עֲנִיבָה",
+      "full": "עניבה",
+      "grade": 2,
+      "category": "clothes",
+      "draw": "a shirt with a tie",
+      "file": "public/assets/words/aniva.png"
+    },
+    {
+      "id": "brokoli",
+      "word": "בְּרוֹקוֹלִי",
+      "full": "ברוקולי",
+      "grade": 2,
+      "category": "food",
+      "draw": "broccoli",
+      "file": "public/assets/words/brokoli.png"
+    },
+    {
+      "id": "shokolad",
+      "word": "שׁוֹקוֹלָד",
+      "full": "שוקולד",
+      "grade": 2,
+      "category": "food",
+      "draw": "a chocolate bar",
+      "file": "public/assets/words/shokolad.png"
+    },
+    {
+      "id": "chavita",
+      "word": "חֲבִיתָה",
+      "full": "חביתה",
+      "grade": 2,
+      "category": "food",
+      "draw": "a fried egg in a pan",
+      "file": "public/assets/words/chavita.png"
+    },
+    {
+      "id": "kanguru",
+      "word": "קַנְגּוּרוּ",
+      "full": "קנגורו",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a kangaroo",
+      "file": "public/assets/words/kanguru.png"
+    },
+    {
+      "id": "tola",
+      "word": "תּוֹלַעַת",
+      "full": "תולעת",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a worm",
+      "file": "public/assets/words/tola.png"
+    },
+    {
+      "id": "gorila",
+      "word": "גּוֹרִילָה",
+      "full": "גורילה",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a gorilla",
+      "file": "public/assets/words/gorila.png"
+    },
+    {
+      "id": "tuki",
+      "word": "תֻּכִּי",
+      "full": "תוכי",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a colorful parrot",
+      "file": "public/assets/words/tuki.png"
+    },
+    {
+      "id": "solela",
+      "word": "סוֹלְלָה",
+      "full": "סוללה",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a battery",
+      "file": "public/assets/words/solela.png"
+    },
+    {
+      "id": "michtav",
+      "word": "מִכְתָּב",
+      "full": "מכתב",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a letter in an envelope",
+      "file": "public/assets/words/michtav.png"
+    },
+    {
+      "id": "matana",
+      "word": "מַתָּנָה",
+      "full": "מתנה",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a wrapped gift with a bow",
+      "file": "public/assets/words/matana.png"
+    },
+    {
+      "id": "magnet",
+      "word": "מַגְנֵט",
+      "full": "מגנט",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a horseshoe magnet",
+      "file": "public/assets/words/magnet.png"
+    },
+    {
+      "id": "matbea",
+      "word": "מַטְבֵּעַ",
+      "full": "מטבע",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a coin",
+      "file": "public/assets/words/matbea.png"
+    },
+    {
+      "id": "otobus",
+      "word": "אוֹטוֹבּוּס",
+      "full": "אוטובוס",
+      "grade": 2,
+      "category": "vehicles",
+      "draw": "a city bus",
+      "file": "public/assets/words/otobus.png"
+    },
+    {
+      "id": "kaktus",
+      "word": "קַקְטוּס",
+      "full": "קקטוס",
+      "grade": 2,
+      "category": "nature",
+      "draw": "a cactus",
+      "file": "public/assets/words/kaktus.png"
+    },
+    {
+      "id": "talmid",
+      "word": "תַּלְמִיד",
+      "full": "תלמיד",
+      "grade": 2,
+      "category": "people",
+      "draw": "a pupil with a school bag",
+      "file": "public/assets/words/talmid.png"
+    },
+    {
+      "id": "nesicha",
+      "word": "נְסִיכָה",
+      "full": "נסיכה",
+      "grade": 2,
+      "category": "people",
+      "draw": "a princess",
+      "file": "public/assets/words/nesicha.png"
+    },
+    {
+      "id": "kinor",
+      "word": "כִּנּוֹר",
+      "full": "כינור",
+      "grade": 2,
+      "category": "music",
+      "draw": "a violin",
+      "file": "public/assets/words/kinor.png"
+    },
+    {
+      "id": "michchol",
+      "word": "מִכְחוֹל",
+      "full": "מכחול",
+      "grade": 2,
+      "category": "school",
+      "draw": "a paint brush",
+      "file": "public/assets/words/michchol.png"
+    },
+    {
+      "id": "globus",
+      "word": "גְּלוֹבּוּס",
+      "full": "גלובוס",
+      "grade": 2,
+      "category": "school",
+      "draw": "a globe",
+      "file": "public/assets/words/globus.png"
+    },
+    {
+      "id": "masparayim",
+      "word": "מִסְפָּרַיִם",
+      "full": "מספריים",
+      "grade": 2,
+      "category": "school",
+      "draw": "scissors",
+      "file": "public/assets/words/masparayim.png"
+    },
+    {
+      "id": "mishkafayim",
+      "word": "מִשְׁקָפַיִם",
+      "full": "משקפיים",
+      "grade": 2,
+      "category": "objects",
+      "draw": "eye glasses",
+      "file": "public/assets/words/mishkafayim.png"
+    },
+    {
+      "id": "sharsheret",
+      "word": "שַׁרְשֶׁרֶת",
+      "full": "שרשרת",
+      "grade": 2,
+      "category": "clothes",
+      "draw": "a bead necklace",
+      "file": "public/assets/words/sharsheret.png"
+    },
+    {
+      "id": "agvaniya",
+      "word": "עַגְבָנִיָּה",
+      "full": "עגבנייה",
+      "grade": 2,
+      "category": "food",
+      "draw": "a tomato",
+      "file": "public/assets/words/agvaniya.png"
+    },
+    {
+      "id": "avokado",
+      "word": "אֲבוֹקָדוֹ",
+      "full": "אבוקדו",
+      "grade": 2,
+      "category": "food",
+      "draw": "an avocado cut in half",
+      "file": "public/assets/words/avokado.png"
+    },
+    {
+      "id": "duvdevan",
+      "word": "דֻּבְדְּבָן",
+      "full": "דובדבן",
+      "grade": 2,
+      "category": "food",
+      "draw": "two cherries",
+      "file": "public/assets/words/duvdevan.png"
+    },
+    {
+      "id": "pinguin",
+      "word": "פִּינְגְּוִין",
+      "full": "פינגווין",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a penguin",
+      "file": "public/assets/words/pinguin.png"
+    },
+    {
+      "id": "atalef",
+      "word": "עֲטַלֵּף",
+      "full": "עטלף",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a bat",
+      "file": "public/assets/words/atalef.png"
+    },
+    {
+      "id": "chilazon",
+      "word": "חִלָּזוֹן",
+      "full": "חילזון",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a snail",
+      "file": "public/assets/words/chilazon.png"
+    },
+    {
+      "id": "mazlema",
+      "word": "מַצְלֵמָה",
+      "full": "מצלמה",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a camera",
+      "file": "public/assets/words/mazlema.png"
+    },
+    {
+      "id": "yahalom",
+      "word": "יַהֲלוֹם",
+      "full": "יהלום",
+      "grade": 2,
+      "category": "objects",
+      "draw": "a diamond",
+      "file": "public/assets/words/yahalom.png"
+    },
+    {
+      "id": "ambulans",
+      "word": "אַמְבּוּלַנְס",
+      "full": "אמבולנס",
+      "grade": 2,
+      "category": "vehicles",
+      "draw": "an ambulance",
+      "file": "public/assets/words/ambulans.png"
+    },
+    {
+      "id": "ofanayim",
+      "word": "אוֹפַנַּיִם",
+      "full": "אופניים",
+      "grade": 2,
+      "category": "vehicles",
+      "draw": "a bicycle",
+      "file": "public/assets/words/ofanayim.png"
+    },
+    {
+      "id": "korkinet",
+      "word": "קוֹרְקִינֶט",
+      "full": "קורקינט",
+      "grade": 2,
+      "category": "vehicles",
+      "draw": "a kick scooter",
+      "file": "public/assets/words/korkinet.png"
+    },
+    {
+      "id": "tsivoni",
+      "word": "צִבְעוֹנִי",
+      "full": "צבעוני",
+      "grade": 2,
+      "category": "nature",
+      "draw": "a tulip",
+      "file": "public/assets/words/tsivoni.png"
+    },
+    {
+      "id": "rakdanit",
+      "word": "רַקְדָנִית",
+      "full": "רקדנית",
+      "grade": 2,
+      "category": "people",
+      "draw": "a dancer",
+      "file": "public/assets/words/rakdanit.png"
+    },
+    {
+      "id": "mechashefa",
+      "word": "מְכַשֵּׁפָה",
+      "full": "מכשפה",
+      "grade": 2,
+      "category": "people",
+      "draw": "a friendly witch with a hat",
+      "file": "public/assets/words/mechashefa.png"
+    },
+    {
+      "id": "psanter",
+      "word": "פְּסַנְתֵּר",
+      "full": "פסנתר",
+      "grade": 2,
+      "category": "music",
+      "draw": "a piano",
+      "file": "public/assets/words/psanter.png"
+    },
+    {
+      "id": "mikrofon",
+      "word": "מִיקְרוֹפוֹן",
+      "full": "מיקרופון",
+      "grade": 2,
+      "category": "music",
+      "draw": "a microphone",
+      "file": "public/assets/words/mikrofon.png"
+    },
+    {
+      "id": "kadursal",
+      "word": "כַּדּוּרְסַל",
+      "full": "כדורסל",
+      "grade": 2,
+      "category": "toys",
+      "draw": "a basketball",
+      "file": "public/assets/words/kadursal.png"
+    },
+    {
+      "id": "sufganiya",
+      "word": "סֻפְגָּנִיָּה",
+      "full": "סופגנייה",
+      "grade": 2,
+      "category": "food",
+      "draw": "a doughnut",
+      "file": "public/assets/words/sufganiya.png"
+    },
+    {
+      "id": "televizya",
+      "word": "טֶלֶוִיזְיָה",
+      "full": "טלוויזיה",
+      "grade": 2,
+      "category": "home",
+      "draw": "a television",
+      "file": "public/assets/words/televizya.png"
+    },
+    {
+      "id": "dinozaur",
+      "word": "דִּינוֹזָאוּר",
+      "full": "דינוזאור",
+      "grade": 2,
+      "category": "animals",
+      "draw": "a long-necked dinosaur",
+      "file": "public/assets/words/dinozaur.png"
+    },
+    {
+      "id": "panda",
+      "word": "פַּנְדָּה",
+      "full": "פנדה",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a panda",
+      "file": "public/assets/words/panda.png"
+    },
+    {
+      "id": "nesher",
+      "word": "נֶשֶׁר",
+      "full": "נשר",
+      "grade": 3,
+      "category": "animals",
+      "draw": "an eagle",
+      "file": "public/assets/words/nesher.png"
+    },
+    {
+      "id": "yona",
+      "word": "יוֹנָה",
+      "full": "יונה",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a white dove",
+      "file": "public/assets/words/yona.png"
+    },
+    {
+      "id": "mango",
+      "word": "מַנְגּוֹ",
+      "full": "מנגו",
+      "grade": 3,
+      "category": "food",
+      "draw": "a mango",
+      "file": "public/assets/words/mango.png"
+    },
+    {
+      "id": "kivi",
+      "word": "קִיוִי",
+      "full": "קיווי",
+      "grade": 3,
+      "category": "food",
+      "draw": "a kiwi cut open",
+      "file": "public/assets/words/kivi.png"
+    },
+    {
+      "id": "shum",
+      "word": "שׁוּם",
+      "full": "שום",
+      "grade": 3,
+      "category": "food",
+      "draw": "a head of garlic",
+      "file": "public/assets/words/shum.png"
+    },
+    {
+      "id": "salat",
+      "word": "סָלָט",
+      "full": "סלט",
+      "grade": 3,
+      "category": "food",
+      "draw": "a bowl of salad",
+      "file": "public/assets/words/salat.png"
+    },
+    {
+      "id": "nura",
+      "word": "נוּרָה",
+      "full": "נורה",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a light bulb",
+      "file": "public/assets/words/nura.png"
+    },
+    {
+      "id": "chalalit",
+      "word": "חֲלָלִית",
+      "full": "חללית",
+      "grade": 3,
+      "category": "vehicles",
+      "draw": "a flying saucer",
+      "file": "public/assets/words/chalalit.png"
+    },
+    {
+      "id": "barbur",
+      "word": "בַּרְבּוּר",
+      "full": "ברבור",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a white swan",
+      "file": "public/assets/words/barbur.png"
+    },
+    {
+      "id": "tavas",
+      "word": "טַוָּס",
+      "full": "טווס",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a peacock with an open tail",
+      "file": "public/assets/words/tavas.png"
+    },
+    {
+      "id": "tsartsar",
+      "word": "צְרָצַר",
+      "full": "צרצר",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a cricket",
+      "file": "public/assets/words/tsartsar.png"
+    },
+    {
+      "id": "boesh",
+      "word": "בּוֹאֵשׁ",
+      "full": "בואש",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a skunk",
+      "file": "public/assets/words/boesh.png"
+    },
+    {
+      "id": "afuna",
+      "word": "אֲפוּנָה",
+      "full": "אפונה",
+      "grade": 3,
+      "category": "food",
+      "draw": "a pea pod",
+      "file": "public/assets/words/afuna.png"
+    },
+    {
+      "id": "popkorn",
+      "word": "פּוֹפְּקוֹרְן",
+      "full": "פופקורן",
+      "grade": 3,
+      "category": "food",
+      "draw": "a box of popcorn",
+      "file": "public/assets/words/popkorn.png"
+    },
+    {
+      "id": "manul",
+      "word": "מַנְעוּל",
+      "full": "מנעול",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a padlock",
+      "file": "public/assets/words/manul.png"
+    },
+    {
+      "id": "ogen",
+      "word": "עוֹגֶן",
+      "full": "עוגן",
+      "grade": 3,
+      "category": "objects",
+      "draw": "an anchor",
+      "file": "public/assets/words/ogen.png"
+    },
+    {
+      "id": "garzen",
+      "word": "גַּרְזֶן",
+      "full": "גרזן",
+      "grade": 3,
+      "category": "tools",
+      "draw": "an axe",
+      "file": "public/assets/words/garzen.png"
+    },
+    {
+      "id": "midbar",
+      "word": "מִדְבָּר",
+      "full": "מדבר",
+      "grade": 3,
+      "category": "places",
+      "draw": "a desert with sand dunes",
+      "file": "public/assets/words/midbar.png"
+    },
+    {
+      "id": "tenis",
+      "word": "טֶנִיס",
+      "full": "טניס",
+      "grade": 3,
+      "category": "toys",
+      "draw": "a tennis ball",
+      "file": "public/assets/words/tenis.png"
+    },
+    {
+      "id": "gavia",
+      "word": "גָּבִיעַ",
+      "full": "גביע",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a gold trophy cup",
+      "file": "public/assets/words/gavia.png"
+    },
+    {
+      "id": "teleskop",
+      "word": "טֶלֶסְקוֹפּ",
+      "full": "טלסקופ",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a telescope",
+      "file": "public/assets/words/teleskop.png"
+    },
+    {
+      "id": "har-gaash",
+      "word": "הַר גַּעַשׁ",
+      "full": "הר געש",
+      "grade": 3,
+      "category": "nature",
+      "draw": "a volcano",
+      "file": "public/assets/words/har-gaash.png"
+    },
+    {
+      "id": "flamingo",
+      "word": "פְּלָמִינְגּוֹ",
+      "full": "פלמינגו",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a pink flamingo",
+      "file": "public/assets/words/flamingo.png"
+    },
+    {
+      "id": "hamburger",
+      "word": "הַמְבּוּרְגֶּר",
+      "full": "המבורגר",
+      "grade": 3,
+      "category": "food",
+      "draw": "a hamburger",
+      "file": "public/assets/words/hamburger.png"
+    },
+    {
+      "id": "mizvada",
+      "word": "מִזְוָדָה",
+      "full": "מזוודה",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a suitcase",
+      "file": "public/assets/words/mizvada.png"
+    },
+    {
+      "id": "sheon-chol",
+      "word": "שְׁעוֹן חוֹל",
+      "full": "שעון חול",
+      "grade": 3,
+      "category": "objects",
+      "draw": "an hourglass",
+      "file": "public/assets/words/sheon-chol.png"
+    },
+    {
+      "id": "matsneach",
+      "word": "מַצְנֵחַ",
+      "full": "מצנח",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a parachute",
+      "file": "public/assets/words/matsneach.png"
+    },
+    {
+      "id": "itstadyon",
+      "word": "אִצְטַדְיוֹן",
+      "full": "אצטדיון",
+      "grade": 3,
+      "category": "places",
+      "draw": "a stadium",
+      "file": "public/assets/words/itstadyon.png"
+    },
+    {
+      "id": "mizraka",
+      "word": "מִזְרָקָה",
+      "full": "מזרקה",
+      "grade": 3,
+      "category": "places",
+      "draw": "a fountain",
+      "file": "public/assets/words/mizraka.png"
+    },
+    {
+      "id": "medalya",
+      "word": "מֶדַלְיָה",
+      "full": "מדליה",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a medal on a ribbon",
+      "file": "public/assets/words/medalya.png"
+    },
+    {
+      "id": "saksofon",
+      "word": "סַקְסוֹפוֹן",
+      "full": "סקסופון",
+      "grade": 3,
+      "category": "music",
+      "draw": "a saxophone",
+      "file": "public/assets/words/saksofon.png"
+    },
+    {
+      "id": "astronaut",
+      "word": "אַסְטְרוֹנָאוּט",
+      "full": "אסטרונאוט",
+      "grade": 3,
+      "category": "people",
+      "draw": "an astronaut",
+      "file": "public/assets/words/astronaut.png"
+    },
+    {
+      "id": "mikroskop",
+      "word": "מִיקְרוֹסְקוֹפּ",
+      "full": "מיקרוסקופ",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a microscope",
+      "file": "public/assets/words/mikroskop.png"
+    },
+    {
+      "id": "hipopotam",
+      "word": "הִיפּוֹפּוֹטָם",
+      "full": "היפופוטם",
+      "grade": 3,
+      "category": "animals",
+      "draw": "a hippo",
+      "file": "public/assets/words/hipopotam.png"
+    },
+    {
+      "id": "naknikiya",
+      "word": "נַקְנִיקִיָּה",
+      "full": "נקניקייה",
+      "grade": 3,
+      "category": "food",
+      "draw": "a hot dog",
+      "file": "public/assets/words/naknikiya.png"
+    },
+    {
+      "id": "chanukiya",
+      "word": "חֲנֻכִּיָּה",
+      "full": "חנוכייה",
+      "grade": 3,
+      "category": "objects",
+      "draw": "a Hanukkah menorah",
+      "file": "public/assets/words/chanukiya.png"
+    },
+    {
+      "id": "karusela",
+      "word": "קָרוּסֶלָה",
+      "full": "קרוסלה",
+      "grade": 3,
+      "category": "toys",
+      "draw": "a carousel horse",
+      "file": "public/assets/words/karusela.png"
+    },
+    {
+      "id": "kaduregel",
+      "word": "כַּדּוּרֶגֶל",
+      "full": "כדורגל",
+      "grade": 3,
+      "category": "toys",
+      "draw": "a soccer ball",
+      "file": "public/assets/words/kaduregel.png"
+    }
+  ]
+}
