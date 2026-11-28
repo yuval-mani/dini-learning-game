@@ -624,3 +624,11 @@ img { max-width: 100%; }
 .leave-english { margin-top: 18px; font-size: 1rem; }
 .choose-card .brand-text { font-size: clamp(2.4rem, 6vw, 3.2rem); color: var(--turquoise-deep); }
 .choose-card .brand-text small { font-size: 0.55em; color: var(--soft); }
+/* English with Dani takes its colors from the logo. */
+.choose-card.english, .english-login, .english-home { --brand: #bd4291; --brand-sun: #fdc84b; }
+.choose-card.english { border-color: var(--brand); }
+.choose-card.english .brand-logo { max-height: 220px; }
+.english-login .login-form .start-cta, .english-home .grade-keys .key.on { background: var(--brand); color: #fff; }
+.english-login .login-form input:focus { outline-color: var(--brand); }
+.english-home .grade-keys .key { border-color: var(--brand-sun); }
+.english-login .brand-logo, .english-home .brand-logo { max-height: 200px; }
