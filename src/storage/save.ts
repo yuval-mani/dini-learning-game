@@ -27,6 +27,8 @@ export type SaveData = {
   settings: Settings;
   totalStars: number;
   stickers: string[];
+  /** Stickers the child has looked at in the album. The rest show as new. */
+  seenStickers: string[];
   finishedAny: boolean;
   /** Different days with at least one finished round, and the last such day (YYYY-MM-DD, local). */
   daysPlayed: number;
@@ -52,6 +54,7 @@ export function defaultSave(): SaveData {
     settings: { childName: '', sound: true, rate: 'gentle', showLevels: false },
     totalStars: 0,
     stickers: [],
+    seenStickers: [],
     finishedAny: false,
     daysPlayed: 0,
     lastDay: '',
@@ -91,6 +94,12 @@ function normalize(raw: unknown): SaveData {
     settings,
     totalStars: Math.max(0, Number(value.totalStars) || 0),
     stickers: Array.isArray(value.stickers) ? value.stickers.filter((id): id is string => typeof id === 'string') : [],
+    // Saves from before this field: everything already collected counts as seen.
+    seenStickers: Array.isArray(value.seenStickers)
+      ? value.seenStickers.filter((id): id is string => typeof id === 'string')
+      : Array.isArray(value.stickers)
+        ? value.stickers.filter((id): id is string => typeof id === 'string')
+        : [],
     finishedAny: Boolean(value.finishedAny),
     daysPlayed: Math.max(0, Math.floor(Number(value.daysPlayed) || 0)),
     lastDay: typeof value.lastDay === 'string' ? value.lastDay : '',
@@ -252,4 +261,15 @@ export function activitySummary(save: SaveData) {
     worlds,
     recent: [...save.sessions].sort((a, b) => b.at - a.at).slice(0, 12),
   };
+}
+
+/** Stickers collected but not yet looked at in the album. */
+export function unseenStickers(save: SaveData): string[] {
+  const seen = new Set(save.seenStickers);
+  return save.stickers.filter((id) => !seen.has(id));
+}
+
+export function markStickersSeen(save: SaveData): SaveData {
+  if (unseenStickers(save).length === 0) return save;
+  return { ...save, seenStickers: [...save.stickers] };
 }
