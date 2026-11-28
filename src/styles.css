@@ -696,3 +696,42 @@ img { max-width: 100%; }
 /* Kindergarten and letter questions: one letter on a card is drawn large. */
 .choice-label.single-letter { font-size: clamp(3.2rem, 9vw, 5rem); line-height: 1; font-weight: 700; }
 .count-grid { gap: 12px; }
+
+/*
+ * Phones in portrait. The tablet layout fits everything on one fixed screen; a phone is too
+ * short for that, so here nothing is squeezed: Dini and the pictures get smaller, and if a
+ * question is still taller than the screen, the page scrolls instead of drawing parts on top
+ * of each other.
+ */
+@media (max-width: 600px) and (orientation: portrait) {
+  .map-screen, .play { height: auto; min-height: 100dvh; overflow: visible; }
+  .map-screen { gap: 10px; }
+  .map-hero .dini-slot { width: 96px; }
+  .pitch { flex: none; overflow: visible; padding: 10px 8px; }
+  .worlds { gap: 10px; }
+  .world-card { min-height: 0; padding: 10px 12px; gap: 10px; }
+  .world-mark { width: 60px; height: 60px; flex: 0 0 60px; }
+  .world-art { width: 60px; height: 60px; }
+  .world-art:not(img) { font-size: 42px; }
+  /* Dini and the speaker share one row, so the question starts higher. */
+  .play-main {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "dini speaker" "question question";
+    gap: 6px 12px;
+  }
+  .play-main > .dini-col { grid-area: dini; justify-content: flex-end; align-items: center; }
+  .play-main > .prompt-row { grid-area: speaker; justify-content: flex-start; align-items: center; }
+  .play-main > .question { grid-area: question; }
+  .play .dini-slot { width: 84px; }
+  .question { flex: none; gap: 8px; }
+  .stimulus { flex: none; min-height: 0; padding: 10px 12px; }
+  .stimulus-word { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .word-art { height: 96px; }
+  .prompt { font-size: 1.2rem; }
+  .choices { flex: none; grid-auto-rows: minmax(76px, auto); gap: 10px; }
+  .choice { height: auto; min-height: 76px; }
+  .count-token { width: 52px; height: 52px; }
+  .slots { font-size: 1.9rem; }
+}
