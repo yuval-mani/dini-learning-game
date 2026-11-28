@@ -79,13 +79,13 @@ export function ScreenDressing() {
   );
 }
 
-export function StickerFace({ id, emoji, label }: { id: string; emoji: string; label?: string }) {
+export function StickerFace({ id, emoji, label, art }: { id: string; emoji: string; label?: string; art?: string }) {
   return (
     <SlotImage
       className="sticker-art"
       emoji={emoji}
       label={label}
-      srcs={[`/assets/stickers/${id}.png`, `/assets/stickers/${id}.svg`]}
+      srcs={art ? [`/assets/words/${art}.png`] : [`/assets/stickers/${id}.png`, `/assets/stickers/${id}.svg`]}
     />
   );
 }

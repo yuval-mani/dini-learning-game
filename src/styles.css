@@ -529,3 +529,13 @@ img { max-width: 100%; }
 .word-emoji { display: block; height: 120px; font-size: 84px; line-height: 120px; text-align: center; }
 .word-emoji.big { height: 150px; font-size: 112px; line-height: 150px; }
 .plain-word { font-family: "Rubik", "Heebo", sans-serif; letter-spacing: 0.02em; }
+
+/* Round score and sticker sets. */
+.round-score { display: flex; gap: 10px; justify-content: center; }
+.round-score .star-mark { width: 56px !important; height: 56px !important; }
+.round-score .score-star:not(.on) { opacity: 0.35; }
+.sticker-set { width: min(100%, 720px); display: flex; flex-direction: column; gap: 8px; }
+.sticker-set h2 { margin: 8px 0 0; font-size: 1.25rem; }
+.sticker-set h2 small { color: var(--turquoise-deep); font-weight: 400; }
+.sticker-set.full .album-grid { outline: 3px solid var(--turquoise); outline-offset: 4px; border-radius: 18px; }
+.set-done { color: var(--turquoise-deep); font-size: 1rem; }
