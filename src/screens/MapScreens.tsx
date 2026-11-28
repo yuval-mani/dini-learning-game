@@ -3,6 +3,7 @@ import { Dini, HeadIcon, Wings } from '../components/Dini.tsx';
 import { GoalMoment, NavIcon, ScreenDressing, StarMark, StickerFace } from '../components/Sport.tsx';
 import { stickers } from '../content/bank.ts';
 import { RULES } from '../engine/adaptive.ts';
+import { GRADE_LETTER, GRADE_NAME, WORLD_GRADES, type Grade } from '../engine/grades.ts';
 import { starsUntilNextWing, wingStage } from '../engine/rewards.ts';
 import type { WorldId } from '../engine/types.ts';
 import { cleanName, resetProgress, setWorldLevel, type SaveData } from '../storage/save.ts';
@@ -38,12 +39,14 @@ export function MapScreen({
   onParent,
 }: {
   save: SaveData;
-  onPlay: (world: WorldId) => void;
+  onPlay: (world: WorldId, grade: Grade) => void;
   onProgress: () => void;
   onAlbum: () => void;
   onParent: () => void;
 }) {
   const name = save.settings.childName;
+  const [picking, setPicking] = useState<WorldId | null>(null);
+  const pickingWorld = WORLDS.find((world) => world.id === picking);
   return (
     <section className="screen map-screen dressed">
       <ScreenDressing />
@@ -61,12 +64,21 @@ export function MapScreen({
         <div className="pitch-lines" aria-hidden="true" />
         <div className="worlds">
           {WORLDS.map((world) => (
-            <button key={world.id} type="button" className={`world-card world-${world.id}`} data-testid={`world-${world.id}`} onClick={() => onPlay(world.id)}>
+            <button key={world.id} type="button" className={`world-card world-${world.id}`} data-testid={`world-${world.id}`} onClick={() => {
+              if (WORLD_GRADES[world.id].length > 1) setPicking(world.id);
+              else onPlay(world.id, save.grades[world.id]);
+            }}>
               <span className="world-mark"><img className="world-art" src={`/assets/icons/${world.icon}.png`} alt="" /></span>
               <span>
                 <strong className="vowels">{world.title}</strong>
                 <small>{world.blurb}</small>
-                {save.settings.showLevels ? <small className="level-pill">רָמָה {save.worlds[world.id].level}</small> : null}
+                {WORLD_GRADES[world.id].length > 1 || save.settings.showLevels ? (
+                  <small className="level-pill">
+                    {WORLD_GRADES[world.id].length > 1 ? GRADE_NAME[save.grades[world.id]] : null}
+                    {WORLD_GRADES[world.id].length > 1 && save.settings.showLevels ? ' · ' : null}
+                    {save.settings.showLevels ? `רָמָה ${save.worlds[world.id].level}` : null}
+                  </small>
+                ) : null}
                 <span className="lane" aria-hidden="true">
                   {Array.from({ length: 6 }, (_, index) => (
                     <StarMark key={index} filled={index < save.worlds[world.id].maxLevelReached} />
@@ -77,6 +89,32 @@ export function MapScreen({
           ))}
         </div>
       </div>
+      {pickingWorld ? (
+        <div className="sheet grade-sheet" role="dialog" aria-modal="true" aria-label="בְּחִירַת כִּתָּה" data-testid="grade-sheet">
+          <p className="vowels">{pickingWorld.title}</p>
+          <p>בְּאֵיזוֹ כִּתָּה מְשַׂחֲקִים?</p>
+          <div className="grade-keys">
+            {WORLD_GRADES[pickingWorld.id].map((grade) => (
+              <button
+                key={grade}
+                type="button"
+                className={save.grades[pickingWorld.id] === grade ? 'key on' : 'key'}
+                data-testid={`grade-${grade}`}
+                aria-label={GRADE_NAME[grade]}
+                onClick={() => {
+                  setPicking(null);
+                  onPlay(pickingWorld.id, grade);
+                }}
+              >
+                {GRADE_LETTER[grade]}
+              </button>
+            ))}
+          </div>
+          <div className="sheet-actions">
+            <button type="button" className="text-button ghost" onClick={() => setPicking(null)}>חֲזָרָה</button>
+          </div>
+        </div>
+      ) : null}
       <nav className="map-nav">
         <button type="button" className="text-button" onClick={onProgress}>הַהִתְקַדְּמוּת</button>
         <button type="button" className="text-button" data-testid="stickers" onClick={onAlbum}>הַמַּדְבֵּקוֹת</button>
@@ -276,7 +314,7 @@ export function SettingsScreen({
         const accuracy = state.totalAnswered ? Math.round((100 * state.totalCorrect) / state.totalAnswered) : null;
         return (
           <section key={world} className="level-block">
-            <h2 className="vowels">{title}</h2>
+            <h2 className="vowels">{title} · {GRADE_NAME[save.grades[world]]}</h2>
             <p className="soft">
               {state.placed ? `רָמָה ${state.level}` : 'הֶכֵּרוּת'}
               {` · הֲכִי גָּבוֹהַּ ${state.maxLevelReached}`}

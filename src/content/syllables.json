@@ -16,7 +16,8 @@
       "עָ",
       "עַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "alef_patach_1",
@@ -35,7 +36,8 @@
       "עָ",
       "עַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "alef_hiriq_2",
@@ -54,7 +56,8 @@
       "עִ",
       "עִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "alef_hiriq_male_3",
@@ -73,7 +76,8 @@
       "עִ",
       "עִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "alef_holam_4",
@@ -92,7 +96,8 @@
       "עֹ",
       "עוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "alef_holam_male_5",
@@ -111,7 +116,8 @@
       "עֹ",
       "עוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "alef_tsere_6",
@@ -130,7 +136,8 @@
       "עֵ",
       "עֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "alef_segol_7",
@@ -149,7 +156,8 @@
       "עֵ",
       "עֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "alef_shuruk_8",
@@ -168,7 +176,8 @@
       "עוּ",
       "עֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "alef_kubutz_9",
@@ -187,7 +196,8 @@
       "עוּ",
       "עֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "b_kamatz_10",
@@ -204,7 +214,8 @@
     "homophones": [
       "בַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "b_patach_11",
@@ -221,7 +232,8 @@
     "homophones": [
       "בָּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "b_shva_12",
@@ -236,7 +248,8 @@
     "onset": "בּ",
     "homophoneGroup": "b(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "b_hiriq_13",
@@ -253,7 +266,8 @@
     "homophones": [
       "בִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "b_hiriq_male_14",
@@ -270,7 +284,8 @@
     "homophones": [
       "בִּ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "b_holam_15",
@@ -287,7 +302,8 @@
     "homophones": [
       "בּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "b_holam_male_16",
@@ -304,7 +320,8 @@
     "homophones": [
       "בֹּ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "b_tsere_17",
@@ -321,7 +338,8 @@
     "homophones": [
       "בֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "b_segol_18",
@@ -338,7 +356,8 @@
     "homophones": [
       "בֵּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "b_shuruk_19",
@@ -355,7 +374,8 @@
     "homophones": [
       "בֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "b_kubutz_20",
@@ -372,7 +392,8 @@
     "homophones": [
       "בּוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "v_kamatz_21",
@@ -391,7 +412,8 @@
       "וָ",
       "וַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "v_patach_22",
@@ -410,7 +432,8 @@
       "וָ",
       "וַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "v_shva_23",
@@ -427,7 +450,8 @@
     "homophones": [
       "וְ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "v_hiriq_24",
@@ -446,7 +470,8 @@
       "וִ",
       "וִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "v_hiriq_male_25",
@@ -465,7 +490,8 @@
       "וִ",
       "וִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "v_holam_26",
@@ -482,7 +508,8 @@
     "homophones": [
       "בוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "v_holam_male_27",
@@ -499,7 +526,8 @@
     "homophones": [
       "בֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "v_tsere_28",
@@ -518,7 +546,8 @@
       "וֵ",
       "וֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "v_segol_29",
@@ -537,7 +566,8 @@
       "וֵ",
       "וֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "v_shuruk_30",
@@ -555,7 +585,8 @@
       "בֻ",
       "וֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "v_kubutz_31",
@@ -573,7 +604,8 @@
       "בוּ",
       "וֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "g_kamatz_32",
@@ -590,7 +622,8 @@
     "homophones": [
       "גַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "g_patach_33",
@@ -607,7 +640,8 @@
     "homophones": [
       "גָּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "g_shva_34",
@@ -622,7 +656,8 @@
     "onset": "גּ",
     "homophoneGroup": "g(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "g_hiriq_35",
@@ -639,7 +674,8 @@
     "homophones": [
       "גִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "g_hiriq_male_36",
@@ -656,7 +692,8 @@
     "homophones": [
       "גִּ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "g_holam_37",
@@ -673,7 +710,8 @@
     "homophones": [
       "גּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "g_holam_male_38",
@@ -690,7 +728,8 @@
     "homophones": [
       "גֹּ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "g_tsere_39",
@@ -707,7 +746,8 @@
     "homophones": [
       "גֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "g_segol_40",
@@ -724,7 +764,8 @@
     "homophones": [
       "גֵּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "g_shuruk_41",
@@ -741,7 +782,8 @@
     "homophones": [
       "גֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "g_kubutz_42",
@@ -758,7 +800,8 @@
     "homophones": [
       "גּוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "d_kamatz_43",
@@ -775,7 +818,8 @@
     "homophones": [
       "דַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "d_patach_44",
@@ -792,7 +836,8 @@
     "homophones": [
       "דָּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "d_shva_45",
@@ -807,7 +852,8 @@
     "onset": "דּ",
     "homophoneGroup": "d(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "d_hiriq_46",
@@ -824,7 +870,8 @@
     "homophones": [
       "דִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "d_hiriq_male_47",
@@ -841,7 +888,8 @@
     "homophones": [
       "דִּ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "d_holam_48",
@@ -858,7 +906,8 @@
     "homophones": [
       "דּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "d_holam_male_49",
@@ -875,7 +924,8 @@
     "homophones": [
       "דֹּ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "d_tsere_50",
@@ -892,7 +942,8 @@
     "homophones": [
       "דֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "d_segol_51",
@@ -909,7 +960,8 @@
     "homophones": [
       "דֵּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "d_shuruk_52",
@@ -926,7 +978,8 @@
     "homophones": [
       "דֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "d_kubutz_53",
@@ -943,7 +996,8 @@
     "homophones": [
       "דּוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "h_kamatz_54",
@@ -960,7 +1014,8 @@
     "homophones": [
       "הַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "h_patach_55",
@@ -977,7 +1032,8 @@
     "homophones": [
       "הָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "h_hiriq_56",
@@ -994,7 +1050,8 @@
     "homophones": [
       "הִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "h_hiriq_male_57",
@@ -1011,7 +1068,8 @@
     "homophones": [
       "הִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "h_holam_58",
@@ -1028,7 +1086,8 @@
     "homophones": [
       "הוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "h_holam_male_59",
@@ -1045,7 +1104,8 @@
     "homophones": [
       "הֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "h_tsere_60",
@@ -1062,7 +1122,8 @@
     "homophones": [
       "הֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "h_segol_61",
@@ -1079,7 +1140,8 @@
     "homophones": [
       "הֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "h_shuruk_62",
@@ -1096,7 +1158,8 @@
     "homophones": [
       "הֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "h_kubutz_63",
@@ -1113,7 +1176,8 @@
     "homophones": [
       "הוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "v_kamatz_64",
@@ -1132,7 +1196,8 @@
       "בַ",
       "וַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "v_patach_65",
@@ -1151,7 +1216,8 @@
       "בַ",
       "וָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "v_shva_66",
@@ -1168,7 +1234,8 @@
     "homophones": [
       "בְ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "v_hiriq_67",
@@ -1187,7 +1254,8 @@
       "בִי",
       "וִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "v_hiriq_male_68",
@@ -1206,7 +1274,8 @@
       "בִי",
       "וִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "v_tsere_69",
@@ -1225,7 +1294,8 @@
       "בֶ",
       "וֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "v_segol_70",
@@ -1244,7 +1314,8 @@
       "בֶ",
       "וֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "v_kubutz_71",
@@ -1262,7 +1333,8 @@
       "בוּ",
       "בֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "z_kamatz_72",
@@ -1279,7 +1351,8 @@
     "homophones": [
       "זַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "z_patach_73",
@@ -1296,7 +1369,8 @@
     "homophones": [
       "זָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "z_shva_74",
@@ -1311,7 +1385,8 @@
     "onset": "ז",
     "homophoneGroup": "z(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "z_hiriq_75",
@@ -1328,7 +1403,8 @@
     "homophones": [
       "זִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "z_hiriq_male_76",
@@ -1345,7 +1421,8 @@
     "homophones": [
       "זִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "z_holam_77",
@@ -1362,7 +1439,8 @@
     "homophones": [
       "זוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "z_holam_male_78",
@@ -1379,7 +1457,8 @@
     "homophones": [
       "זֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "z_tsere_79",
@@ -1396,7 +1475,8 @@
     "homophones": [
       "זֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "z_segol_80",
@@ -1413,7 +1493,8 @@
     "homophones": [
       "זֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "z_shuruk_81",
@@ -1430,7 +1511,8 @@
     "homophones": [
       "זֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "z_kubutz_82",
@@ -1447,7 +1529,8 @@
     "homophones": [
       "זוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "kh_kamatz_83",
@@ -1466,7 +1549,8 @@
       "כָ",
       "כַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "kh_patach_84",
@@ -1485,7 +1569,8 @@
       "כָ",
       "כַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "kh_hiriq_85",
@@ -1504,7 +1589,8 @@
       "כִ",
       "כִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "kh_hiriq_male_86",
@@ -1523,7 +1609,8 @@
       "כִ",
       "כִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "kh_holam_87",
@@ -1542,7 +1629,8 @@
       "כֹ",
       "כוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "kh_holam_male_88",
@@ -1561,7 +1649,8 @@
       "כֹ",
       "כוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "kh_tsere_89",
@@ -1580,7 +1669,8 @@
       "כֵ",
       "כֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "kh_segol_90",
@@ -1599,7 +1689,8 @@
       "כֵ",
       "כֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "kh_shuruk_91",
@@ -1618,7 +1709,8 @@
       "כוּ",
       "כֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "kh_kubutz_92",
@@ -1637,7 +1729,8 @@
       "כוּ",
       "כֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "t_kamatz_93",
@@ -1656,7 +1749,8 @@
       "תָּ",
       "תַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "t_patach_94",
@@ -1675,7 +1769,8 @@
       "תָּ",
       "תַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "t_shva_95",
@@ -1692,7 +1787,8 @@
     "homophones": [
       "תְּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "t_hiriq_96",
@@ -1711,7 +1807,8 @@
       "תִּ",
       "תִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "t_hiriq_male_97",
@@ -1730,7 +1827,8 @@
       "תִּ",
       "תִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "t_holam_98",
@@ -1749,7 +1847,8 @@
       "תֹּ",
       "תּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "t_holam_male_99",
@@ -1768,7 +1867,8 @@
       "תֹּ",
       "תּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "t_tsere_100",
@@ -1787,7 +1887,8 @@
       "תֵּ",
       "תֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "t_segol_101",
@@ -1806,7 +1907,8 @@
       "תֵּ",
       "תֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "t_shuruk_102",
@@ -1825,7 +1927,8 @@
       "תּוּ",
       "תֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "t_kubutz_103",
@@ -1844,7 +1947,8 @@
       "תּוּ",
       "תֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "y_kamatz_104",
@@ -1861,7 +1965,8 @@
     "homophones": [
       "יַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "y_patach_105",
@@ -1878,7 +1983,8 @@
     "homophones": [
       "יָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "y_shva_106",
@@ -1893,7 +1999,8 @@
     "onset": "י",
     "homophoneGroup": "y(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "y_hiriq_107",
@@ -1910,7 +2017,8 @@
     "homophones": [
       "יִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "y_hiriq_male_108",
@@ -1927,7 +2035,8 @@
     "homophones": [
       "יִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "y_holam_109",
@@ -1944,7 +2053,8 @@
     "homophones": [
       "יוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "y_holam_male_110",
@@ -1961,7 +2071,8 @@
     "homophones": [
       "יֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "y_tsere_111",
@@ -1978,7 +2089,8 @@
     "homophones": [
       "יֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "y_segol_112",
@@ -1995,7 +2107,8 @@
     "homophones": [
       "יֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "y_shuruk_113",
@@ -2012,7 +2125,8 @@
     "homophones": [
       "יֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "y_kubutz_114",
@@ -2029,7 +2143,8 @@
     "homophones": [
       "יוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "k_kamatz_115",
@@ -2048,7 +2163,8 @@
       "קָ",
       "קַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "k_patach_116",
@@ -2067,7 +2183,8 @@
       "קָ",
       "קַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "k_shva_117",
@@ -2084,7 +2201,8 @@
     "homophones": [
       "קְ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "k_hiriq_118",
@@ -2103,7 +2221,8 @@
       "קִ",
       "קִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "k_hiriq_male_119",
@@ -2122,7 +2241,8 @@
       "קִ",
       "קִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "k_holam_120",
@@ -2141,7 +2261,8 @@
       "קֹ",
       "קוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "k_holam_male_121",
@@ -2160,7 +2281,8 @@
       "קֹ",
       "קוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "k_tsere_122",
@@ -2179,7 +2301,8 @@
       "קֵ",
       "קֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "k_segol_123",
@@ -2198,7 +2321,8 @@
       "קֵ",
       "קֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "k_shuruk_124",
@@ -2217,7 +2341,8 @@
       "קוּ",
       "קֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "k_kubutz_125",
@@ -2236,7 +2361,8 @@
       "קוּ",
       "קֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "kh_kamatz_126",
@@ -2255,7 +2381,8 @@
       "חַ",
       "כַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "kh_patach_127",
@@ -2274,7 +2401,8 @@
       "חַ",
       "כָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "kh_shva_128",
@@ -2289,7 +2417,8 @@
     "onset": "כ",
     "homophoneGroup": "kh(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "kh_hiriq_129",
@@ -2308,7 +2437,8 @@
       "חִי",
       "כִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "kh_hiriq_male_130",
@@ -2327,7 +2457,8 @@
       "חִי",
       "כִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "kh_holam_131",
@@ -2346,7 +2477,8 @@
       "חוֹ",
       "כוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "kh_holam_male_132",
@@ -2365,7 +2497,8 @@
       "חוֹ",
       "כֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "kh_tsere_133",
@@ -2384,7 +2517,8 @@
       "חֶ",
       "כֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "kh_segol_134",
@@ -2403,7 +2537,8 @@
       "חֶ",
       "כֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "kh_shuruk_135",
@@ -2422,7 +2557,8 @@
       "חֻ",
       "כֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "kh_kubutz_136",
@@ -2441,7 +2577,8 @@
       "חֻ",
       "כוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "l_kamatz_137",
@@ -2458,7 +2595,8 @@
     "homophones": [
       "לַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "l_patach_138",
@@ -2475,7 +2613,8 @@
     "homophones": [
       "לָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "l_shva_139",
@@ -2490,7 +2629,8 @@
     "onset": "ל",
     "homophoneGroup": "l(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "l_hiriq_140",
@@ -2507,7 +2647,8 @@
     "homophones": [
       "לִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "l_hiriq_male_141",
@@ -2524,7 +2665,8 @@
     "homophones": [
       "לִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "l_holam_142",
@@ -2541,7 +2683,8 @@
     "homophones": [
       "לוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "l_holam_male_143",
@@ -2558,7 +2701,8 @@
     "homophones": [
       "לֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "l_tsere_144",
@@ -2575,7 +2719,8 @@
     "homophones": [
       "לֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "l_segol_145",
@@ -2592,7 +2737,8 @@
     "homophones": [
       "לֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "l_shuruk_146",
@@ -2609,7 +2755,8 @@
     "homophones": [
       "לֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "l_kubutz_147",
@@ -2626,7 +2773,8 @@
     "homophones": [
       "לוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "m_kamatz_148",
@@ -2643,7 +2791,8 @@
     "homophones": [
       "מַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "m_patach_149",
@@ -2660,7 +2809,8 @@
     "homophones": [
       "מָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "m_shva_150",
@@ -2675,7 +2825,8 @@
     "onset": "מ",
     "homophoneGroup": "m(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "m_hiriq_151",
@@ -2692,7 +2843,8 @@
     "homophones": [
       "מִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "m_hiriq_male_152",
@@ -2709,7 +2861,8 @@
     "homophones": [
       "מִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "m_holam_153",
@@ -2726,7 +2879,8 @@
     "homophones": [
       "מוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "m_holam_male_154",
@@ -2743,7 +2897,8 @@
     "homophones": [
       "מֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "m_tsere_155",
@@ -2760,7 +2915,8 @@
     "homophones": [
       "מֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "m_segol_156",
@@ -2777,7 +2933,8 @@
     "homophones": [
       "מֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "m_shuruk_157",
@@ -2794,7 +2951,8 @@
     "homophones": [
       "מֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "m_kubutz_158",
@@ -2811,7 +2969,8 @@
     "homophones": [
       "מוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "n_kamatz_159",
@@ -2828,7 +2987,8 @@
     "homophones": [
       "נַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "n_patach_160",
@@ -2845,7 +3005,8 @@
     "homophones": [
       "נָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "n_shva_161",
@@ -2860,7 +3021,8 @@
     "onset": "נ",
     "homophoneGroup": "n(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "n_hiriq_162",
@@ -2877,7 +3039,8 @@
     "homophones": [
       "נִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "n_hiriq_male_163",
@@ -2894,7 +3057,8 @@
     "homophones": [
       "נִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "n_holam_164",
@@ -2911,7 +3075,8 @@
     "homophones": [
       "נוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "n_holam_male_165",
@@ -2928,7 +3093,8 @@
     "homophones": [
       "נֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "n_tsere_166",
@@ -2945,7 +3111,8 @@
     "homophones": [
       "נֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "n_segol_167",
@@ -2962,7 +3129,8 @@
     "homophones": [
       "נֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "n_shuruk_168",
@@ -2979,7 +3147,8 @@
     "homophones": [
       "נֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "n_kubutz_169",
@@ -2996,7 +3165,8 @@
     "homophones": [
       "נוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "s_kamatz_170",
@@ -3015,7 +3185,8 @@
       "שָׂ",
       "שַׂ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "s_patach_171",
@@ -3034,7 +3205,8 @@
       "שָׂ",
       "שַׂ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "s_shva_172",
@@ -3051,7 +3223,8 @@
     "homophones": [
       "שְׂ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "s_hiriq_173",
@@ -3070,7 +3243,8 @@
       "שִׂ",
       "שִׂי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "s_hiriq_male_174",
@@ -3089,7 +3263,8 @@
       "שִׂ",
       "שִׂי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "s_holam_175",
@@ -3108,7 +3283,8 @@
       "שֹׂ",
       "שׂוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "s_holam_male_176",
@@ -3127,7 +3303,8 @@
       "שֹׂ",
       "שׂוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "s_tsere_177",
@@ -3146,7 +3323,8 @@
       "שֵׂ",
       "שֶׂ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "s_segol_178",
@@ -3165,7 +3343,8 @@
       "שֵׂ",
       "שֶׂ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "s_shuruk_179",
@@ -3184,7 +3363,8 @@
       "שׂוּ",
       "שֻׂ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "s_kubutz_180",
@@ -3203,7 +3383,8 @@
       "שׂוּ",
       "שֻׂ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "ayin_kamatz_181",
@@ -3222,7 +3403,8 @@
       "אַ",
       "עַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "ayin_patach_182",
@@ -3241,7 +3423,8 @@
       "אַ",
       "עָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "ayin_hiriq_183",
@@ -3260,7 +3443,8 @@
       "אִי",
       "עִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "ayin_hiriq_male_184",
@@ -3279,7 +3463,8 @@
       "אִי",
       "עִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "ayin_holam_185",
@@ -3298,7 +3483,8 @@
       "אוֹ",
       "עוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "ayin_holam_male_186",
@@ -3317,7 +3503,8 @@
       "אוֹ",
       "עֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "ayin_tsere_187",
@@ -3336,7 +3523,8 @@
       "אֶ",
       "עֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "ayin_segol_188",
@@ -3355,7 +3543,8 @@
       "אֶ",
       "עֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "ayin_shuruk_189",
@@ -3374,7 +3563,8 @@
       "אֻ",
       "עֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "ayin_kubutz_190",
@@ -3393,7 +3583,8 @@
       "אֻ",
       "עוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "p_kamatz_191",
@@ -3410,7 +3601,8 @@
     "homophones": [
       "פַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "p_patach_192",
@@ -3427,7 +3619,8 @@
     "homophones": [
       "פָּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "p_shva_193",
@@ -3442,7 +3635,8 @@
     "onset": "פּ",
     "homophoneGroup": "p(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "p_hiriq_194",
@@ -3459,7 +3653,8 @@
     "homophones": [
       "פִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "p_hiriq_male_195",
@@ -3476,7 +3671,8 @@
     "homophones": [
       "פִּ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "p_holam_196",
@@ -3493,7 +3689,8 @@
     "homophones": [
       "פּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "p_holam_male_197",
@@ -3510,7 +3707,8 @@
     "homophones": [
       "פֹּ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "p_tsere_198",
@@ -3527,7 +3725,8 @@
     "homophones": [
       "פֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "p_segol_199",
@@ -3544,7 +3743,8 @@
     "homophones": [
       "פֵּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "p_shuruk_200",
@@ -3561,7 +3761,8 @@
     "homophones": [
       "פֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "p_kubutz_201",
@@ -3578,7 +3779,8 @@
     "homophones": [
       "פּוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "f_kamatz_202",
@@ -3595,7 +3797,8 @@
     "homophones": [
       "פַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "f_patach_203",
@@ -3612,7 +3815,8 @@
     "homophones": [
       "פָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "f_shva_204",
@@ -3627,7 +3831,8 @@
     "onset": "פ",
     "homophoneGroup": "f(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "f_hiriq_205",
@@ -3644,7 +3849,8 @@
     "homophones": [
       "פִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "f_hiriq_male_206",
@@ -3661,7 +3867,8 @@
     "homophones": [
       "פִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "f_holam_207",
@@ -3678,7 +3885,8 @@
     "homophones": [
       "פוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "f_holam_male_208",
@@ -3695,7 +3903,8 @@
     "homophones": [
       "פֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "f_tsere_209",
@@ -3712,7 +3921,8 @@
     "homophones": [
       "פֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "f_segol_210",
@@ -3729,7 +3939,8 @@
     "homophones": [
       "פֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "f_shuruk_211",
@@ -3746,7 +3957,8 @@
     "homophones": [
       "פֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "f_kubutz_212",
@@ -3763,7 +3975,8 @@
     "homophones": [
       "פוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "ts_kamatz_213",
@@ -3780,7 +3993,8 @@
     "homophones": [
       "צַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "ts_patach_214",
@@ -3797,7 +4011,8 @@
     "homophones": [
       "צָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "ts_shva_215",
@@ -3812,7 +4027,8 @@
     "onset": "צ",
     "homophoneGroup": "ts(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "ts_hiriq_216",
@@ -3829,7 +4045,8 @@
     "homophones": [
       "צִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "ts_hiriq_male_217",
@@ -3846,7 +4063,8 @@
     "homophones": [
       "צִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "ts_holam_218",
@@ -3863,7 +4081,8 @@
     "homophones": [
       "צוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "ts_holam_male_219",
@@ -3880,7 +4099,8 @@
     "homophones": [
       "צֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "ts_tsere_220",
@@ -3897,7 +4117,8 @@
     "homophones": [
       "צֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "ts_segol_221",
@@ -3914,7 +4135,8 @@
     "homophones": [
       "צֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "ts_shuruk_222",
@@ -3931,7 +4153,8 @@
     "homophones": [
       "צֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "ts_kubutz_223",
@@ -3948,7 +4171,8 @@
     "homophones": [
       "צוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "k_kamatz_224",
@@ -3967,7 +4191,8 @@
       "כַּ",
       "קַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "k_patach_225",
@@ -3986,7 +4211,8 @@
       "כַּ",
       "קָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "k_shva_226",
@@ -4003,7 +4229,8 @@
     "homophones": [
       "כְּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "k_hiriq_227",
@@ -4022,7 +4249,8 @@
       "כִּי",
       "קִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "k_hiriq_male_228",
@@ -4041,7 +4269,8 @@
       "כִּי",
       "קִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "k_holam_229",
@@ -4060,7 +4289,8 @@
       "כּוֹ",
       "קוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "k_holam_male_230",
@@ -4079,7 +4309,8 @@
       "כּוֹ",
       "קֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "k_tsere_231",
@@ -4098,7 +4329,8 @@
       "כֶּ",
       "קֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "k_segol_232",
@@ -4117,7 +4349,8 @@
       "כֶּ",
       "קֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "k_shuruk_233",
@@ -4136,7 +4369,8 @@
       "כֻּ",
       "קֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "k_kubutz_234",
@@ -4155,7 +4389,8 @@
       "כֻּ",
       "קוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "r_kamatz_235",
@@ -4172,7 +4407,8 @@
     "homophones": [
       "רַ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "r_patach_236",
@@ -4189,7 +4425,8 @@
     "homophones": [
       "רָ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "r_shva_237",
@@ -4204,7 +4441,8 @@
     "onset": "ר",
     "homophoneGroup": "r(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "r_hiriq_238",
@@ -4221,7 +4459,8 @@
     "homophones": [
       "רִי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "r_hiriq_male_239",
@@ -4238,7 +4477,8 @@
     "homophones": [
       "רִ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "r_holam_240",
@@ -4255,7 +4495,8 @@
     "homophones": [
       "רוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "r_holam_male_241",
@@ -4272,7 +4513,8 @@
     "homophones": [
       "רֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "r_tsere_242",
@@ -4289,7 +4531,8 @@
     "homophones": [
       "רֶ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "r_segol_243",
@@ -4306,7 +4549,8 @@
     "homophones": [
       "רֵ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "r_shuruk_244",
@@ -4323,7 +4567,8 @@
     "homophones": [
       "רֻ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "r_kubutz_245",
@@ -4340,7 +4585,8 @@
     "homophones": [
       "רוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "sh_kamatz_246",
@@ -4357,7 +4603,8 @@
     "homophones": [
       "שַׁ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "sh_patach_247",
@@ -4374,7 +4621,8 @@
     "homophones": [
       "שָׁ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "sh_shva_248",
@@ -4389,7 +4637,8 @@
     "onset": "שׁ",
     "homophoneGroup": "sh(ə)",
     "homophones": [],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "sh_hiriq_249",
@@ -4406,7 +4655,8 @@
     "homophones": [
       "שִׁי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "sh_hiriq_male_250",
@@ -4423,7 +4673,8 @@
     "homophones": [
       "שִׁ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "sh_holam_251",
@@ -4440,7 +4691,8 @@
     "homophones": [
       "שׁוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "sh_holam_male_252",
@@ -4457,7 +4709,8 @@
     "homophones": [
       "שֹׁ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "sh_tsere_253",
@@ -4474,7 +4727,8 @@
     "homophones": [
       "שֶׁ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "sh_segol_254",
@@ -4491,7 +4745,8 @@
     "homophones": [
       "שֵׁ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "sh_shuruk_255",
@@ -4508,7 +4763,8 @@
     "homophones": [
       "שֻׁ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "sh_kubutz_256",
@@ -4525,7 +4781,8 @@
     "homophones": [
       "שׁוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "s_kamatz_257",
@@ -4544,7 +4801,8 @@
       "סַ",
       "שַׂ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "s_patach_258",
@@ -4563,7 +4821,8 @@
       "סַ",
       "שָׂ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "s_shva_259",
@@ -4580,7 +4839,8 @@
     "homophones": [
       "סְ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "s_hiriq_260",
@@ -4599,7 +4859,8 @@
       "סִי",
       "שִׂי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "s_hiriq_male_261",
@@ -4618,7 +4879,8 @@
       "סִי",
       "שִׂ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "s_holam_262",
@@ -4637,7 +4899,8 @@
       "סוֹ",
       "שׂוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "s_holam_male_263",
@@ -4656,7 +4919,8 @@
       "סוֹ",
       "שֹׂ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "s_tsere_264",
@@ -4675,7 +4939,8 @@
       "סֶ",
       "שֶׂ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "s_segol_265",
@@ -4694,7 +4959,8 @@
       "סֶ",
       "שֵׂ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "s_shuruk_266",
@@ -4713,7 +4979,8 @@
       "סֻ",
       "שֻׂ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "s_kubutz_267",
@@ -4732,7 +4999,8 @@
       "סֻ",
       "שׂוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "t_kamatz_268",
@@ -4751,7 +5019,8 @@
       "טַ",
       "תַּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "t_patach_269",
@@ -4770,7 +5039,8 @@
       "טַ",
       "תָּ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "t_shva_270",
@@ -4787,7 +5057,8 @@
     "homophones": [
       "טְ"
     ],
-    "difficulty": 0.2
+    "difficulty": 0.2,
+    "grade": 1
   },
   {
     "id": "t_hiriq_271",
@@ -4806,7 +5077,8 @@
       "טִי",
       "תִּי"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "t_hiriq_male_272",
@@ -4825,7 +5097,8 @@
       "טִי",
       "תִּ"
     ],
-    "difficulty": 0.4
+    "difficulty": 0.4,
+    "grade": 1
   },
   {
     "id": "t_holam_273",
@@ -4844,7 +5117,8 @@
       "טוֹ",
       "תּוֹ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "t_holam_male_274",
@@ -4863,7 +5137,8 @@
       "טוֹ",
       "תֹּ"
     ],
-    "difficulty": 0.6
+    "difficulty": 0.6,
+    "grade": 1
   },
   {
     "id": "t_tsere_275",
@@ -4882,7 +5157,8 @@
       "טֶ",
       "תֶּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "t_segol_276",
@@ -4901,7 +5177,8 @@
       "טֶ",
       "תֵּ"
     ],
-    "difficulty": 0.8
+    "difficulty": 0.8,
+    "grade": 1
   },
   {
     "id": "t_shuruk_277",
@@ -4920,7 +5197,8 @@
       "טֻ",
       "תֻּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   },
   {
     "id": "t_kubutz_278",
@@ -4939,6 +5217,7 @@
       "טֻ",
       "תּוּ"
     ],
-    "difficulty": 1
+    "difficulty": 1,
+    "grade": 1
   }
 ]

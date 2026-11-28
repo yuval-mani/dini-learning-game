@@ -33,7 +33,9 @@
         "id": "sartan",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דג"
   },
   {
     "id": "gag",
@@ -64,7 +66,9 @@
         "id": "gan",
         "type": "one_letter_diff"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גג"
   },
   {
     "id": "yad",
@@ -100,7 +104,9 @@
         "id": "regel",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "יד"
   },
   {
     "id": "yam",
@@ -136,7 +142,9 @@
         "id": "gal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ים"
   },
   {
     "id": "gan",
@@ -172,7 +180,9 @@
         "id": "bayit",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גן"
   },
   {
     "id": "kaf",
@@ -203,7 +213,9 @@
         "id": "mazleg",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כף"
   },
   {
     "id": "kad",
@@ -234,7 +246,9 @@
         "id": "kos",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כד"
   },
   {
     "id": "pach",
@@ -270,7 +284,9 @@
         "id": "argaz",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פח"
   },
   {
     "id": "sal",
@@ -306,7 +322,9 @@
         "id": "sak",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סל"
   },
   {
     "id": "par",
@@ -342,7 +360,9 @@
         "id": "ez",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פר"
   },
   {
     "id": "af",
@@ -378,7 +398,9 @@
         "id": "yad",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אף"
   },
   {
     "id": "daf",
@@ -414,7 +436,9 @@
         "id": "sefer",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דף"
   },
   {
     "id": "gal",
@@ -450,7 +474,9 @@
         "id": "yam",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גל"
   },
   {
     "id": "tsav",
@@ -486,7 +512,9 @@
         "id": "tanin",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "צב"
   },
   {
     "id": "har",
@@ -522,7 +550,9 @@
         "id": "nachal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "הר"
   },
   {
     "id": "ken",
@@ -558,7 +588,9 @@
         "id": "sal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קן"
   },
   {
     "id": "sak",
@@ -594,7 +626,9 @@
         "id": "tik",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שק"
   },
   {
     "id": "zanav",
@@ -631,7 +665,9 @@
         "id": "chatul",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "זנב"
   },
   {
     "id": "gamal",
@@ -668,7 +704,9 @@
         "id": "pil",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גמל"
   },
   {
     "id": "namal",
@@ -705,7 +743,9 @@
         "id": "yam",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נמל"
   },
   {
     "id": "chalav",
@@ -742,7 +782,9 @@
         "id": "marak",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חלב"
   },
   {
     "id": "kanaf",
@@ -779,7 +821,9 @@
         "id": "parpar",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כנף"
   },
   {
     "id": "machat",
@@ -816,7 +860,9 @@
         "id": "patish",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מחט"
   },
   {
     "id": "nachash",
@@ -853,7 +899,9 @@
         "id": "tanin",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נחש"
   },
   {
     "id": "para",
@@ -890,7 +938,9 @@
         "id": "ez",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פרה"
   },
   {
     "id": "chasa",
@@ -928,7 +978,9 @@
         "id": "gezer",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חסה"
   },
   {
     "id": "batsal",
@@ -965,7 +1017,9 @@
         "id": "rimon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "בצל"
   },
   {
     "id": "agas",
@@ -1003,7 +1057,9 @@
         "id": "rimon",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אגס"
   },
   {
     "id": "magaf",
@@ -1036,7 +1092,9 @@
         "id": "sandal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מגף"
   },
   {
     "id": "magash",
@@ -1069,7 +1127,9 @@
         "id": "machvat",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מגש"
   },
   {
     "id": "nachal",
@@ -1106,7 +1166,9 @@
         "id": "har",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נחל"
   },
   {
     "id": "anan",
@@ -1143,7 +1205,9 @@
         "id": "keshet",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ענן"
   },
   {
     "id": "zakan",
@@ -1180,7 +1244,9 @@
         "id": "af",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "זקן"
   },
   {
     "id": "marak",
@@ -1217,7 +1283,9 @@
         "id": "kos",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מרק"
   },
   {
     "id": "tamar",
@@ -1254,7 +1322,9 @@
         "id": "rimon",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תמר"
   },
   {
     "id": "machak",
@@ -1291,7 +1361,9 @@
         "id": "tarmil",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מחק"
   },
   {
     "id": "naal",
@@ -1328,7 +1400,9 @@
         "id": "gerev",
         "type": "curated"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נעל"
   },
   {
     "id": "sapa",
@@ -1366,7 +1440,9 @@
         "id": "mita",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ספה"
   },
   {
     "id": "mapa",
@@ -1399,7 +1475,9 @@
         "id": "daf",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מפה"
   },
   {
     "id": "aba",
@@ -1437,7 +1515,9 @@
         "id": "savta",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אבא"
   },
   {
     "id": "saba",
@@ -1475,7 +1555,9 @@
         "id": "gamad",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סבא"
   },
   {
     "id": "tabach",
@@ -1508,7 +1590,9 @@
         "id": "chayal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "טבח"
   },
   {
     "id": "tsayar",
@@ -1546,7 +1630,9 @@
         "id": "malka",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "צייר"
   },
   {
     "id": "chayal",
@@ -1584,7 +1670,9 @@
         "id": "melech",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חייל"
   },
   {
     "id": "chala",
@@ -1617,7 +1705,9 @@
         "id": "gvina",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חלה"
   },
   {
     "id": "panas",
@@ -1650,7 +1740,9 @@
         "id": "kos",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פנס"
   },
   {
     "id": "shaar",
@@ -1687,7 +1779,9 @@
         "id": "sulam",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שער"
   },
   {
     "id": "savta",
@@ -1726,7 +1820,9 @@
         "id": "malka",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סבתא"
   },
   {
     "id": "parpar",
@@ -1764,7 +1860,9 @@
         "id": "kanaf",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פרפר"
   },
   {
     "id": "arnav",
@@ -1803,7 +1901,9 @@
         "id": "kipod",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ארנב"
   },
   {
     "id": "achbar",
@@ -1842,7 +1942,9 @@
         "id": "kipod",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עכבר"
   },
   {
     "id": "karnaf",
@@ -1880,7 +1982,9 @@
         "id": "namer",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קרנף"
   },
   {
     "id": "nemala",
@@ -1919,7 +2023,9 @@
         "id": "akavish",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נמלה"
   },
   {
     "id": "akrav",
@@ -1958,7 +2064,9 @@
         "id": "letaa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עקרב"
   },
   {
     "id": "dvash",
@@ -1995,7 +2103,9 @@
         "id": "kad",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דבש"
   },
   {
     "id": "machvat",
@@ -2034,7 +2144,9 @@
         "id": "magash",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מחבת"
   },
   {
     "id": "tsalachat",
@@ -2067,7 +2179,9 @@
         "id": "kos",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "צלחת"
   },
   {
     "id": "galgal",
@@ -2105,7 +2219,9 @@
         "id": "shaon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גלגל"
   },
   {
     "id": "tabaat",
@@ -2143,7 +2259,9 @@
         "id": "galgal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "טבעת"
   },
   {
     "id": "argaz",
@@ -2182,7 +2300,9 @@
         "id": "tik",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ארגז"
   },
   {
     "id": "arnak",
@@ -2221,7 +2341,9 @@
         "id": "sak",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ארנק"
   },
   {
     "id": "ananas",
@@ -2259,7 +2381,9 @@
         "id": "rimon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אננס"
   },
   {
     "id": "kalmar",
@@ -2298,7 +2422,9 @@
         "id": "tik",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קלמר"
   },
   {
     "id": "mara",
@@ -2337,7 +2463,9 @@
         "id": "sapa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מראה"
   },
   {
     "id": "dlaat",
@@ -2375,7 +2503,9 @@
         "id": "gezer",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דלעת"
   },
   {
     "id": "kfafa",
@@ -2413,7 +2543,9 @@
         "id": "naal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כפפה"
   },
   {
     "id": "sartan",
@@ -2452,7 +2584,9 @@
         "id": "dag",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סרטן"
   },
   {
     "id": "letaa",
@@ -2491,7 +2625,9 @@
         "id": "tsfardea",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "לטאה"
   },
   {
     "id": "agala",
@@ -2530,7 +2666,9 @@
         "id": "mita",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עגלה"
   },
   {
     "id": "kankan",
@@ -2563,7 +2701,9 @@
         "id": "sir",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קנקן"
   },
   {
     "id": "malka",
@@ -2602,7 +2742,9 @@
         "id": "savta",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מלכה"
   },
   {
     "id": "banana",
@@ -2640,7 +2782,9 @@
         "id": "ananas",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "בננה"
   },
   {
     "id": "gamad",
@@ -2678,7 +2822,9 @@
         "id": "tsayar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גמד"
   },
   {
     "id": "sandal",
@@ -2712,7 +2858,9 @@
         "id": "kfafa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סנדל"
   },
   {
     "id": "pil",
@@ -2748,7 +2896,9 @@
         "id": "sus",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פיל"
   },
   {
     "id": "tik",
@@ -2784,7 +2934,9 @@
         "id": "kalmar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תיק"
   },
   {
     "id": "sira",
@@ -2822,7 +2974,9 @@
         "id": "namal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סירה"
   },
   {
     "id": "ima",
@@ -2860,7 +3014,9 @@
         "id": "malka",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אמא"
   },
   {
     "id": "bayit",
@@ -2893,7 +3049,9 @@
         "id": "migdal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "בית"
   },
   {
     "id": "mayim",
@@ -2931,7 +3089,9 @@
         "id": "ets",
         "type": "curated"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מים"
   },
   {
     "id": "sakin",
@@ -2969,7 +3129,9 @@
         "id": "machat",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סכין"
   },
   {
     "id": "kapit",
@@ -3007,7 +3169,9 @@
         "id": "sakin",
         "type": "curated"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כפית"
   },
   {
     "id": "mita",
@@ -3045,7 +3209,9 @@
         "id": "shulchan",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מיטה"
   },
   {
     "id": "shatiach",
@@ -3084,7 +3250,9 @@
         "id": "daf",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שטיח"
   },
   {
     "id": "patish",
@@ -3122,7 +3290,9 @@
         "id": "sakin",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פטיש"
   },
   {
     "id": "tanin",
@@ -3160,7 +3330,9 @@
         "id": "nachash",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תנין"
   },
   {
     "id": "karish",
@@ -3198,7 +3370,9 @@
         "id": "sira",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כריש"
   },
   {
     "id": "akavish",
@@ -3238,7 +3412,9 @@
         "id": "sartan",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עכביש"
   },
   {
     "id": "meil",
@@ -3276,7 +3452,9 @@
         "id": "simla",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מעיל"
   },
   {
     "id": "tsaif",
@@ -3314,7 +3492,9 @@
         "id": "kova",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "צעיף"
   },
   {
     "id": "simla",
@@ -3353,7 +3533,9 @@
         "id": "sandal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שמלה"
   },
   {
     "id": "chamanit",
@@ -3388,7 +3570,9 @@
         "id": "ets",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חמנית"
   },
   {
     "id": "migdal",
@@ -3427,7 +3611,9 @@
         "id": "sulam",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מגדל"
   },
   {
     "id": "gvina",
@@ -3466,7 +3652,9 @@
         "id": "chalav",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גבינה"
   },
   {
     "id": "pitsa",
@@ -3504,7 +3692,9 @@
         "id": "chala",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פיצה"
   },
   {
     "id": "glida",
@@ -3543,7 +3733,9 @@
         "id": "banana",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גלידה"
   },
   {
     "id": "pita",
@@ -3576,7 +3768,9 @@
         "id": "gvina",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פיתה"
   },
   {
     "id": "tarmil",
@@ -3615,7 +3809,9 @@
         "id": "kalmar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תרמיל"
   },
   {
     "id": "masait",
@@ -3655,7 +3851,9 @@
         "id": "sira",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "משאית"
   },
   {
     "id": "dachlil",
@@ -3694,7 +3892,9 @@
         "id": "ets",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דחליל"
   },
   {
     "id": "gdi",
@@ -3731,7 +3931,9 @@
         "id": "sus",
         "type": "curated"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גדי"
   },
   {
     "id": "sir",
@@ -3767,7 +3969,9 @@
         "id": "kankan",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סיר"
   },
   {
     "id": "tiras",
@@ -3805,7 +4009,9 @@
         "id": "tapuach",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תירס"
   },
   {
     "id": "shinayim",
@@ -3844,7 +4050,9 @@
         "id": "zakan",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שיניים"
   },
   {
     "id": "chalil",
@@ -3877,7 +4085,9 @@
         "id": "ner",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חליל"
   },
   {
     "id": "chasida",
@@ -3917,7 +4127,9 @@
         "id": "kanaf",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חסידה"
   },
   {
     "id": "avatiach",
@@ -3957,7 +4169,9 @@
         "id": "ananas",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אבטיח"
   },
   {
     "id": "zayit",
@@ -3995,7 +4209,9 @@
         "id": "rimon",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "זית"
   },
   {
     "id": "kadur",
@@ -4033,7 +4249,9 @@
         "id": "buba",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כדור"
   },
   {
     "id": "chatul",
@@ -4071,7 +4289,9 @@
         "id": "achbar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חתול"
   },
   {
     "id": "kelev",
@@ -4108,7 +4328,9 @@
         "id": "gdi",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כלב"
   },
   {
     "id": "sus",
@@ -4144,7 +4366,9 @@
         "id": "gamal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סוס"
   },
   {
     "id": "dov",
@@ -4180,7 +4404,9 @@
         "id": "kof",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דוב"
   },
   {
     "id": "arye",
@@ -4219,7 +4445,9 @@
         "id": "chatul",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אריה"
   },
   {
     "id": "namer",
@@ -4257,7 +4485,9 @@
         "id": "dov",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נמר"
   },
   {
     "id": "kof",
@@ -4293,7 +4523,9 @@
         "id": "arye",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קוף"
   },
   {
     "id": "shemesh",
@@ -4330,7 +4562,9 @@
         "id": "chamanit",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שמש"
   },
   {
     "id": "yareach",
@@ -4369,7 +4603,9 @@
         "id": "anan",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ירח"
   },
   {
     "id": "kochav",
@@ -4407,7 +4643,9 @@
         "id": "keshet",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כוכב"
   },
   {
     "id": "ets",
@@ -4438,7 +4676,9 @@
         "id": "chamanit",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עץ"
   },
   {
     "id": "perach",
@@ -4471,7 +4711,9 @@
         "id": "ets",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פרח"
   },
   {
     "id": "delet",
@@ -4508,7 +4750,9 @@
         "id": "mara",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דלת"
   },
   {
     "id": "chalon",
@@ -4546,7 +4790,9 @@
         "id": "shaar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חלון"
   },
   {
     "id": "kos",
@@ -4582,7 +4828,9 @@
         "id": "kad",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כוס"
   },
   {
     "id": "tapuach",
@@ -4620,7 +4868,9 @@
         "id": "ananas",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תפוח"
   },
   {
     "id": "limon",
@@ -4658,7 +4908,9 @@
         "id": "beitsa",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "לימון"
   },
   {
     "id": "gezer",
@@ -4695,7 +4947,9 @@
         "id": "chasa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גזר"
   },
   {
     "id": "beitsa",
@@ -4733,7 +4987,9 @@
         "id": "chala",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ביצה"
   },
   {
     "id": "sefer",
@@ -4771,7 +5027,9 @@
         "id": "tik",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ספר"
   },
   {
     "id": "kova",
@@ -4804,7 +5062,9 @@
         "id": "tsaif",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כובע"
   },
   {
     "id": "shaon",
@@ -4837,7 +5097,9 @@
         "id": "tabaat",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שעון"
   },
   {
     "id": "balon",
@@ -4870,7 +5132,9 @@
         "id": "buba",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "בלון"
   },
   {
     "id": "matos",
@@ -4908,7 +5172,9 @@
         "id": "tsipor",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מטוס"
   },
   {
     "id": "ohel",
@@ -4941,7 +5207,9 @@
         "id": "migdal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אוהל"
   },
   {
     "id": "tof",
@@ -4977,7 +5245,9 @@
         "id": "kos",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תוף"
   },
   {
     "id": "ner",
@@ -5008,7 +5278,9 @@
         "id": "chalil",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נר"
   },
   {
     "id": "melech",
@@ -5046,7 +5318,9 @@
         "id": "chayal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מלך"
   },
   {
     "id": "keter",
@@ -5083,7 +5357,9 @@
         "id": "melech",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כתר"
   },
   {
     "id": "degel",
@@ -5115,7 +5391,9 @@
         "id": "keshet",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דגל"
   },
   {
     "id": "keshet",
@@ -5152,7 +5430,9 @@
         "id": "kochav",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קשת"
   },
   {
     "id": "geshem",
@@ -5184,7 +5464,9 @@
         "id": "mayim",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גשם"
   },
   {
     "id": "ez",
@@ -5215,7 +5497,9 @@
         "id": "kelev",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עז"
   },
   {
     "id": "tsfardea",
@@ -5254,7 +5538,9 @@
         "id": "tsav",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "צפרדע"
   },
   {
     "id": "sulam",
@@ -5292,7 +5578,9 @@
         "id": "migdal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סולם"
   },
   {
     "id": "buba",
@@ -5330,7 +5618,9 @@
         "id": "gamad",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "בובה"
   },
   {
     "id": "chultsa",
@@ -5369,7 +5659,9 @@
         "id": "kova",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חולצה"
   },
   {
     "id": "mazleg",
@@ -5408,7 +5700,9 @@
         "id": "kapit",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מזלג"
   },
   {
     "id": "mafteach",
@@ -5442,7 +5736,9 @@
         "id": "machat",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מפתח"
   },
   {
     "id": "dvora",
@@ -5481,7 +5777,9 @@
         "id": "nemala",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דבורה"
   },
   {
     "id": "zvuv",
@@ -5518,7 +5816,9 @@
         "id": "parpar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "זבוב"
   },
   {
     "id": "tsipor",
@@ -5556,7 +5856,9 @@
         "id": "kipod",
         "type": "curated"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ציפור"
   },
   {
     "id": "yanshuf",
@@ -5585,7 +5887,9 @@
         "id": "chasida",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ינשוף"
   },
   {
     "id": "kipod",
@@ -5623,7 +5927,9 @@
         "id": "tsav",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קיפוד"
   },
   {
     "id": "rimon",
@@ -5661,7 +5967,9 @@
         "id": "batsal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "רימון"
   },
   {
     "id": "kise",
@@ -5699,7 +6007,9 @@
         "id": "sapa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כיסא"
   },
   {
     "id": "shulchan",
@@ -5738,7 +6048,9 @@
         "id": "sapa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שולחן"
   },
   {
     "id": "ozen",
@@ -5776,7 +6088,9 @@
         "id": "shinayim",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אוזן"
   },
   {
     "id": "regel",
@@ -5813,7 +6127,9 @@
         "id": "naal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "רגל"
   },
   {
     "id": "mechonit",
@@ -5853,7 +6169,9 @@
         "id": "galgal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מכונית"
   },
   {
     "id": "tarnegol",
@@ -5893,7 +6211,9 @@
         "id": "efroach",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תרנגול"
   },
   {
     "id": "chamor",
@@ -5931,7 +6251,9 @@
         "id": "ez",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חמור"
   },
   {
     "id": "efroach",
@@ -5971,7 +6293,9 @@
         "id": "beitsa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אפרוח"
   },
   {
     "id": "barvaz",
@@ -6005,7 +6329,9 @@
         "id": "tsipor",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ברווז"
   },
   {
     "id": "yatush",
@@ -6043,7 +6369,9 @@
         "id": "nemala",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "יתוש"
   },
   {
     "id": "chipushit",
@@ -6082,7 +6410,9 @@
         "id": "akavish",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חיפושית"
   },
   {
     "id": "shablul",
@@ -6121,7 +6451,9 @@
         "id": "letaa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שבלול"
   },
   {
     "id": "zeev",
@@ -6159,7 +6491,9 @@
         "id": "dov",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "זאב"
   },
   {
     "id": "shual",
@@ -6197,7 +6531,9 @@
         "id": "snai",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שועל"
   },
   {
     "id": "snai",
@@ -6236,7 +6572,9 @@
         "id": "kipod",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סנאי"
   },
   {
     "id": "kivsa",
@@ -6275,7 +6613,9 @@
         "id": "gdi",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כבשה"
   },
   {
     "id": "chazir",
@@ -6313,7 +6653,9 @@
         "id": "chamor",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חזיר"
   },
   {
     "id": "tmanun",
@@ -6352,7 +6694,9 @@
         "id": "dag",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תמנון"
   },
   {
     "id": "meduza",
@@ -6392,7 +6736,9 @@
         "id": "karish",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מדוזה"
   },
   {
     "id": "livyatan",
@@ -6432,7 +6778,9 @@
         "id": "dag",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "לווייתן"
   },
   {
     "id": "dolfin",
@@ -6471,7 +6819,9 @@
         "id": "dag",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "דולפין"
   },
   {
     "id": "rakevet",
@@ -6510,7 +6860,9 @@
         "id": "matos",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "רכבת"
   },
   {
     "id": "oniya",
@@ -6550,7 +6902,9 @@
         "id": "namal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אונייה"
   },
   {
     "id": "tsolelet",
@@ -6589,7 +6943,9 @@
         "id": "sira",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "צוללת"
   },
   {
     "id": "masok",
@@ -6627,7 +6983,9 @@
         "id": "mechonit",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מסוק"
   },
   {
     "id": "ofanoa",
@@ -6666,7 +7024,9 @@
         "id": "masait",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אופנוע"
   },
   {
     "id": "traktor",
@@ -6705,7 +7065,9 @@
         "id": "galgal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "טרקטור"
   },
   {
     "id": "metate",
@@ -6746,7 +7108,9 @@
         "id": "patish",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מטאטא"
   },
   {
     "id": "maghets",
@@ -6785,7 +7149,9 @@
         "id": "sir",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מגהץ"
   },
   {
     "id": "makrer",
@@ -6825,7 +7191,9 @@
         "id": "chalon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מקרר"
   },
   {
     "id": "menora",
@@ -6865,7 +7233,9 @@
         "id": "kos",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מנורה"
   },
   {
     "id": "karit",
@@ -6903,7 +7273,9 @@
         "id": "sapa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כרית"
   },
   {
     "id": "smicha",
@@ -6942,7 +7314,9 @@
         "id": "shatiach",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שמיכה"
   },
   {
     "id": "mivreshet",
@@ -6982,7 +7356,9 @@
         "id": "metate",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מברשת"
   },
   {
     "id": "sabon",
@@ -7020,7 +7396,9 @@
         "id": "gvina",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סבון"
   },
   {
     "id": "magevet",
@@ -7059,7 +7437,9 @@
         "id": "ambatya",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מגבת"
   },
   {
     "id": "ambatya",
@@ -7099,7 +7479,9 @@
         "id": "sira",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אמבטיה"
   },
   {
     "id": "masrek",
@@ -7138,7 +7520,9 @@
         "id": "sabon",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מסרק"
   },
   {
     "id": "gerev",
@@ -7175,7 +7559,9 @@
         "id": "tsaif",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גרב"
   },
   {
     "id": "chagora",
@@ -7215,7 +7601,9 @@
         "id": "nachash",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חגורה"
   },
   {
     "id": "mitriya",
@@ -7255,7 +7643,9 @@
         "id": "kova",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מטרייה"
   },
   {
     "id": "iparon",
@@ -7295,7 +7685,9 @@
         "id": "kalmar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עיפרון"
   },
   {
     "id": "machberet",
@@ -7335,7 +7727,9 @@
         "id": "kalmar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מחברת"
   },
   {
     "id": "machded",
@@ -7375,7 +7769,9 @@
         "id": "kalmar",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מחדד"
   },
   {
     "id": "sargel",
@@ -7414,7 +7810,9 @@
         "id": "sulam",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סרגל"
   },
   {
     "id": "luach",
@@ -7451,7 +7849,9 @@
         "id": "chalon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "לוח"
   },
   {
     "id": "machshev",
@@ -7490,7 +7890,9 @@
         "id": "sefer",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מחשב"
   },
   {
     "id": "telefon",
@@ -7529,7 +7931,9 @@
         "id": "panas",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "טלפון"
   },
   {
     "id": "paamon",
@@ -7569,7 +7973,9 @@
         "id": "kos",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פעמון"
   },
   {
     "id": "gitara",
@@ -7608,7 +8014,9 @@
         "id": "chatsotsra",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גיטרה"
   },
   {
     "id": "chatsotsra",
@@ -7649,7 +8057,9 @@
         "id": "paamon",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חצוצרה"
   },
   {
     "id": "anavim",
@@ -7689,7 +8099,9 @@
         "id": "zayit",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ענבים"
   },
   {
     "id": "tut",
@@ -7725,7 +8137,9 @@
         "id": "rimon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תות"
   },
   {
     "id": "afarsek",
@@ -7766,7 +8180,9 @@
         "id": "agas",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אפרסק"
   },
   {
     "id": "melafefon",
@@ -7807,7 +8223,9 @@
         "id": "chasa",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מלפפון"
   },
   {
     "id": "pilpel",
@@ -7846,7 +8264,9 @@
         "id": "gezer",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פלפל"
   },
   {
     "id": "tapuz",
@@ -7884,7 +8304,9 @@
         "id": "kadur",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תפוז"
   },
   {
     "id": "egoz",
@@ -7922,7 +8344,9 @@
         "id": "beitsa",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אגוז"
   },
   {
     "id": "uga",
@@ -7960,7 +8384,9 @@
         "id": "glida",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עוגה"
   },
   {
     "id": "ugiya",
@@ -8000,7 +8426,9 @@
         "id": "galgal",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עוגייה"
   },
   {
     "id": "sukariya",
@@ -8041,7 +8469,9 @@
         "id": "balon",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "סוכרייה"
   },
   {
     "id": "lechem",
@@ -8078,7 +8508,9 @@
         "id": "marak",
         "type": "curated"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "לחם"
   },
   {
     "id": "ale",
@@ -8116,7 +8548,9 @@
         "id": "chasa",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עלה"
   },
   {
     "id": "pitriya",
@@ -8156,7 +8590,9 @@
         "id": "ale",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פטרייה"
   },
   {
     "id": "armon",
@@ -8195,7 +8631,9 @@
         "id": "ohel",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ארמון"
   },
   {
     "id": "gesher",
@@ -8232,7 +8670,9 @@
         "id": "nachal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "גשר"
   },
   {
     "id": "meara",
@@ -8271,7 +8711,9 @@
         "id": "bayit",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מערה"
   },
   {
     "id": "i",
@@ -8302,7 +8744,9 @@
         "id": "har",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אי"
   },
   {
     "id": "yaar",
@@ -8339,7 +8783,9 @@
         "id": "nachal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "יער"
   },
   {
     "id": "barak",
@@ -8376,7 +8822,9 @@
         "id": "kochav",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "ברק"
   },
   {
     "id": "maglesha",
@@ -8412,7 +8860,9 @@
         "id": "sulam",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מגלשה"
   },
   {
     "id": "nadneda",
@@ -8448,7 +8898,9 @@
         "id": "kise",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "נדנדה"
   },
   {
     "id": "afifon",
@@ -8488,7 +8940,9 @@
         "id": "matos",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עפיפון"
   },
   {
     "id": "kubiya",
@@ -8528,7 +8982,9 @@
         "id": "buba",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "קובייה"
   },
   {
     "id": "robot",
@@ -8565,7 +9021,9 @@
         "id": "machshev",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "רובוט"
   },
   {
     "id": "masmer",
@@ -8604,7 +9062,9 @@
         "id": "machat",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מסמר"
   },
   {
     "id": "mavreg",
@@ -8643,7 +9103,9 @@
         "id": "mafteach",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מברג"
   },
   {
     "id": "masor",
@@ -8681,7 +9143,9 @@
         "id": "sakin",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "מסור"
   },
   {
     "id": "chevel",
@@ -8718,7 +9182,9 @@
         "id": "chagora",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "חבל"
   },
   {
     "id": "rofe",
@@ -8756,7 +9222,9 @@
         "id": "kabai",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "רופא"
   },
   {
     "id": "shoter",
@@ -8794,7 +9262,9 @@
         "id": "kabai",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שוטר"
   },
   {
     "id": "kabai",
@@ -8831,7 +9301,9 @@
         "id": "chayal",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "כבאי"
   },
   {
     "id": "tinok",
@@ -8869,7 +9341,9 @@
         "id": "aba",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "תינוק"
   },
   {
     "id": "lev",
@@ -8905,7 +9379,9 @@
         "id": "ale",
         "type": "visually_similar"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "לב"
   },
   {
     "id": "ayin",
@@ -8943,7 +9419,9 @@
         "id": "pe",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "עין"
   },
   {
     "id": "pe",
@@ -8979,7 +9457,9 @@
         "id": "shinayim",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "פה"
   },
   {
     "id": "etsba",
@@ -9018,7 +9498,9 @@
         "id": "ozen",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "אצבע"
   },
   {
     "id": "safam",
@@ -9055,7 +9537,9 @@
         "id": "pe",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "שפם"
   },
   {
     "id": "beten",
@@ -9092,6 +9576,8 @@
         "id": "regel",
         "type": "same_category"
       }
-    ]
+    ],
+    "grade": 1,
+    "full": "בטן"
   }
 ]

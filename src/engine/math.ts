@@ -1,4 +1,4 @@
-export type MathKind = 'count' | 'compare' | 'groups' | 'add' | 'sub' | 'missing' | 'sequence' | 'story';
+export type MathKind = 'count' | 'compare' | 'groups' | 'add' | 'sub' | 'missing' | 'sequence' | 'story' | 'mul' | 'div' | 'round' | 'order';
 
 export type MathChoice = { id: string; label: string; cluster?: string; clusterIcon?: string };
 
@@ -333,6 +333,8 @@ function fromKind(level: number, kind: MathKind, rng: () => number): MathQuestio
       return sequenceQuestion(level, rng);
     case 'story':
       return storyQuestion(level, rng);
+    default:
+      return addQuestion(level, rng);
   }
 }
 

@@ -1,0 +1,149 @@
+# תמונות שחסרות
+
+רשימה לסוכן התמונות. כל שורה היא קובץ אחד. אחרי שהקובץ נשמר בנתיב, מוסיפים את ה־id ל־`src/content/word-art.json`, ואז המשחק מציג את התמונה במקום האימוג׳י.
+
+סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
+
+סך הכול: 139
+
+| id | מילה | כיתה | מה לצייר | קובץ |
+| --- | --- | --- | --- | --- |
+| menora | מְנוֹרָה | 1 | lamp | `public/assets/words/menora.png` |
+| karit | כָּרִית | 1 | pillow | `public/assets/words/karit.png` |
+| smicha | שְׂמִיכָה | 1 | blanket | `public/assets/words/smicha.png` |
+| mivreshet | מִבְרֶשֶׁת | 1 | brush | `public/assets/words/mivreshet.png` |
+| sabon | סַבּוֹן | 1 | soap | `public/assets/words/sabon.png` |
+| magevet | מַגֶּבֶת | 1 | towel | `public/assets/words/magevet.png` |
+| masrek | מַסְרֵק | 1 | comb | `public/assets/words/masrek.png` |
+| mitriya | מִטְרִיָּה | 1 | umbrella | `public/assets/words/mitriya.png` |
+| machberet | מַחְבֶּרֶת | 1 | notebook | `public/assets/words/machberet.png` |
+| machded | מְחַדֵּד | 1 | pencil sharpener | `public/assets/words/machded.png` |
+| sargel | סַרְגֵּל | 1 | ruler | `public/assets/words/sargel.png` |
+| luach | לוּחַ | 1 | blackboard | `public/assets/words/luach.png` |
+| machshev | מַחְשֵׁב | 1 | computer | `public/assets/words/machshev.png` |
+| telefon | טֶלֶפוֹן | 1 | telephone | `public/assets/words/telefon.png` |
+| paamon | פַּעֲמוֹן | 1 | bell | `public/assets/words/paamon.png` |
+| tut | תּוּת | 1 | strawberry | `public/assets/words/tut.png` |
+| melafefon | מְלָפְפוֹן | 1 | cucumber | `public/assets/words/melafefon.png` |
+| pilpel | פִּלְפֵּל | 1 | bell pepper | `public/assets/words/pilpel.png` |
+| tapuz | תַּפּוּז | 1 | orange | `public/assets/words/tapuz.png` |
+| uga | עוּגָה | 1 | cake | `public/assets/words/uga.png` |
+| lechem | לֶחֶם | 1 | bread | `public/assets/words/lechem.png` |
+| pitriya | פִּטְרִיָּה | 1 | mushroom | `public/assets/words/pitriya.png` |
+| meara | מְעָרָה | 1 | cave | `public/assets/words/meara.png` |
+| yaar | יַעַר | 1 | forest | `public/assets/words/yaar.png` |
+| maglesha | מַגְלֵשָׁה | 1 | slide (playground) | `public/assets/words/maglesha.png` |
+| nadneda | נַדְנֵדָה | 1 | swing | `public/assets/words/nadneda.png` |
+| kubiya | קֻבִּיָּה | 1 | toy block | `public/assets/words/kubiya.png` |
+| robot | רוֹבּוֹט | 1 | robot | `public/assets/words/robot.png` |
+| masmer | מַסְמֵר | 1 | nail | `public/assets/words/masmer.png` |
+| mavreg | מַבְרֵג | 1 | screwdriver | `public/assets/words/mavreg.png` |
+| masor | מַסּוֹר | 1 | saw | `public/assets/words/masor.png` |
+| rofe | רוֹפֵא | 1 | doctor | `public/assets/words/rofe.png` |
+| shoter | שׁוֹטֵר | 1 | police officer | `public/assets/words/shoter.png` |
+| kabai | כַּבַּאי | 1 | firefighter | `public/assets/words/kabai.png` |
+| tinok | תִּינוֹק | 1 | baby | `public/assets/words/tinok.png` |
+| pe | פֶּה | 1 | mouth | `public/assets/words/pe.png` |
+| etsba | אֶצְבַּע | 1 | finger | `public/assets/words/etsba.png` |
+| safam | שָׂפָם | 1 | mustache | `public/assets/words/safam.png` |
+| beten | בֶּטֶן | 1 | belly | `public/assets/words/beten.png` |
+| chanut | חֲנוּת | 2 | a small shop with an awning | `public/assets/words/chanut.png` |
+| monit | מוֹנִית | 2 | a yellow taxi | `public/assets/words/monit.png` |
+| til | טִיל | 2 | a rocket | `public/assets/words/til.png` |
+| sheleg | שֶׁלֶג | 2 | snow falling, a snowflake | `public/assets/words/sheleg.png` |
+| tsedef | צֶדֶף | 2 | a sea shell | `public/assets/words/tsedef.png` |
+| vered | וֶרֶד | 2 | a red rose | `public/assets/words/vered.png` |
+| esh | אֵשׁ | 2 | a campfire flame | `public/assets/words/esh.png` |
+| kerach | קֶרַח | 2 | ice cubes | `public/assets/words/kerach.png` |
+| mora | מוֹרָה | 2 | a teacher at a board | `public/assets/words/mora.png` |
+| lashon | לָשׁוֹן | 2 | a tongue sticking out | `public/assets/words/lashon.png` |
+| etsem | עֶצֶם | 2 | a bone | `public/assets/words/etsem.png` |
+| zebra | זֶבְּרָה | 2 | a zebra | `public/assets/words/zebra.png` |
+| kokos | קוֹקוֹס | 2 | a coconut cut open | `public/assets/words/kokos.png` |
+| chatsil | חָצִיל | 2 | an eggplant | `public/assets/words/chatsil.png` |
+| pasta | פַּסְטָה | 2 | a plate of spaghetti | `public/assets/words/pasta.png` |
+| tsvi | צְבִי | 2 | a deer | `public/assets/words/tsvi.png` |
+| kartis | כַּרְטִיס | 2 | a ticket | `public/assets/words/kartis.png` |
+| kric | כְּרִיךְ | 2 | a sandwich | `public/assets/words/kric.png` |
+| aniva | עֲנִיבָה | 2 | a shirt with a tie | `public/assets/words/aniva.png` |
+| brokoli | בְּרוֹקוֹלִי | 2 | broccoli | `public/assets/words/brokoli.png` |
+| shokolad | שׁוֹקוֹלָד | 2 | a chocolate bar | `public/assets/words/shokolad.png` |
+| chavita | חֲבִיתָה | 2 | a fried egg in a pan | `public/assets/words/chavita.png` |
+| kanguru | קַנְגּוּרוּ | 2 | a kangaroo | `public/assets/words/kanguru.png` |
+| tola | תּוֹלַעַת | 2 | a worm | `public/assets/words/tola.png` |
+| gorila | גּוֹרִילָה | 2 | a gorilla | `public/assets/words/gorila.png` |
+| tuki | תֻּכִּי | 2 | a colorful parrot | `public/assets/words/tuki.png` |
+| solela | סוֹלְלָה | 2 | a battery | `public/assets/words/solela.png` |
+| michtav | מִכְתָּב | 2 | a letter in an envelope | `public/assets/words/michtav.png` |
+| matana | מַתָּנָה | 2 | a wrapped gift with a bow | `public/assets/words/matana.png` |
+| magnet | מַגְנֵט | 2 | a horseshoe magnet | `public/assets/words/magnet.png` |
+| matbea | מַטְבֵּעַ | 2 | a coin | `public/assets/words/matbea.png` |
+| otobus | אוֹטוֹבּוּס | 2 | a city bus | `public/assets/words/otobus.png` |
+| kaktus | קַקְטוּס | 2 | a cactus | `public/assets/words/kaktus.png` |
+| talmid | תַּלְמִיד | 2 | a pupil with a school bag | `public/assets/words/talmid.png` |
+| nesicha | נְסִיכָה | 2 | a princess | `public/assets/words/nesicha.png` |
+| kinor | כִּנּוֹר | 2 | a violin | `public/assets/words/kinor.png` |
+| michchol | מִכְחוֹל | 2 | a paint brush | `public/assets/words/michchol.png` |
+| globus | גְּלוֹבּוּס | 2 | a globe | `public/assets/words/globus.png` |
+| masparayim | מִסְפָּרַיִם | 2 | scissors | `public/assets/words/masparayim.png` |
+| mishkafayim | מִשְׁקָפַיִם | 2 | eye glasses | `public/assets/words/mishkafayim.png` |
+| sharsheret | שַׁרְשֶׁרֶת | 2 | a bead necklace | `public/assets/words/sharsheret.png` |
+| agvaniya | עַגְבָנִיָּה | 2 | a tomato | `public/assets/words/agvaniya.png` |
+| avokado | אֲבוֹקָדוֹ | 2 | an avocado cut in half | `public/assets/words/avokado.png` |
+| duvdevan | דֻּבְדְּבָן | 2 | two cherries | `public/assets/words/duvdevan.png` |
+| pinguin | פִּינְגְּוִין | 2 | a penguin | `public/assets/words/pinguin.png` |
+| atalef | עֲטַלֵּף | 2 | a bat | `public/assets/words/atalef.png` |
+| chilazon | חִלָּזוֹן | 2 | a snail | `public/assets/words/chilazon.png` |
+| mazlema | מַצְלֵמָה | 2 | a camera | `public/assets/words/mazlema.png` |
+| yahalom | יַהֲלוֹם | 2 | a diamond | `public/assets/words/yahalom.png` |
+| ambulans | אַמְבּוּלַנְס | 2 | an ambulance | `public/assets/words/ambulans.png` |
+| ofanayim | אוֹפַנַּיִם | 2 | a bicycle | `public/assets/words/ofanayim.png` |
+| korkinet | קוֹרְקִינֶט | 2 | a kick scooter | `public/assets/words/korkinet.png` |
+| tsivoni | צִבְעוֹנִי | 2 | a tulip | `public/assets/words/tsivoni.png` |
+| rakdanit | רַקְדָנִית | 2 | a dancer | `public/assets/words/rakdanit.png` |
+| mechashefa | מְכַשֵּׁפָה | 2 | a friendly witch with a hat | `public/assets/words/mechashefa.png` |
+| psanter | פְּסַנְתֵּר | 2 | a piano | `public/assets/words/psanter.png` |
+| mikrofon | מִיקְרוֹפוֹן | 2 | a microphone | `public/assets/words/mikrofon.png` |
+| kadursal | כַּדּוּרְסַל | 2 | a basketball | `public/assets/words/kadursal.png` |
+| sufganiya | סֻפְגָּנִיָּה | 2 | a doughnut | `public/assets/words/sufganiya.png` |
+| televizya | טֶלֶוִיזְיָה | 2 | a television | `public/assets/words/televizya.png` |
+| dinozaur | דִּינוֹזָאוּר | 2 | a long-necked dinosaur | `public/assets/words/dinozaur.png` |
+| panda | פַּנְדָּה | 3 | a panda | `public/assets/words/panda.png` |
+| nesher | נֶשֶׁר | 3 | an eagle | `public/assets/words/nesher.png` |
+| yona | יוֹנָה | 3 | a white dove | `public/assets/words/yona.png` |
+| mango | מַנְגּוֹ | 3 | a mango | `public/assets/words/mango.png` |
+| kivi | קִיוִי | 3 | a kiwi cut open | `public/assets/words/kivi.png` |
+| shum | שׁוּם | 3 | a head of garlic | `public/assets/words/shum.png` |
+| salat | סָלָט | 3 | a bowl of salad | `public/assets/words/salat.png` |
+| nura | נוּרָה | 3 | a light bulb | `public/assets/words/nura.png` |
+| chalalit | חֲלָלִית | 3 | a flying saucer | `public/assets/words/chalalit.png` |
+| barbur | בַּרְבּוּר | 3 | a white swan | `public/assets/words/barbur.png` |
+| tavas | טַוָּס | 3 | a peacock with an open tail | `public/assets/words/tavas.png` |
+| tsartsar | צְרָצַר | 3 | a cricket | `public/assets/words/tsartsar.png` |
+| boesh | בּוֹאֵשׁ | 3 | a skunk | `public/assets/words/boesh.png` |
+| afuna | אֲפוּנָה | 3 | a pea pod | `public/assets/words/afuna.png` |
+| popkorn | פּוֹפְּקוֹרְן | 3 | a box of popcorn | `public/assets/words/popkorn.png` |
+| manul | מַנְעוּל | 3 | a padlock | `public/assets/words/manul.png` |
+| ogen | עוֹגֶן | 3 | an anchor | `public/assets/words/ogen.png` |
+| garzen | גַּרְזֶן | 3 | an axe | `public/assets/words/garzen.png` |
+| midbar | מִדְבָּר | 3 | a desert with sand dunes | `public/assets/words/midbar.png` |
+| tenis | טֶנִיס | 3 | a tennis ball | `public/assets/words/tenis.png` |
+| gavia | גָּבִיעַ | 3 | a gold trophy cup | `public/assets/words/gavia.png` |
+| teleskop | טֶלֶסְקוֹפּ | 3 | a telescope | `public/assets/words/teleskop.png` |
+| har-gaash | הַר גַּעַשׁ | 3 | a volcano | `public/assets/words/har-gaash.png` |
+| flamingo | פְּלָמִינְגּוֹ | 3 | a pink flamingo | `public/assets/words/flamingo.png` |
+| hamburger | הַמְבּוּרְגֶּר | 3 | a hamburger | `public/assets/words/hamburger.png` |
+| mizvada | מִזְוָדָה | 3 | a suitcase | `public/assets/words/mizvada.png` |
+| sheon-chol | שְׁעוֹן חוֹל | 3 | an hourglass | `public/assets/words/sheon-chol.png` |
+| matsneach | מַצְנֵחַ | 3 | a parachute | `public/assets/words/matsneach.png` |
+| itstadyon | אִצְטַדְיוֹן | 3 | a stadium | `public/assets/words/itstadyon.png` |
+| mizraka | מִזְרָקָה | 3 | a fountain | `public/assets/words/mizraka.png` |
+| medalya | מֶדַלְיָה | 3 | a medal on a ribbon | `public/assets/words/medalya.png` |
+| saksofon | סַקְסוֹפוֹן | 3 | a saxophone | `public/assets/words/saksofon.png` |
+| astronaut | אַסְטְרוֹנָאוּט | 3 | an astronaut | `public/assets/words/astronaut.png` |
+| mikroskop | מִיקְרוֹסְקוֹפּ | 3 | a microscope | `public/assets/words/mikroskop.png` |
+| hipopotam | הִיפּוֹפּוֹטָם | 3 | a hippo | `public/assets/words/hipopotam.png` |
+| naknikiya | נַקְנִיקִיָּה | 3 | a hot dog | `public/assets/words/naknikiya.png` |
+| chanukiya | חֲנֻכִּיָּה | 3 | a Hanukkah menorah | `public/assets/words/chanukiya.png` |
+| karusela | קָרוּסֶלָה | 3 | a carousel horse | `public/assets/words/karusela.png` |
+| kaduregel | כַּדּוּרֶגֶל | 3 | a soccer ball | `public/assets/words/kaduregel.png` |

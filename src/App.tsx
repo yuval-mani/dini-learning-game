@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { greet } from './audio/audio.ts';
 import { AlbumScreen, GateScreen, MapScreen, ProgressScreen, SettingsScreen, StartScreen } from './screens/MapScreens.tsx';
 import { PlayScreen } from './screens/PlayScreen.tsx';
+import type { Grade } from './engine/grades.ts';
 import type { WorldId, WorldState } from './engine/types.ts';
-import { loadSave, recordAnswer, recordSession, speechRate, writeSave, type SaveData } from './storage/save.ts';
+import { loadSave, recordAnswer, recordSession, speechRate, switchGrade, writeSave, type SaveData } from './storage/save.ts';
 
 type Screen =
   | { name: 'start' }
@@ -47,8 +48,11 @@ export default function App() {
       {screen.name === 'map' ? (
         <MapScreen
           save={save}
-          onPlay={(world) => {
+          onPlay={(world: WorldId, grade: Grade) => {
             gained.current = [];
+            const next = switchGrade(saveRef.current, world, grade);
+            saveRef.current = next;
+            setSave(next);
             setScreen({ name: 'play', world });
           }}
           onProgress={() => setScreen({ name: 'progress', celebrate: false, newStickers: [] })}
@@ -58,7 +62,7 @@ export default function App() {
       ) : null}
       {screen.name === 'play' ? (
         <PlayScreen
-          key={screen.world}
+          key={`${screen.world}:${save.grades[screen.world]}`}
           worldId={screen.world}
           save={save}
           onWorld={(worldState: WorldState, star: boolean) => {

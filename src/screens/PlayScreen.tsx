@@ -159,6 +159,7 @@ export function PlayScreen({
         level: question.level,
         kind: question.kind ?? 'current',
         worldId,
+        grade: save.grades[worldId],
       });
       if (applied.outcome.type === 'misfire') {
         shownAt.current = performance.now();
@@ -317,6 +318,7 @@ function makeQuestion(worldId: WorldId, world: WorldState, session: SessionState
     syllables,
     rng: Math.random,
     avoidId,
+    grade: save.grades[worldId],
     soundOn: save.settings.sound,
     bias: currentBias(world),
   });

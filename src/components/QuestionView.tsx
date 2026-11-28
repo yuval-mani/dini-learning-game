@@ -54,7 +54,15 @@ function Stimulus({ question }: { question: Question }) {
     return (
       <div className="stimulus paper">
         {stimulus.imageId ? <WordArt id={stimulus.imageId} alt="" /> : null}
-        <p className="vowels stimulus-word">{stimulus.text}</p>
+        {!stimulus.imageId && stimulus.emoji ? <span className="word-emoji" aria-hidden="true">{stimulus.emoji}</span> : null}
+        <p className={stimulus.plain ? 'stimulus-word plain-word' : 'vowels stimulus-word'}>{stimulus.text}</p>
+      </div>
+    );
+  }
+  if (stimulus.type === 'picture') {
+    return (
+      <div className="stimulus paper picture-only">
+        {stimulus.imageId ? <WordArt id={stimulus.imageId} alt="" /> : <span className="word-emoji big" aria-hidden="true">{stimulus.emoji}</span>}
       </div>
     );
   }
@@ -149,6 +157,7 @@ function ChoiceButton({
         aria-label={mode === 'image' ? `תְּמוּנָה ${index + 1}` : choice.label}
       >
         {mode === 'image' && choice.imageId ? <WordArt id={choice.imageId} alt="" /> : null}
+        {mode === 'image' && !choice.imageId && choice.emoji ? <span className="word-emoji" aria-hidden="true">{choice.emoji}</span> : null}
         {mode === 'vowel' ? <span className="vowels vowel-sample">{choice.sample}</span> : null}
         {mode === 'cluster' ? (
           <span className="cluster" data-count={choice.label}>
