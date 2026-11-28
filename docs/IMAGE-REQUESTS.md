@@ -4,7 +4,7 @@
 
 סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
 
-סך הכול: 168
+סך הכול: 216
 
 | id | מילה | כיתה | מה לצייר | קובץ |
 | --- | --- | --- | --- | --- |
@@ -47,6 +47,36 @@
 | etsba | אֶצְבַּע | 1 | finger | `public/assets/words/etsba.png` |
 | safam | שָׂפָם | 1 | mustache | `public/assets/words/safam.png` |
 | beten | בֶּטֶן | 1 | belly | `public/assets/words/beten.png` |
+| shoko | שׁוֹקוֹ | 1 | a mug of chocolate milk | `public/assets/words/shoko.png` |
+| gav | גַּב | 1 | a child's back | `public/assets/words/gav.png` |
+| rosh | רֹאשׁ | 1 | a child's head | `public/assets/words/rosh.png` |
+| gur | גּוּר | 1 | a puppy | `public/assets/words/gur.png` |
+| cheder | חֶדֶר | 1 | a child's bedroom | `public/assets/words/cheder.png` |
+| gir | גִּיר | 1 | a piece of chalk | `public/assets/words/gir.png` |
+| chaver | חָבֵר | 1 | two friends holding hands | `public/assets/words/chaver.png` |
+| achot | אָחוֹת | 1 | a big sister | `public/assets/words/achot.png` |
+| panim | פָּנִים | 1 | a smiling face | `public/assets/words/panim.png` |
+| katef | כָּתֵף | 1 | a shoulder | `public/assets/words/katef.png` |
+| berech | בֶּרֶךְ | 1 | a knee | `public/assets/words/berech.png` |
+| orev | עוֹרֵב | 1 | a crow | `public/assets/words/orev.png` |
+| gina | גִּנָּה | 1 | a small garden with flowers | `public/assets/words/gina.png` |
+| devek | דֶּבֶק | 1 | a glue stick | `public/assets/words/devek.png` |
+| shazif | שָׁזִיף | 1 | a purple plum | `public/assets/words/shazif.png` |
+| kvish | כְּבִישׁ | 1 | a road with a crosswalk | `public/assets/words/kvish.png` |
+| kita | כִּתָּה | 1 | a classroom | `public/assets/words/kita.png` |
+| tsavar | צַוָּאר | 1 | a long neck | `public/assets/words/tsavar.png` |
+| mitbach | מִטְבָּח | 1 | a kitchen | `public/assets/words/mitbach.png` |
+| iton | עִתּוֹן | 1 | a newspaper | `public/assets/words/iton.png` |
+| teena | תְּאֵנָה | 1 | a fig cut open | `public/assets/words/teena.png` |
+| mastik | מַסְטִיק | 1 | a bubble-gum bubble | `public/assets/words/mastik.png` |
+| ramzor | רַמְזוֹר | 1 | a traffic light | `public/assets/words/ramzor.png` |
+| gananet | גַּנֶּנֶת | 1 | a kindergarten teacher | `public/assets/words/gananet.png` |
+| tmuna | תְּמוּנָה | 1 | a framed picture on a wall | `public/assets/words/tmuna.png` |
+| madregot | מַדְרֵגוֹת | 1 | a flight of stairs | `public/assets/words/madregot.png` |
+| maalit | מַעֲלִית | 1 | an elevator | `public/assets/words/maalit.png` |
+| tachana | תַּחֲנָה | 1 | a bus stop | `public/assets/words/tachana.png` |
+| hafsaka | הַפְסָקָה | 1 | children playing at recess | `public/assets/words/hafsaka.png` |
+| mishpacha | מִשְׁפָּחָה | 1 | a family together | `public/assets/words/mishpacha.png` |
 | chanut | חֲנוּת | 2 | a small shop with an awning | `public/assets/words/chanut.png` |
 | monit | מוֹנִית | 2 | a yellow taxi | `public/assets/words/monit.png` |
 | til | טִיל | 2 | a rocket | `public/assets/words/til.png` |
@@ -135,6 +165,16 @@
 | chadkeren | חַד קֶרֶן | 2 | a unicorn | `public/assets/words/chadkeren.png` |
 | misgeret | מִסְגֶּרֶת | 2 | an empty picture frame | `public/assets/words/misgeret.png` |
 | tapuach-adama | תַּפּוּחַ אֲדָמָה | 2 | a potato | `public/assets/words/tapuach-adama.png` |
+| oren | אֹרֶן | 2 | a pine tree | `public/assets/words/oren.png` |
+| boreg | בֹּרֶג | 2 | a screw | `public/assets/words/boreg.png` |
+| melon | מֶלוֹן | 2 | a melon | `public/assets/words/melon.png` |
+| boten | בֹּטֶן | 2 | peanuts in the shell | `public/assets/words/boten.png` |
+| melach | מֶלַח | 2 | a salt shaker | `public/assets/words/melach.png` |
+| zikukim | זִקּוּקִים | 2 | fireworks in the night sky | `public/assets/words/zikukim.png` |
+| lavyan | לַוְיָן | 2 | a satellite | `public/assets/words/lavyan.png` |
+| chema | חֶמְאָה | 2 | a block of butter | `public/assets/words/chema.png` |
+| tut-sade | תּוּת שָׂדֶה | 2 | a strawberry | `public/assets/words/tut-sade.png` |
+| klementina | קְלֶמֶנְטִינָה | 2 | a clementine | `public/assets/words/klementina.png` |
 | panda | פַּנְדָּה | 3 | a panda | `public/assets/words/panda.png` |
 | nesher | נֶשֶׁר | 3 | an eagle | `public/assets/words/nesher.png` |
 | yona | יוֹנָה | 3 | a white dove | `public/assets/words/yona.png` |
@@ -174,5 +214,13 @@
 | chanukiya | חֲנֻכִּיָּה | 3 | a Hanukkah menorah | `public/assets/words/chanukiya.png` |
 | karusela | קָרוּסֶלָה | 3 | a carousel horse | `public/assets/words/karusela.png` |
 | kaduregel | כַּדּוּרֶגֶל | 3 | a soccer ball | `public/assets/words/kaduregel.png` |
+| baget | בָּגֶט | 3 | a baguette | `public/assets/words/baget.png` |
+| chayzar | חַיְזָר | 3 | a friendly green alien | `public/assets/words/chayzar.png` |
+| bikta | בִּקְתָּה | 3 | a small wooden hut | `public/assets/words/bikta.png` |
+| tornado | טוֹרְנָדוֹ | 3 | a tornado | `public/assets/words/tornado.png` |
+| megafon | מֶגָפוֹן | 3 | a megaphone | `public/assets/words/megafon.png` |
+| bumerang | בּוּמֶרַנְג | 3 | a boomerang | `public/assets/words/bumerang.png` |
+| galgal-anak | גַּלְגַּל עֲנָק | 3 | a Ferris wheel | `public/assets/words/galgal-anak.png` |
+| rakevet-harim | רַכֶּבֶת הָרִים | 3 | a roller coaster | `public/assets/words/rakevet-harim.png` |
 | world_clock |  | 0 | a round wall clock tower icon for the clock world | `public/assets/icons/world_clock.png` |
 | world_english |  | 0 | an open book with the letters A B C for the English world | `public/assets/icons/world_english.png` |

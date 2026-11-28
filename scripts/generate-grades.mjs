@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { FULL_SPELLING, GRADE2_WORDS, GRADE3_WORDS, OPPOSITES, PLURALS, SENTENCES } from './grade-content-source.mjs';
+import { FULL_SPELLING, GRADE1_WORDS, GRADE2_WORDS, GRADE3_WORDS, OPPOSITES, PLURALS, SENTENCES } from './grade-content-source.mjs';
 
 const here = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => JSON.parse(readFileSync(here(path), 'utf8'));
@@ -56,7 +56,7 @@ write('src/content/syllables.json', syllables);
 
 // 2. Build the grade ב׳ and ג׳ words.
 const seen = new Set(words.map((word) => word.id));
-const rows = [...GRADE2_WORDS.map((row) => [2, ...row]), ...GRADE3_WORDS.map((row) => [3, ...row])];
+const rows = [...GRADE1_WORDS.map((row) => [1, ...row]), ...GRADE2_WORDS.map((row) => [2, ...row]), ...GRADE3_WORDS.map((row) => [3, ...row])];
 const more = rows.map(([grade, id, split, full, emoji, category, art, level]) => {
   if (seen.has(id)) throw new Error(`duplicate id ${id}`);
   seen.add(id);
@@ -84,13 +84,13 @@ const more = rows.map(([grade, id, split, full, emoji, category, art, level]) =>
 const everyone = [...words, ...more];
 for (const word of more) {
   const near = everyone
-    .filter((other) => other.id !== word.id)
+    .filter((other) => other.id !== word.id && (other.grade ?? 1) === word.grade)
     .map((other) => ({ other, gap: distance(word.full, other.full) }))
     .filter(({ gap }) => gap === 1)
     .slice(0, 3)
     .map(({ other }) => ({ id: other.id, type: 'one_letter_diff' }));
   const sameCategory = more
-    .filter((other) => other.id !== word.id && other.category === word.category && other.emoji !== word.emoji)
+    .filter((other) => other.id !== word.id && other.grade === word.grade && other.category === word.category && other.emoji !== word.emoji)
     .slice(0, 3 - near.length)
     .map((other) => ({ id: other.id, type: 'same_category' }));
   word.hardDistractors = [...near, ...sameCategory];

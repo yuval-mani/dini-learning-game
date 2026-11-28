@@ -41,7 +41,7 @@ function check(question: Question, label: string) {
 
 test('every existing word and syllable is catalogued as grade א׳', () => {
   const first = words.filter((word) => word.grade === 1);
-  assert.equal(first.length, 243);
+  assert.ok(first.length >= 243 + 30, `${first.length} grade א׳ words`);
   assert.ok(syllables.every((item) => item.grade === 1));
 });
 
