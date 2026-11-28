@@ -51,6 +51,7 @@
     {"id": "yareach", "emoji": "🌙", "name": "יָרֵחַ", "hint": "סִבּוּב בַּחֲלָל בְּכִתָּה ד׳", "art": "yareach", "world": "math", "grade": 4, "minStars": 6, "set": "sky"},
     {"id": "keshet", "emoji": "🌈", "name": "קֶשֶׁת", "hint": "מְשַׂחֲקִים 45 יָמִים", "art": "keshet", "needDays": 45, "set": "sky"},
     {"id": "anan", "emoji": "☁️", "name": "עָנָן", "hint": "מְשַׂחֲקִים 60 יָמִים", "art": "anan", "needDays": 60, "set": "sky"},
+    {"id": "clock_shaon", "emoji": "⏰", "name": "שָׁעוֹן", "hint": "סִבּוּב בְּמִגְדַּל הַשָּׁעוֹן", "art": "shaon", "world": "clock", "minStars": 8, "set": "adventure"},
     {"id": "balon", "emoji": "🎈", "name": "בָּלוֹן", "hint": "1200 כּוֹכָבִים", "art": "balon", "needStars": 1200, "set": "sky"}
   ]
 }
