@@ -1,4 +1,4 @@
-const CACHE = 'dini-v1';
+const CACHE = 'dini-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(['/', '/index.html', '/manifest.webmanifest'])));
@@ -17,6 +17,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Vercel's own paths (analytics, speed insights) always go to the network, never the cache.
+  if (url.pathname.startsWith('/_vercel/')) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).catch(() => caches.match('/index.html')));
     return;

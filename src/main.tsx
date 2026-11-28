@@ -1,4 +1,5 @@
 import { StrictMode } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/heebo/hebrew-400.css';
 import '@fontsource/heebo/hebrew-700.css';
@@ -12,6 +13,8 @@ import './styles.css';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    {/* Vercel Web Analytics: counts visitors once Analytics is enabled for the project in Vercel. No cookies. */}
+    <Analytics />
   </StrictMode>,
 );
 
