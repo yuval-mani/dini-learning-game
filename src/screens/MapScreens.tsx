@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Dini, HeadIcon, Wings } from '../components/Dini.tsx';
-import { GoalMoment, NavIcon, ScreenDressing, StarMark, StickerFace } from '../components/Sport.tsx';
+import { GoalMoment, NavIcon, ScreenDressing, SlotImage, StarMark, StickerFace } from '../components/Sport.tsx';
 import { stickerSets, stickers } from '../content/bank.ts';
 import { RULES } from '../engine/adaptive.ts';
 import { GRADE_LETTER, GRADE_NAME, WORLD_GRADES, type Grade } from '../engine/grades.ts';
@@ -8,10 +8,11 @@ import { nextStarSticker, roundScore, starsUntilNextWing, wingStage } from '../e
 import type { WorldId } from '../engine/types.ts';
 import { cleanName, resetProgress, setWorldLevel, type SaveData } from '../storage/save.ts';
 
-const WORLDS: { id: WorldId; title: string; blurb: string; icon: string }[] = [
+const WORLDS: { id: WorldId; title: string; blurb: string; icon: string; emoji?: string }[] = [
   { id: 'words', title: 'אִי הַמִּלִּים', blurb: 'קוֹרְאִים מִלָּה וּבוֹחֲרִים תְּמוּנָה', icon: 'world_words' },
   { id: 'syllables', title: 'הַר הַהֲבָרוֹת', blurb: 'שׁוֹמְעִים וּמַתְאִימִים נִיקּוּד', icon: 'world_syllables' },
   { id: 'math', title: 'חֲלַל הַמִּסְפָּרִים', blurb: 'מוֹנִים, חִבּוּר וְחִסּוּר', icon: 'world_numbers' },
+  { id: 'clock', title: 'מִגְדַּל הַשָּׁעוֹן', blurb: 'קוֹרְאִים שָׁעוֹן', icon: 'world_clock', emoji: '🕒' },
 ];
 
 const WING_COPY = {
@@ -68,7 +69,7 @@ export function MapScreen({
               if (WORLD_GRADES[world.id].length > 1) setPicking(world.id);
               else onPlay(world.id, save.grades[world.id]);
             }}>
-              <span className="world-mark"><img className="world-art" src={`/assets/icons/${world.icon}.png`} alt="" /></span>
+              <span className="world-mark"><SlotImage className="world-art" srcs={[`/assets/icons/${world.icon}.png`]} emoji={world.emoji ?? '⭐'} /></span>
               <span>
                 <strong className="vowels">{world.title}</strong>
                 <small>{world.blurb}</small>
@@ -330,7 +331,7 @@ export function SettingsScreen({
           {save.settings.showLevels ? 'כֵּן' : 'לֹא'}
         </button>
       </div>
-      {(['words', 'syllables', 'math'] as WorldId[]).map((world) => {
+      {WORLDS.map((item) => item.id).map((world) => {
         const state = save.worlds[world];
         const title = WORLDS.find((item) => item.id === world)?.title;
         const accuracy = state.totalAnswered ? Math.round((100 * state.totalCorrect) / state.totalAnswered) : null;

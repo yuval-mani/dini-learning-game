@@ -30,6 +30,7 @@ export const WORLD_GRADES: Record<WorldId, readonly Grade[]> = {
   words: [1, 2, 3],
   syllables: [1, 2],
   math: [1, 2, 3, 4],
+  clock: [1, 2],
 };
 
 export function isGrade(value: unknown): value is Grade {

@@ -1,6 +1,7 @@
 import { hasWordArt, wordsConflict } from '../content/pictures.ts';
 import { generateMathQuestion, rebuildMath, type MathQuestion } from '../engine/math.ts';
 import { generateGradeMath, rebuildGradeMath } from '../engine/mathGrades.ts';
+import { generateClock, rebuildClock, type ClockQuestion } from '../engine/clock.ts';
 import { pickWeighted } from '../engine/select.ts';
 import type { Plan } from '../engine/select.ts';
 import type { QuestionKind, WorldId } from '../engine/types.ts';
@@ -58,6 +59,7 @@ export type Choice = {
 export type Stimulus =
   | { type: 'word'; text: string; imageId?: string; emoji?: string; plain?: boolean }
   | { type: 'picture'; imageId?: string; emoji?: string }
+  | { type: 'clock'; hour: number; minute: number }
   | { type: 'syllable'; text: string; hidden: boolean }
   | { type: 'count'; emoji: string; count: number; icon?: string }
   | { type: 'expression'; text: string }
@@ -520,6 +522,10 @@ function rebuild(itemId: string, ctx: BuildCtx): Question | null {
     if (syllable.level === 5) return homoQuestion(syllable, ctx) ?? hearQuestion(syllable, ctx, 'hard');
     return hearQuestion(syllable, ctx, syllable.level >= 2 ? 'hard' : 'easy');
   }
+  if (itemId.startsWith('ck:')) {
+    const clock = rebuildClock(itemId, ctx.rng);
+    return clock ? wrapClock(clock) : null;
+  }
   if (itemId.startsWith('mg:')) {
     const math = rebuildGradeMath(itemId, ctx.rng);
     return math ? wrapMath(math) : null;
@@ -529,6 +535,21 @@ function rebuild(itemId: string, ctx: BuildCtx): Question | null {
     return math ? wrapMath(math) : null;
   }
   return null;
+}
+
+function wrapClock(clock: ClockQuestion): Question {
+  return {
+    id: `${clock.itemId}:${clock.choices.map((choice) => choice.id).join('~')}`,
+    world: 'clock',
+    level: clock.level,
+    itemId: clock.itemId,
+    prompt: clock.prompt,
+    speak: [{ text: clock.say }],
+    stimulus: { type: 'clock', hour: clock.hour, minute: clock.minute },
+    choices: clock.choices,
+    correctId: clock.correctId,
+    choiceMode: 'number',
+  };
 }
 
 function kindFor(plan: Plan): QuestionKind {
@@ -546,7 +567,8 @@ export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Questi
   let question: Question | null = null;
   if (plan.phase === 'mix' && plan.itemId) question = rebuild(plan.itemId, own);
   if (!question) {
-    if (world === 'math') {
+    if (world === 'clock') question = wrapClock(generateClock(grade, level, ctx.rng));
+    else if (world === 'math') {
       // Grade א׳ mixes the classic questions with the newer kinds from mathGrades.ts.
       const newer = grade >= 2 || ctx.rng() < 0.35;
       question = wrapMath(newer ? generateGradeMath(grade, level, ctx.rng) : generateMathQuestion(level, ctx.rng));

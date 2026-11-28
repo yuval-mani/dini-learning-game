@@ -1,6 +1,7 @@
 import type { Choice, Question } from '../game/build.ts';
 import { CountToken } from './Sport.tsx';
 import { WordArt } from './WordArt.tsx';
+import { ClockFace } from './ClockFace.tsx';
 
 export function SpeakerIcon() {
   return <img className="speaker-icon" src="/assets/icons/speaker.png" alt="" />;
@@ -56,6 +57,13 @@ function Stimulus({ question }: { question: Question }) {
         {stimulus.imageId ? <WordArt id={stimulus.imageId} alt="" /> : null}
         {!stimulus.imageId && stimulus.emoji ? <span className="word-emoji" aria-hidden="true">{stimulus.emoji}</span> : null}
         <p className={stimulus.plain ? 'stimulus-word plain-word' : 'vowels stimulus-word'}>{stimulus.text}</p>
+      </div>
+    );
+  }
+  if (stimulus.type === 'clock') {
+    return (
+      <div className="stimulus paper clock-stimulus">
+        <ClockFace hour={stimulus.hour} minute={stimulus.minute} />
       </div>
     );
   }
