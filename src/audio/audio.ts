@@ -27,9 +27,40 @@ export function stopAudio(): void {
 
 export type SpeechLang = 'he' | 'en';
 
+/**
+ * Pick the most natural voice the device has, preferring a woman's voice.
+ * Devices differ: an iPad has Carmit (Hebrew) and Samantha/Ava (English), and better
+ * "Enhanced" or "Premium" versions once downloaded in Settings; Edge on Windows has the
+ * natural online voices (Hila, Aria, Jenny); Chrome has the Google voices.
+ */
+const NATURAL = /natural|neural|enhanced|premium|online|siri/i;
+const WOMEN = /carmit|hila|google|samantha|ava|allison|susan|zoe|aria|jenny|michelle|karen|moira|tessa|serena|victoria|nicky|female/i;
+const MEN = /asaf|avri|alex|daniel|fred|tom|guy|davis|aaron|arthur|oliver|male/i;
+
+export function voiceScore(voice: Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService'>, lang: SpeechLang): number {
+  const code = voice.lang.toLowerCase().replace('_', '-');
+  if (!code.startsWith(lang === 'he' ? 'he' : 'en') && !(lang === 'he' && code.startsWith('iw'))) return -Infinity;
+  let score = 0;
+  if (NATURAL.test(voice.name)) score += 10;
+  if (WOMEN.test(voice.name)) score += 5;
+  if (MEN.test(voice.name)) score -= 5;
+  if (lang === 'en' && code === 'en-us') score += 2;
+  if (voice.localService) score += 1;
+  return score;
+}
+
 function voiceFor(lang: SpeechLang): SpeechSynthesisVoice | undefined {
   if (!('speechSynthesis' in window)) return undefined;
-  return window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(lang));
+  let best: SpeechSynthesisVoice | undefined;
+  let bestScore = -Infinity;
+  for (const voice of window.speechSynthesis.getVoices()) {
+    const score = voiceScore(voice, lang);
+    if (score > bestScore) {
+      best = voice;
+      bestScore = score;
+    }
+  }
+  return best;
 }
 
 function hebrewVoice(): SpeechSynthesisVoice | undefined {
@@ -45,6 +76,7 @@ function speak(text: string, rate: number, mine: number, lang: SpeechLang = 'he'
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang === 'en' ? 'en-US' : 'he-IL';
     utter.rate = rate;
+    utter.pitch = 1.08;
     const voice = voiceFor(lang);
     if (voice) utter.voice = voice;
     utter.onend = () => resolve();

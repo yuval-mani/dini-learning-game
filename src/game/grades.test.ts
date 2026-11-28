@@ -208,3 +208,28 @@ test('the activity summary counts stars per world, rounds, days and accuracy acr
   assert.equal(summary.daysPlayed, 1);
   assert.equal(summary.recent[0]?.world, 'math');
 });
+
+test('a wrong plural never sounds the same as the right one (צִפּוֹרִים is just צִפֳּרִים spelled out)', () => {
+  // A rough reading aloud: letters as sounds, vowels by how they sound, quiet letters dropped.
+  const say = (text: string) =>
+    text
+      // Put a dagesh right after its letter, whatever order the marks were typed in.
+      .replace(/([\u05D0-\u05EA])([\u05B0-\u05BB\u05C1\u05C2]+)\u05BC/g, '$1\u05BC$2')
+      .replace(/וּ/g, 'u')
+      .replace(/וֹ/g, 'o')
+      .replace(/[\u05B8\u05B7\u05B2]/g, 'a')
+      .replace(/[\u05B6\u05B5\u05B1]/g, 'e')
+      .replace(/\u05B4י?/g, 'i')
+      .replace(/[\u05B9\u05B3]/g, 'o')
+      .replace(/\u05BB/g, 'u')
+      .replace(/בּ/g, 'b').replace(/ב/g, 'v')
+      .replace(/כּ/g, 'k').replace(/[כך]/g, 'x').replace(/ח/g, 'x')
+      .replace(/פּ/g, 'p').replace(/[פף]/g, 'f')
+      .replace(/[\u0591-\u05C7]/g, '')
+      .replace(/[םן]/g, (ch) => (ch === 'ם' ? 'מ' : 'נ'))
+      .replace(/[אעה]$/g, '');
+  for (const item of plurals) {
+    for (const wrong of item.wrong) assert.notEqual(say(wrong), say(item.many), `${item.one}: ${wrong} sounds like ${item.many}`);
+  }
+  assert.equal(say('צִפּוֹרִים'), say('צִפֳּרִים'), 'the check itself hears these two as one word');
+});
