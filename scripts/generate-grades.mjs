@@ -145,6 +145,10 @@ const requests = everyone
     prompt: prompt(word),
     file: `public/assets/words/${word.id}.png`,
   }));
+// The two newer worlds also need a map icon, in the style of public/assets/icons/world_*.png.
+for (const [id, draw] of [['world_clock', 'a round wall clock tower icon for the clock world'], ['world_english', 'an open book with the letters A B C for the English world']]) {
+  requests.push({ id, word: '', full: '', grade: 0, category: 'icon', draw, prompt: `${draw}. ${style}`, file: `public/assets/icons/${id}.png` });
+}
 write('src/content/art-requests.json', { style, count: requests.length, requests });
 
 mkdirSync(here('docs'), { recursive: true });

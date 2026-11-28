@@ -183,7 +183,8 @@ function canShowWith(candidate: Word, target: Word, chosen: readonly Word[]): bo
 export function wordQuestion(word: Word, ctx: BuildCtx): Question {
   const pictured = ctx.words.filter((item) => hasWordArt(item.id));
   const target = hasWordArt(word.id) ? word : pictured[Math.floor(ctx.rng() * pictured.length)]!;
-  const choiceCount = target.level <= 2 ? 3 : 4;
+  // Always four pictures: one right, three that cannot be mistaken for it.
+  const choiceCount = 4;
   const hardBudget = target.level === 1 ? 0 : target.level === 2 ? (ctx.rng() < 0.5 ? 1 : 0) : target.level === 3 ? 1 : target.level === 4 ? 2 : 3;
   const ranked = [...(target.hardDistractors ?? target.distractors.map((id) => ({ id, type: 'same_category' })))];
   if (target.level >= 6) ranked.sort((a, b) => Number(b.type === 'one_letter_diff') - Number(a.type === 'one_letter_diff'));
@@ -193,7 +194,8 @@ export function wordQuestion(word: Word, ctx: BuildCtx): Question {
     const found = pictured.find((candidate) => candidate.id === item.id);
     if (found && canShowWith(found, target, chosen)) chosen.push(found);
   }
-  const easy = pictured.filter((candidate) => candidate.category !== target.category && canShowWith(candidate, target, chosen));
+  // Fillers stay easy: not the same category and not one of the hard look-alikes (the budget above decides those).
+  const easy = pictured.filter((candidate) => candidate.category !== target.category && !target.distractors.includes(candidate.id) && canShowWith(candidate, target, chosen));
   const filler = easy.length ? easy : pictured.filter((candidate) => canShowWith(candidate, target, chosen));
   for (const extra of shuffle(ctx.rng, filler)) {
     if (chosen.length >= choiceCount - 1) break;
