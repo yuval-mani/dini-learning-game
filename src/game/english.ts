@@ -75,7 +75,7 @@ const PROMPTS: Record<Kind, string> = {
 export function englishQuestion(kind: Kind, target: EnglishWord, grade: number, ctx: BuildCtx): Question {
   const pictures = kind === 'r' || kind === 'l';
   const wrong = others(target, grade, ctx, !pictures);
-  const choices = shuffle(ctx.rng, [target, ...wrong.slice(0, grade >= 2 || !pictures ? 3 : 2)]).map(pictures ? pictureChoice : wordChoice);
+  const choices = shuffle(ctx.rng, [target, ...wrong.slice(0, 3)]).map(pictures ? pictureChoice : wordChoice);
   const itemId = `en${kind}:${grade}:${target.id}`;
   const prompt = PROMPTS[kind];
   const he = hebrew(target, ctx);

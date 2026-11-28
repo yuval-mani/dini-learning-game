@@ -4,7 +4,7 @@
 
 סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
 
-סך הכול: 161
+סך הכול: 163
 
 | id | מילה | כיתה | מה לצייר | קובץ |
 | --- | --- | --- | --- | --- |
@@ -143,7 +143,7 @@
 | tavas | טַוָּס | 3 | a peacock with an open tail | `public/assets/words/tavas.png` |
 | tsartsar | צְרָצַר | 3 | a cricket | `public/assets/words/tsartsar.png` |
 | boesh | בּוֹאֵשׁ | 3 | a skunk | `public/assets/words/boesh.png` |
-| afuna | אֲפוּנָה | 3 | a pea pod | `public/assets/words/afuna.png` |
+| batata | בָּטָטָה | 3 | a sweet potato | `public/assets/words/batata.png` |
 | popkorn | פּוֹפְּקוֹרְן | 3 | a box of popcorn | `public/assets/words/popkorn.png` |
 | manul | מַנְעוּל | 3 | a padlock | `public/assets/words/manul.png` |
 | ogen | עוֹגֶן | 3 | an anchor | `public/assets/words/ogen.png` |
@@ -169,3 +169,5 @@
 | chanukiya | חֲנֻכִּיָּה | 3 | a Hanukkah menorah | `public/assets/words/chanukiya.png` |
 | karusela | קָרוּסֶלָה | 3 | a carousel horse | `public/assets/words/karusela.png` |
 | kaduregel | כַּדּוּרֶגֶל | 3 | a soccer ball | `public/assets/words/kaduregel.png` |
+| world_clock |  | 0 | a round wall clock tower icon for the clock world | `public/assets/icons/world_clock.png` |
+| world_english |  | 0 | an open book with the letters A B C for the English world | `public/assets/icons/world_english.png` |

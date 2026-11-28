@@ -106,7 +106,7 @@ export const GRADE3_WORDS = [
   ['tavas', 'טַ|וָּס', 'טווס', '🦚', 'animals', 'a peacock with an open tail', 2],
   ['tsartsar', 'צְרָ|צַר', 'צרצר', '🦗', 'animals', 'a cricket', 2],
   ['boesh', 'בּוֹ|אֵשׁ', 'בואש', '🦨', 'animals', 'a skunk', 2],
-  ['afuna', 'אֲ|פוּ|נָה', 'אפונה', '🫛', 'food', 'a pea pod', 2],
+  ['batata', 'בָּ|טָ|טָה', 'בטטה', '🍠', 'food', 'a sweet potato', 2],
   ['popkorn', 'פּוֹפְּ|קוֹרְן', 'פופקורן', '🍿', 'food', 'a box of popcorn', 2],
   ['manul', 'מַנְ|עוּל', 'מנעול', '🔒', 'objects', 'a padlock', 2],
   ['ogen', 'עוֹ|גֶן', 'עוגן', '⚓', 'objects', 'an anchor', 2],

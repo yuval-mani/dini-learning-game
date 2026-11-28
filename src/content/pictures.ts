@@ -37,6 +37,25 @@ export const CONFUSABLE_PAIRS: readonly (readonly [string, string])[] = [
   ['mechonit', 'masait'],
   ['safam', 'zakan'],
   ['shual', 'kelev'],
+  // Found when checking every picture by eye: these look alike, or one picture fits both words.
+  ['aba', 'saba'],
+  ['achbar', 'arnav'],
+  ['afarsek', 'tapuach'],
+  ['par', 'para'],
+  ['sus', 'chamor'],
+  ['kos', 'mayim'],
+  ['kos', 'chalav'],
+  ['mayim', 'chalav'],
+  ['keter', 'melech'],
+  ['keter', 'malka'],
+  ['letaa', 'tanin'],
+  ['oniya', 'sira'],
+  ['tik', 'tarmil'],
+  ['yad', 'kfafa'],
+  ['dolfin', 'karish'],
+  ['dolfin', 'livyatan'],
+  ['karish', 'livyatan'],
+  ['tsalachat', 'shemesh'],
 ];
 
 export const WORD_ART_IDS = wordArtIds as readonly string[];

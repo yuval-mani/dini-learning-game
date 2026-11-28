@@ -340,7 +340,7 @@ export function letterPictureQuestion(target: Word, ctx: BuildCtx, level: number
   const pool = shuffle(ctx.rng, ctx.words.filter((word) => hasWordArt(word.id) && word.id !== target.id));
   const chosen: Word[] = [];
   for (const word of pool) {
-    if (chosen.length >= 2) break;
+    if (chosen.length >= 3) break;
     const start = firstLetter(word);
     if (soundsAlike(start, letter) || chosen.some((item) => soundsAlike(firstLetter(item), start))) continue;
     if (wordsConflict(word.id, target.id) || chosen.some((item) => wordsConflict(item.id, word.id))) continue;

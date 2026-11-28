@@ -3861,26 +3861,24 @@
     ]
   },
   {
-    "id": "afuna",
-    "word": "אֲפוּנָה",
-    "plain": "אפונה",
-    "full": "אפונה",
+    "id": "batata",
+    "word": "בָּטָטָה",
+    "plain": "בטטה",
+    "full": "בטטה",
     "syllables": [
-      "אֲ",
-      "פוּ",
-      "נָה"
+      "בָּ",
+      "טָ",
+      "טָה"
     ],
     "syllableCount": 3,
-    "emoji": "🫛",
+    "emoji": "🍠",
     "category": "food",
     "level": 2,
     "grade": 3,
     "difficulty": 0.2,
-    "art": "a pea pod",
+    "art": "a sweet potato",
     "vowelsUsed": [
-      "chatafPatach",
-      "kamatz",
-      "shuruk"
+      "kamatz"
     ],
     "distractors": [
       "kokos",

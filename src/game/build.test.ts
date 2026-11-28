@@ -19,10 +19,10 @@ function readQuestion(level: number, seed: number) {
   throw new Error('no read question');
 }
 
-test('a level 1 word uses three pictures and no hard distractors', () => {
-  const question = buildFromPlan('words', { phase: 'placement', level: 1 }, ctx(4));
+test('a level 1 word uses four pictures and no hard distractors', () => {
+  const question = readQuestion(1, 4);
   assert.equal(question.choiceMode, 'image');
-  assert.equal(question.choices.length, 3);
+  assert.equal(question.choices.length, 4);
   assert.ok(question.choices.some((choice) => choice.id === question.correctId));
   const word = words.find((item) => item.id === question.correctId);
   assert.ok(word);
