@@ -401,6 +401,8 @@ img { max-width: 100%; }
   box-shadow: var(--shadow);
   z-index: 5;
 }
+/* Screens with the paper background lift their children with position: relative; the sheet must stay pinned to the screen. */
+.dressed > .sheet { position: fixed; z-index: 10; }
 .grade-sheet { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .grade-sheet p { margin: 0; font-size: 1.3rem; }
 .grade-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -734,4 +736,6 @@ img { max-width: 100%; }
   .choice { height: auto; min-height: 76px; }
   .count-token { width: 52px; height: 52px; }
   .slots { font-size: 1.9rem; }
+  .grade-keys { gap: 10px; }
+  .grade-keys .key { min-width: 64px; min-height: 72px; font-size: 1.8rem; }
 }
