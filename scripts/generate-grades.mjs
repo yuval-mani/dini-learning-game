@@ -126,7 +126,12 @@ write('src/content/pairs.json', { opposites, plurals });
 // 4. Picture requests for the image agent: every word without a finished picture.
 const art = new Set(read('src/content/word-art.json'));
 const illustrations = read('src/content/illustrations.json');
-const style = 'Same style as public/assets/words: one object, centered, soft flat colors, thick friendly outline, transparent background, 1024x1024 PNG, no text.';
+const style =
+  "Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, " +
+  'gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) ' +
+  'where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. ' +
+  'Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.';
+const prompt = (word) => `${word.art}. ${style}`;
 const requests = everyone
   .filter((word) => !art.has(word.id))
   .map((word) => ({
@@ -136,6 +141,7 @@ const requests = everyone
     grade: word.grade,
     category: word.category,
     draw: word.art,
+    prompt: prompt(word),
     file: `public/assets/words/${word.id}.png`,
   }));
 write('src/content/art-requests.json', { style, count: requests.length, requests });
