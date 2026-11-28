@@ -4,7 +4,7 @@
 
 סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
 
-סך הכול: 216
+סך הכול: 215
 
 | id | מילה | כיתה | מה לצייר | קובץ |
 | --- | --- | --- | --- | --- |
@@ -173,7 +173,6 @@
 | zikukim | זִקּוּקִים | 2 | fireworks in the night sky | `public/assets/words/zikukim.png` |
 | lavyan | לַוְיָן | 2 | a satellite | `public/assets/words/lavyan.png` |
 | chema | חֶמְאָה | 2 | a block of butter | `public/assets/words/chema.png` |
-| tut-sade | תּוּת שָׂדֶה | 2 | a strawberry | `public/assets/words/tut-sade.png` |
 | klementina | קְלֶמֶנְטִינָה | 2 | a clementine | `public/assets/words/klementina.png` |
 | panda | פַּנְדָּה | 3 | a panda | `public/assets/words/panda.png` |
 | nesher | נֶשֶׁר | 3 | an eagle | `public/assets/words/nesher.png` |

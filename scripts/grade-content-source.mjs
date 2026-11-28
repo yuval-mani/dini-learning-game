@@ -140,7 +140,6 @@ export const GRADE2_WORDS = [
   ['zikukim', 'זִ|קּוּ|קִים', 'זיקוקים', '🎆', 'nature', 'fireworks in the night sky', 3],
   ['lavyan', 'לַוְ|יָן', 'לוויין', '🛰️', 'vehicles', 'a satellite', 3],
   ['chema', 'חֶמְ|אָה', 'חמאה', '🧈', 'food', 'a block of butter', 3],
-  ['tut-sade', 'תּוּת |שָׂ|דֶה', 'תות שדה', '🍓', 'food', 'a strawberry', 3],
   ['klementina', 'קְלֶ|מֶנְ|טִי|נָה', 'קלמנטינה', '🍊', 'food', 'a clementine', 4],
 ];
 
