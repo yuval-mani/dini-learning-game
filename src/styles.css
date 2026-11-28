@@ -510,8 +510,21 @@ img { max-width: 100%; }
   .goal-art { width: 180px; }
   .new-stickers { gap: 6px; }
   .worlds { grid-template-columns: repeat(3, 1fr); }
-  .play-main { display: grid; grid-template-columns: 280px 1fr; align-items: center; }
-  .choices { align-content: center; }
+  /* Dini and the speaker share a narrow side column; the question gets the rest of the screen. */
+  .play-main {
+    display: grid;
+    grid-template-columns: minmax(180px, 22%) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "dini question" "speaker question";
+    column-gap: 24px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .play-main > .dini-col { grid-area: dini; align-self: end; }
+  .play-main > .prompt-row { grid-area: speaker; align-self: start; }
+  .play-main > .question { grid-area: question; min-height: 0; }
+  .play-main .choices { align-content: stretch; grid-auto-rows: minmax(96px, 1fr); }
   .start-screen { flex-direction: row; flex-wrap: wrap; }
   .dini-col .dini-slot { --dini-size: 220px; }
 }
