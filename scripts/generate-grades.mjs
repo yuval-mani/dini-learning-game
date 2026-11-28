@@ -121,7 +121,7 @@ const plurals = PLURALS.map(([one, oneFull, many, manyFull, wrong, wrongFull, gr
   grade,
   level,
 }));
-const sentences = SENTENCES.map(([text, answer, wrong, level], index) => ({ id: `sn${index}`, text, answer, wrong, grade: 2, level }));
+const sentences = SENTENCES.map(([text, answer, wrong, level, grade = 2], index) => ({ id: `sn${index}`, text, answer, wrong, grade, level }));
 write('src/content/pairs.json', { opposites, plurals, sentences });
 
 // 4. Picture requests for the image agent: every word without a finished picture.

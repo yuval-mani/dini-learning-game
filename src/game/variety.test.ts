@@ -20,7 +20,7 @@ const kinds = (questions: Question[]) => new Set(questions.map((question) => que
 
 test('grade א׳ words mix reading, letters and picture-to-word', () => {
   const seen = kinds(sample('words', 1));
-  for (const kind of ['w', 'fl', 'lp', 'wp']) assert.ok(seen.has(kind), kind);
+  for (const kind of ['w', 'fl', 'lp', 'wp', 'sn']) assert.ok(seen.has(kind), kind);
 });
 
 test('grade א׳ syllables now ask for the last syllable too', () => {
@@ -55,5 +55,6 @@ test('every sentence has one blank and a single right answer', () => {
     assert.equal(new Set([item.answer, ...item.wrong]).size, 3, item.text);
     assert.ok(item.level >= 1 && item.level <= 6);
   }
-  assert.ok(sentences.length >= 30);
+  assert.ok(sentences.length >= 56);
+  assert.ok(sentences.filter((item) => item.grade === 1).length >= 8);
 });

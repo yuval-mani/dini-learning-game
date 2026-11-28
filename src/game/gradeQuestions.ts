@@ -378,13 +378,17 @@ export function gradeOneWordActivity(level: number, ctx: BuildCtx): Question {
   const letter = () => retag(firstLetterQuestion(pickFrom(nearby(pictured.filter(startsClean), Math.min(level, 3)), ctx, ['fl:']), ctx), level);
   const letterPic = () => letterPictureQuestion(pickFrom(nearby(pictured.filter(startsClean), Math.min(level, 3)), ctx, ['lp:']), ctx, level);
   const pic = () => retag(pictureWordQuestion(pickFrom(nearby(pictured.filter(single), level), ctx, ['wp:1:']), 1, ctx), level);
+  const sen = () => {
+    const pool = sentences.filter((item) => item.grade === 1);
+    return retag(sentenceQuestion(pool[Math.floor(ctx.rng() * pool.length)]!, ctx), level);
+  };
   const menu: Record<number, (() => Question)[]> = {
     1: [read, read, letterPic],
     2: [read, letter, letterPic],
     3: [read, letter, pic],
-    4: [read, read, pic, letter],
-    5: [read, pic],
-    6: [read, pic],
+    4: [read, read, pic, letter, sen],
+    5: [read, pic, sen],
+    6: [read, pic, sen],
   };
   const options = menu[level] ?? menu[1]!;
   return options[Math.floor(ctx.rng() * options.length)]!();
