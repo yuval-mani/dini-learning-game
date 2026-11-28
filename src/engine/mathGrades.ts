@@ -21,7 +21,15 @@ export type GradeMathKind =
   | 'round100'
   | 'order'
   | 'frac'
-  | 'story';
+  | 'story'
+  | 'after'
+  | 'before'
+  | 'between'
+  | 'add3'
+  | 'compose'
+  | 'missSub'
+  | 'max3'
+  | 'hundreds';
 
 type Spec = { kind: GradeMathKind; params: number[] };
 
@@ -170,6 +178,38 @@ const STORIES: { op: 'add' | 'sub' | 'mul' | 'div' | 'mulsub'; text: (a: number,
   { op: 'mulsub', text: (a, b, c) => `דִּינִי קָנָה ${n(a)} חֲבִילוֹת, וּבְכָל חֲבִילָה ${n(b)} עוּגִיּוֹת. הוּא אָכַל ${n(c)}. כַּמָּה עוּגִיּוֹת נִשְׁאֲרוּ?` },
   { op: 'add', text: (a, b) => `בַּבֹּקֶר עָלוּ לָאוֹטוֹבּוּס ${n(a)} אֲנָשִׁים, וּבַצָּהֳרַיִם עָלוּ עוֹד ${n(b)}. כַּמָּה אֲנָשִׁים עָלוּ בְּסַךְ הַכֹּל?` },
   { op: 'sub', text: (a, b) => `בַּמִּשְׂחָק הָיוּ ${n(a)} נְקֻדּוֹת. דִּינִי הִפְסִיד ${n(b)}. כַּמָּה נְקֻדּוֹת נִשְׁאֲרוּ לוֹ?` },
+  // Append only: a story's place in this list is part of its item id.
+  { op: 'add', text: (a, b) => `בַּגַּן יֵשׁ ${n(a)} פְּרָחִים. דִּינִי שָׁתַל עוֹד ${n(b)}. כַּמָּה פְּרָחִים יֵשׁ בַּגַּן?` },
+  { op: 'add', text: (a, b) => `עַל הָעֵץ יָשְׁבוּ ${n(a)} צִפֳּרִים. בָּאוּ עוֹד ${n(b)}. כַּמָּה צִפֳּרִים יֵשׁ עַל הָעֵץ?` },
+  { op: 'add', text: (a, b) => `לְדִינִי יֵשׁ ${n(a)} בָּלוֹנִים אֲדֻמִּים, וְעוֹד ${n(b)} בָּלוֹנִים כְּחֻלִּים. כַּמָּה בָּלוֹנִים יֵשׁ לוֹ בְּסַךְ הַכֹּל?` },
+  { op: 'add', text: (a, b) => `בַּכִּתָּה יֵשׁ ${n(a)} בָּנִים וְעוֹד ${n(b)} בָּנוֹת. כַּמָּה יְלָדִים יֵשׁ בַּכִּתָּה?` },
+  { op: 'sub', text: (a, b) => `בַּצַּלַּחַת הָיוּ ${n(a)} עוּגִיּוֹת. דִּינִי אָכַל ${n(b)}. כַּמָּה עוּגִיּוֹת נִשְׁאֲרוּ?` },
+  { op: 'sub', text: (a, b) => `בַּבְּרֵכָה שָׂחוּ ${n(a)} בַּרְוָזִים. ${n(b)} יָצְאוּ מֵהַמַּיִם. כַּמָּה בַּרְוָזִים נִשְׁאֲרוּ בַּבְּרֵכָה?` },
+  { op: 'sub', text: (a, b) => `עַל הַמַּדָּף הָיוּ ${n(a)} סְפָרִים. דִּינִי לָקַח ${n(b)}. כַּמָּה סְפָרִים נִשְׁאֲרוּ עַל הַמַּדָּף?` },
+  { op: 'sub', text: (a, b) => `בָּאוֹטוֹבּוּס הָיוּ ${n(a)} נוֹסְעִים. בַּתַּחֲנָה יָרְדוּ ${n(b)}. כַּמָּה נוֹסְעִים נִשְׁאֲרוּ?` },
+  { op: 'mul', text: (a, b) => `בְּכָל שׁוּרָה יֵשׁ ${n(a)} כִּסְאוֹת. יֵשׁ ${n(b)} שׁוּרוֹת. כַּמָּה כִּסְאוֹת יֵשׁ?` },
+  { op: 'mul', text: (a, b) => `כָּל עוּגָה עוֹלָה ${n(a)} שְׁקָלִים. דִּינִי קָנָה ${n(b)} עוּגוֹת. כַּמָּה שְׁקָלִים שִׁלֵּם?` },
+  { op: 'div', text: (a, b) => `${n(a)} יְלָדִים מִתְחַלְּקִים לִקְבוּצוֹת שֶׁל ${n(b)}. כַּמָּה קְבוּצוֹת יֵשׁ?` },
+  { op: 'add', text: (a, b) => `בַּקֻּפְסָה יֵשׁ ${n(a)} עֶפְרוֹנוֹת אֲדֻמִּים, וְעוֹד ${n(b)} עֶפְרוֹנוֹת כְּחֻלִּים. כַּמָּה עֶפְרוֹנוֹת יֵשׁ בַּקֻּפְסָה?` },
+  { op: 'add', text: (a, b) => `דִּינִי קָרָא ${n(a)} עַמּוּדִים בַּבֹּקֶר, וְעוֹד ${n(b)} עַמּוּדִים בָּעֶרֶב. כַּמָּה עַמּוּדִים קָרָא בְּסַךְ הַכֹּל?` },
+  { op: 'add', text: (a, b) => `בַּחַוָּה יֵשׁ ${n(a)} פָּרוֹת וְעוֹד ${n(b)} סוּסִים. כַּמָּה חַיּוֹת יֵשׁ בַּחַוָּה?` },
+  { op: 'add', text: (a, b) => `בַּקְּבוּצָה שֶׁל דִּינִי יֵשׁ ${n(a)} שַׂחְקָנִים. הִצְטָרְפוּ עוֹד ${n(b)}. כַּמָּה שַׂחְקָנִים יֵשׁ עַכְשָׁו?` },
+  { op: 'add', text: (a, b) => `בַּמִּשְׂחָק הָרִאשׁוֹן דִּינִי הִבְקִיעַ ${n(a)} שְׁעָרִים, וּבַשֵּׁנִי ${n(b)}. כַּמָּה שְׁעָרִים הִבְקִיעַ בְּסַךְ הַכֹּל?` },
+  { op: 'add', text: (a, b) => `בַּסַּל יֵשׁ ${n(a)} תַּפּוּחִים, וְעוֹד ${n(b)} אַגָּסִים. כַּמָּה פֵּרוֹת יֵשׁ בַּסַּל?` },
+  { op: 'add', text: (a, b) => `בַּחֲנָיָה עוֹמְדוֹת ${n(a)} מְכוֹנִיּוֹת. הִגִּיעוּ עוֹד ${n(b)}. כַּמָּה מְכוֹנִיּוֹת יֵשׁ בַּחֲנָיָה?` },
+  { op: 'add', text: (a, b) => `לְדִינִי יֵשׁ ${n(a)} שְׁקָלִים. סַבְתָּא נָתְנָה לוֹ עוֹד ${n(b)}. כַּמָּה שְׁקָלִים יֵשׁ לוֹ עַכְשָׁו?` },
+  { op: 'sub', text: (a, b) => `עַל הָעֵץ הָיוּ ${n(a)} תַּפּוּחִים. ${n(b)} נָפְלוּ. כַּמָּה תַּפּוּחִים נִשְׁאֲרוּ עַל הָעֵץ?` },
+  { op: 'sub', text: (a, b) => `לְדִינִי הָיוּ ${n(a)} בָּלוֹנִים. ${n(b)} עָפוּ. כַּמָּה בָּלוֹנִים נִשְׁאֲרוּ?` },
+  { op: 'sub', text: (a, b) => `בַּכִּתָּה יֵשׁ ${n(a)} יְלָדִים. ${n(b)} יְלָדִים יָצְאוּ לַהַפְסָקָה. כַּמָּה יְלָדִים נִשְׁאֲרוּ בַּכִּתָּה?` },
+  { op: 'sub', text: (a, b) => `לְדִינִי הָיוּ ${n(a)} שְׁקָלִים. הוּא שִׁלֵּם ${n(b)} שְׁקָלִים עַל גְּלִידָה. כַּמָּה שְׁקָלִים נִשְׁאֲרוּ לוֹ?` },
+  { op: 'sub', text: (a, b) => `בַּסֵּפֶר יֵשׁ ${n(a)} עַמּוּדִים. דִּינִי כְּבָר קָרָא ${n(b)}. כַּמָּה עַמּוּדִים נִשְׁאֲרוּ לוֹ לִקְרֹא?` },
+  { op: 'sub', text: (a, b) => `בַּגַּן הָיוּ ${n(a)} פַּרְפָּרִים. ${n(b)} עָפוּ מִשָּׁם. כַּמָּה פַּרְפָּרִים נִשְׁאֲרוּ בַּגַּן?` },
+  { op: 'mul', text: (a, b) => `בְּכָל שַׂקִּית יֵשׁ ${n(a)} סֻכָּרִיּוֹת. דִּינִי קָנָה ${n(b)} שַׂקִּיּוֹת. כַּמָּה סֻכָּרִיּוֹת יֵשׁ לוֹ?` },
+  { op: 'mul', text: (a, b) => `בְּכָל קְבוּצָה יֵשׁ ${n(a)} שַׂחְקָנִים. יֵשׁ ${n(b)} קְבוּצוֹת. כַּמָּה שַׂחְקָנִים יֵשׁ בְּסַךְ הַכֹּל?` },
+  { op: 'mul', text: (a, b) => `בְּכָל יוֹם דִּינִי קוֹרֵא ${n(a)} עַמּוּדִים. הוּא קָרָא כָּךְ ${n(b)} יָמִים. כַּמָּה עַמּוּדִים קָרָא?` },
+  { op: 'mul', text: (a, b) => `בְּכָל אַרְגָּז יֵשׁ ${n(a)} בַּקְבּוּקִים. יֵשׁ ${n(b)} אַרְגָּזִים. כַּמָּה בַּקְבּוּקִים יֵשׁ?` },
+  { op: 'div', text: (a, b) => `${n(a)} עוּגִיּוֹת מְסֻדָּרוֹת שָׁוֶה בְּשָׁוֶה עַל ${n(b)} צַלָּחוֹת. כַּמָּה עוּגִיּוֹת יֵשׁ בְּכָל צַלַּחַת?` },
+  { op: 'div', text: (a, b) => `דִּינִי חִלֵּק ${n(a)} מַדְבֵּקוֹת שָׁוֶה בְּשָׁוֶה בֵּין ${n(b)} חֲבֵרִים. כַּמָּה מַדְבֵּקוֹת קִבֵּל כָּל חָבֵר?` },
 ];
 
 function storyOf(rng: () => number, op: (typeof STORIES)[number]['op'], params: () => number[]): Spec {
@@ -188,14 +228,67 @@ function divSpec(divisor: number, quotient: number): Spec {
 
 type Maker = (rng: () => number) => Spec;
 
+const after = (rng: () => number, max: number): Spec => ({ kind: 'after', params: [integer(rng, 1, max - 1)] });
+const before = (rng: () => number, max: number): Spec => ({ kind: 'before', params: [integer(rng, 2, max)] });
+const between = (rng: () => number, max: number): Spec => ({ kind: 'between', params: [integer(rng, 1, max - 2)] });
+const double = (rng: () => number, max: number): Spec => { const a = integer(rng, 1, max); return add(a, a); };
+function add3(rng: () => number, each: number, total: number, least = 1): Spec {
+  for (let guard = 0; guard < 60; guard += 1) {
+    const a = integer(rng, least, each);
+    const b = integer(rng, least, each);
+    const c = integer(rng, least, each);
+    if (a + b + c <= total) return { kind: 'add3', params: [a, b, c] };
+  }
+  return { kind: 'add3', params: [1, 2, 3] };
+}
+// Numbers inside a Hebrew sentence start at 2: "1 יְחִידוֹת" or "1 פְּרָחִים" is not Hebrew.
+const compose = (rng: () => number): Spec => ({ kind: 'compose', params: [integer(rng, 2, 9), integer(rng, 2, 9)] });
+function missSub(rng: () => number, max: number): Spec {
+  const a = integer(rng, 12, max);
+  return { kind: 'missSub', params: [a, integer(rng, 2, Math.min(9, a - 1))] };
+}
+const half = (rng: () => number, max: number): Spec => ({ kind: 'frac', params: [0, 2 * integer(rng, 2, max / 2)] });
+function max3(rng: () => number, max: number): Spec {
+  // Three numbers with the same tens digit in half the cases, so the ones decide.
+  const base = integer(rng, 10, max - 10);
+  const spread = rng() < 0.5 ? 9 : Math.floor(max / 4);
+  const values = new Set<number>([base]);
+  for (let guard = 0; values.size < 3 && guard < 60; guard += 1) values.add(Math.min(max, Math.max(10, base + integer(rng, -spread, spread))));
+  let filler = 11;
+  while (values.size < 3) values.add(filler++);
+  return { kind: 'max3', params: [...values] };
+}
+function bridge10(rng: () => number): Spec {
+  const a = integer(rng, 6, 9);
+  return add(a, integer(rng, 11 - a, 9));
+}
+function subBridge(rng: () => number): Spec {
+  const a = integer(rng, 11, 18);
+  return sub(a, integer(rng, (a % 10) + 1, 9));
+}
+function smallStory(rng: () => number): Spec {
+  return rng() < 0.5
+    ? storyOf(rng, 'add', () => { const total = integer(rng, 4, 10); const a = integer(rng, 2, total - 2); return [a, total - a]; })
+    : storyOf(rng, 'sub', () => { const a = integer(rng, 4, 10); return [a, integer(rng, 2, a - 2)]; });
+}
+
 const PLAN: Record<number, Record<number, Maker[]>> = {
+  // Grade א׳ adds these to the classic grade א׳ questions in math.ts.
+  1: {
+    1: [(r) => after(r, 10), (r) => before(r, 10), (r) => cmp(r, 20)],
+    2: [(r) => after(r, 20), (r) => before(r, 20), (r) => double(r, 5), (r) => add(10, integer(r, 1, 9))],
+    3: [(r) => ({ kind: 'missAdd', params: [integer(r, 1, 9), 10] }), (r) => between(r, 20), bridge10, (r) => subPlain(r, 12, 19, 8)],
+    4: [(r) => add3(r, 4, 10), (r) => double(r, 10), (r) => between(r, 50), (r) => addPlain(r, 89, 9), (r) => subPlain(r, 21, 99, 9), (r) => cmp(r, 100)],
+    5: [compose, smallStory, (r) => after(r, 100), subBridge, (r) => { const total = integer(r, 11, 20); return { kind: 'missAdd', params: [integer(r, 1, total - 1), total] }; }],
+    6: [(r) => { const a = integer(r, 1, 8); return add(a * 10, integer(r, 1, 9 - a) * 10); }, (r) => { const a = integer(r, 2, 10); return sub(a * 10, integer(r, 1, a - 1) * 10); }, (r) => { const step = pick(r, [2, 5, 10]); return { kind: 'seq', params: [step * integer(r, 0, step === 2 ? 20 : 8), step] }; }, (r) => add(integer(r, 1, 9) * 10, integer(r, 1, 9)), (r) => max3(r, 100)],
+  },
   2: {
-    1: [(r) => addPlain(r, 89, 9), (r) => subPlain(r, 11, 99, 9), (r) => cmp(r, 100)],
-    2: [(r) => { const a = integer(r, 1, 8); return add(a * 10, integer(r, 1, 9 - a) * 10); }, (r) => { const a = integer(r, 2, 9); return sub(a * 10, integer(r, 1, a - 1) * 10); }, (r) => { const step = pick(r, [2, 5, 10]); return { kind: 'seq', params: [step * integer(r, 0, 5), step] }; }],
-    3: [(r) => addPlain(r, 80, 40, 11), (r) => subPlain(r, 30, 99, 40), (r) => ({ kind: 'tens', params: [integer(r, 11, 99)] })],
-    4: [(r) => addCarry(r, 79, 9, 100), (r) => addCarry(r, 69, 39, 100, 11), (r) => { const total = integer(r, 3, 10) * 10; return { kind: 'missAdd', params: [integer(r, 1, total / 10 - 1) * 10 + (r() < 0.5 ? 0 : integer(r, 1, 9)), total] }; }],
-    5: [(r) => subBorrow(r, 21, 99, 9), (r) => subBorrow(r, 31, 99, 39), (r) => mulSpec(pick(r, [2, 5, 10]), integer(r, 1, 10))],
-    6: [(r) => mulSpec(pick(r, [2, 3, 4, 5, 10]), integer(r, 1, 10)), (r) => storyOf(r, 'add', () => { const [a, b] = tryPick(() => [integer(r, 12, 60), integer(r, 5, 35)], (x, y) => x + y <= 100); return [a, b]; }), (r) => storyOf(r, 'sub', () => { const a = integer(r, 25, 90); return [a, integer(r, 5, a - 5)]; }), (r) => storyOf(r, 'mul', () => [pick(r, [2, 5, 10]), integer(r, 2, 9)])],
+    1: [(r) => addPlain(r, 89, 9), (r) => subPlain(r, 11, 99, 9), (r) => cmp(r, 100), (r) => before(r, 100), (r) => between(r, 100), (r) => { const [a, b] = tryPick(() => [integer(r, 11, 79), integer(r, 1, 8) * 10], (x, y) => x + y < 100); return add(a, b); }],
+    2: [(r) => { const a = integer(r, 1, 8); return add(a * 10, integer(r, 1, 9 - a) * 10); }, (r) => { const a = integer(r, 2, 9); return sub(a * 10, integer(r, 1, a - 1) * 10); }, (r) => { const step = pick(r, [2, 5, 10]); return { kind: 'seq', params: [step * integer(r, 0, 5), step] }; }, (r) => { const a = integer(r, 31, 99); return sub(a, integer(r, 1, Math.floor(a / 10) - 1) * 10); }],
+    3: [(r) => addPlain(r, 80, 40, 11), (r) => subPlain(r, 30, 99, 40), (r) => ({ kind: 'tens', params: [integer(r, 11, 99)] }), compose, (r) => add3(r, 9, 25, 2), (r) => max3(r, 100)],
+    4: [(r) => addCarry(r, 79, 9, 100), (r) => addCarry(r, 69, 39, 100, 11), (r) => { const total = integer(r, 3, 10) * 10; return { kind: 'missAdd', params: [integer(r, 1, total / 10 - 1) * 10 + (r() < 0.5 ? 0 : integer(r, 1, 9)), total] }; }, (r) => missSub(r, 60)],
+    5: [(r) => subBorrow(r, 21, 99, 9), (r) => subBorrow(r, 31, 99, 39), (r) => mulSpec(pick(r, [2, 5, 10]), integer(r, 1, 10)), (r) => half(r, 40), (r) => add3(r, 20, 60, 5), (r) => mulSpec(pick(r, [3, 4]), integer(r, 2, 10))],
+    6: [(r) => mulSpec(pick(r, [2, 3, 4, 5, 10]), integer(r, 2, 10)), (r) => storyOf(r, 'add', () => { const [a, b] = tryPick(() => [integer(r, 12, 60), integer(r, 5, 35)], (x, y) => x + y <= 100); return [a, b]; }), (r) => storyOf(r, 'sub', () => { const a = integer(r, 25, 90); return [a, integer(r, 5, a - 5)]; }), (r) => storyOf(r, 'mul', () => [pick(r, [2, 5, 10]), integer(r, 2, 9)]), (r) => storyOf(r, 'div', () => { const b = pick(r, [2, 5, 10]); return [b * integer(r, 2, 10), b]; }), (r) => { const a = integer(r, 1, 8); return add(a * 100, integer(r, 1, 9 - a) * 100); }, (r) => { const a = integer(r, 2, 9); return sub(a * 100, integer(r, 1, a - 1) * 100); }, (r) => ({ kind: 'hundreds', params: [integer(r, 101, 999)] }), (r) => cmp(r, 1000)],
   },
   3: {
     1: [(r) => mulSpec(integer(r, 2, 5), integer(r, 1, 10)), (r) => addCarry(r, 79, 29, 100), (r) => subBorrow(r, 31, 99, 29)],
@@ -253,6 +346,22 @@ function result(spec: Spec): number | null {
       if (!fraction || b % fraction.bottom !== 0) return null;
       return (b / fraction.bottom) * fraction.top;
     }
+    case 'after':
+      return a + 1;
+    case 'before':
+      return a - 1;
+    case 'between':
+      return a + 1;
+    case 'add3':
+      return a + b + c;
+    case 'compose':
+      return a * 10 + b;
+    case 'max3':
+      return Math.max(a, b, c);
+    case 'hundreds':
+      return Math.floor(a / 100);
+    case 'missSub':
+      return a;
     case 'story': {
       const story = STORIES[a];
       if (!story) return null;
@@ -286,6 +395,16 @@ function slips(spec: Spec, answer: number): number[] {
     }
     case 'round10':
       return [answer + 10, answer - 10];
+    case 'after':
+      return [a - 1, a, a + 2];
+    case 'before':
+      return [a + 1, a, a - 2];
+    case 'between':
+      return [a, a + 2, a + 3];
+    case 'compose':
+      return [b * 10 + a, a + b, a * 10];
+    case 'missSub':
+      return [a - b - b, b + (a - b) + 10, a + 1];
     case 'round100':
       return [answer + 100, answer - 100, Math.round(a / 10) * 10];
     case 'story': {
@@ -315,6 +434,14 @@ const SHAPE: Record<GradeMathKind, MathKind> = {
   order: 'order',
   frac: 'order',
   story: 'story',
+  after: 'missing',
+  before: 'missing',
+  between: 'missing',
+  add3: 'add',
+  compose: 'story',
+  missSub: 'missing',
+  max3: 'compare',
+  hundreds: 'story',
 };
 
 export function buildGradeMath(grade: number, level: number, spec: Spec, rng: () => number): MathQuestion | null {
@@ -354,6 +481,27 @@ export function buildGradeMath(grade: number, level: number, spec: Spec, rng: ()
       return { ...base, prompt: 'עַגֵּל לַמֵּאָה הַקְּרוֹבָה', expression: String(a), choices };
     case 'order':
       return { ...base, prompt: 'כַּמָּה זֶה?', expression: a === 0 ? `${b} + ${c} × ${d}` : `${b} × ${c} − ${d}`, choices };
+    case 'after':
+      return { ...base, prompt: 'אֵיזֶה מִסְפָּר בָּא אַחֲרָיו?', expression: `${a} , __`, choices };
+    case 'before':
+      return { ...base, prompt: 'אֵיזֶה מִסְפָּר בָּא לְפָנָיו?', expression: `__ , ${a}`, choices };
+    case 'between':
+      return { ...base, prompt: 'אֵיזֶה מִסְפָּר חָסֵר בָּאֶמְצַע?', expression: `${a} , __ , ${a + 2}`, choices };
+    case 'add3':
+      return { ...base, prompt: 'כַּמָּה זֶה?', expression: `${a} + ${b} + ${c}`, choices };
+    case 'compose':
+      return { ...base, prompt: `${n(a)} עֲשָׂרוֹת וְעוֹד ${n(b)} יְחִידוֹת. אֵיזֶה מִסְפָּר זֶה?`, expression: null, choices };
+    case 'missSub':
+      return { ...base, prompt: 'אֵיזֶה מִסְפָּר חָסֵר?', expression: `__ − ${b} = ${a - b}`, choices };
+    case 'max3':
+      return {
+        ...base,
+        prompt: 'אֵיזֶה מִסְפָּר הֲכִי גָּדוֹל?',
+        expression: null,
+        choices: shuffle(rng, [a, b, c]).map((value) => ({ id: `n:${value}`, label: String(value) })),
+      };
+    case 'hundreds':
+      return { ...base, prompt: `כַּמָּה מֵאוֹת יֵשׁ בַּמִּסְפָּר ${n(a)}?`, expression: null, choices };
     case 'frac': {
       const fraction = FRACTIONS[a]!;
       return { ...base, prompt: `כַּמָּה זֶה ${fraction.name} מִ־${n(b)}?`, expression: `${fraction.glyph} × ${b}`, choices };

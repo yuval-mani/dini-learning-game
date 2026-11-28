@@ -4,7 +4,7 @@ import { generateGradeMath, rebuildGradeMath } from '../engine/mathGrades.ts';
 import { pickWeighted } from '../engine/select.ts';
 import type { Plan } from '../engine/select.ts';
 import type { QuestionKind, WorldId } from '../engine/types.ts';
-import { gradeSyllableActivity, gradeWordActivity, rebuildGradeQuestion } from './gradeQuestions.ts';
+import { gradeOneWordActivity, gradeSyllableActivity, gradeWordActivity, lastQuestion, rebuildGradeQuestion, cleanEnding, simpleSyllable } from './gradeQuestions.ts';
 import { signFamily, syllableOptions } from './hebrew.ts';
 
 export type Word = {
@@ -62,7 +62,7 @@ export type Stimulus =
   | { type: 'count'; emoji: string; count: number; icon?: string }
   | { type: 'expression'; text: string }
   | { type: 'sequence'; values: number[] }
-  | { type: 'story'; text: string; expression: string | null }
+  | { type: 'story'; text: string; expression: string | null; sentence?: boolean }
   | { type: 'slots'; parts: string[]; blank: number; imageId?: string };
 
 export type Question = {
@@ -176,7 +176,7 @@ function canShowWith(candidate: Word, target: Word, chosen: readonly Word[]): bo
   return chosen.every((item) => item.id !== candidate.id && !wordsConflict(item.id, candidate.id));
 }
 
-function wordQuestion(word: Word, ctx: BuildCtx): Question {
+export function wordQuestion(word: Word, ctx: BuildCtx): Question {
   const pictured = ctx.words.filter((item) => hasWordArt(item.id));
   const target = hasWordArt(word.id) ? word : pictured[Math.floor(ctx.rng() * pictured.length)]!;
   const choiceCount = target.level <= 2 ? 3 : 4;
@@ -367,6 +367,7 @@ function sayExpression(expression: string): string {
     .replaceAll(' : ', ' חֲלַקִּי ')
     .replaceAll('−', ' פָּחוֹת ')
     .replaceAll('__', ' כַּמָּה ')
+    .replaceAll(' , ', ', ')
     .replaceAll('½', 'חֲצִי')
     .replace(/\s+/g, ' ')
     .trim();
@@ -483,10 +484,13 @@ function syllableActivity(level: number, ctx: BuildCtx): Question {
     if (roll < 0.5) return firstQuestion(pickFrom(wordsHere, ctx, ['sf:', 'w:']), ctx);
     return countQuestion(pickFrom(countPool, ctx, ['sd:', 'w:']));
   }
+  const endings = multi.filter((word) => cleanEnding(word) && simpleSyllable(word.syllables[word.syllables.length - 1] ?? ''));
   if (level === 4) {
-    if (roll < 0.4) return countQuestion(pickFrom(countPool, ctx, ['sd:', 'w:']));
+    if (roll < 0.3) return countQuestion(pickFrom(countPool, ctx, ['sd:', 'w:']));
+    if (roll < 0.55 && endings.length) return lastQuestion(pickFrom(nearby(endings, 4), ctx, ['sl:', 'w:']), ctx);
     return completeQuestion(pickFrom(multi.length ? multi : ctx.words, ctx, ['sc:', 'w:']), ctx);
   }
+  if (roll < 0.3 && endings.length) return lastQuestion(pickFrom(nearby(endings, level), ctx, ['sl:', 'w:']), ctx);
   return completeQuestion(pickFrom(multi.length ? multi : ctx.words, ctx, ['sc:', 'w:']), ctx);
 }
 
@@ -543,13 +547,13 @@ export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Questi
   if (plan.phase === 'mix' && plan.itemId) question = rebuild(plan.itemId, own);
   if (!question) {
     if (world === 'math') {
-      question = wrapMath(grade >= 2 ? generateGradeMath(grade, level, ctx.rng) : generateMathQuestion(level, ctx.rng));
+      // Grade א׳ mixes the classic questions with the newer kinds from mathGrades.ts.
+      const newer = grade >= 2 || ctx.rng() < 0.35;
+      question = wrapMath(newer ? generateGradeMath(grade, level, ctx.rng) : generateMathQuestion(level, ctx.rng));
     } else if (grade >= 2 && world === 'words') question = gradeWordActivity(grade, level, own);
     else if (grade >= 2) question = gradeSyllableActivity(grade, level, own);
-    else if (world === 'words') {
-      const pictured = own.words.filter((item) => hasWordArt(item.id));
-      question = wordQuestion(pickFrom(nearby(pictured, level), own, ['w:']), own);
-    } else question = syllableActivity(level, own);
+    else if (world === 'words') question = gradeOneWordActivity(level, own);
+    else question = syllableActivity(level, own);
   }
   return { ...question, kind: kindFor(plan), level: question.level || level };
 }

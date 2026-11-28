@@ -10,6 +10,15 @@ function ctx(seed: number, soundOn = true): BuildCtx {
   return { words, syllables, rng: mulberry32(seed), avoidId: null, soundOn, bias: 'any' };
 }
 
+/** Grade א׳ words now mix kinds; these tests are about the read-and-pick-a-picture kind. */
+function readQuestion(level: number, seed: number) {
+  for (let offset = 0; offset < 200; offset += 1) {
+    const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level }, ctx(seed + offset * 997));
+    if (question.itemId.startsWith('w:')) return question;
+  }
+  throw new Error('no read question');
+}
+
 test('a level 1 word uses three pictures and no hard distractors', () => {
   const question = buildFromPlan('words', { phase: 'placement', level: 1 }, ctx(4));
   assert.equal(question.choiceMode, 'image');
@@ -25,7 +34,7 @@ test('a level 1 word uses three pictures and no hard distractors', () => {
 });
 
 test('a hard word question prefers the curated distractors', () => {
-  const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level: 6 }, ctx(5));
+  const question = readQuestion(6, 5);
   const word = words.find((item) => item.id === question.correctId);
   assert.equal(question.choices.length, 4);
   const used = question.choices.filter((choice) => choice.id !== question.correctId).map((choice) => choice.id);
@@ -73,7 +82,7 @@ test('picture questions use a real picture for every card', () => {
   const seen = new Set<string>();
   for (let seed = 1; seed <= 40; seed += 1) {
     for (const level of [1, 2, 3, 4, 5, 6]) {
-      const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level }, ctx(seed * 10 + level));
+      const question = readQuestion(level, seed * 10 + level);
       assert.equal(question.choiceMode, 'image');
       const ids = question.choices.map((choice) => choice.imageId);
       assert.equal(new Set(ids).size, ids.length);

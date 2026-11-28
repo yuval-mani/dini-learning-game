@@ -146,3 +146,46 @@ test('grades keep separate progress and old saves land in grade א׳', () => {
   assert.equal(gradeFor('syllables', 4), 2);
   assert.equal(gradeFor('words', 9), 1);
 });
+
+test('stickers: unique ids, a known set, a picture for each, and a single rule', async () => {
+  const { stickers, stickerSets } = await import('../content/bank.ts');
+  const { existsSync } = await import('node:fs');
+  const sets = new Set(stickerSets.map((set) => set.id));
+  const ids = new Set<string>();
+  for (const sticker of stickers) {
+    assert.equal(ids.has(sticker.id), false, sticker.id);
+    ids.add(sticker.id);
+    assert.ok(sets.has(sticker.set ?? ''), `${sticker.id} set`);
+    const file = sticker.art ? `public/assets/words/${sticker.art}.png` : `public/assets/stickers/${sticker.id}.png`;
+    if (sticker.art) assert.ok(existsSync(file) && hasWordArt(sticker.art), `${sticker.id} picture`);
+    const rules = [sticker.courage, sticker.needStars != null, sticker.needDays != null, sticker.world != null].filter(Boolean).length;
+    assert.equal(rules, 1, `${sticker.id} needs exactly one rule`);
+  }
+});
+
+test('a finished round counts a new day only once', async () => {
+  const { recordSession } = await import('../storage/save.ts');
+  const save = defaultSave();
+  const summary = { world: 'math' as const, worldState: freshWorld(), stars: 7, asked: 10, level: 2 };
+  const one = recordSession(save, summary, '2026-11-28').save;
+  const two = recordSession(one, summary, '2026-11-28').save;
+  const three = recordSession(two, summary, '2026-11-29').save;
+  assert.equal(one.daysPlayed, 1);
+  assert.equal(two.daysPlayed, 1);
+  assert.equal(three.daysPlayed, 2);
+});
+
+test('nothing a child sees carries a marker or a placeholder', () => {
+  let seed = 1;
+  for (const world of WORLD_IDS) {
+    for (const grade of WORLD_GRADES[world]) {
+      for (let level = 1; level <= 6; level += 1) {
+        for (let round = 0; round < 40; round += 1) {
+          const question = buildFromPlan(world, { phase: 'mix', bucket: 'current', level }, ctx((seed += 1), grade));
+          const texts = [question.prompt, ...question.choices.map((choice) => choice.label ?? ''), 'text' in question.stimulus ? String(question.stimulus.text) : ''];
+          for (const text of texts) assert.equal(/[*]|undefined|NaN/.test(text), false, `${question.itemId}: ${text}`);
+        }
+      }
+    }
+  }
+});

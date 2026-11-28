@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Dini, HeadIcon, Wings } from '../components/Dini.tsx';
 import { GoalMoment, NavIcon, ScreenDressing, StarMark, StickerFace } from '../components/Sport.tsx';
-import { stickers } from '../content/bank.ts';
+import { stickerSets, stickers } from '../content/bank.ts';
 import { RULES } from '../engine/adaptive.ts';
 import { GRADE_LETTER, GRADE_NAME, WORLD_GRADES, type Grade } from '../engine/grades.ts';
-import { starsUntilNextWing, wingStage } from '../engine/rewards.ts';
+import { nextStarSticker, roundScore, starsUntilNextWing, wingStage } from '../engine/rewards.ts';
 import type { WorldId } from '../engine/types.ts';
 import { cleanName, resetProgress, setWorldLevel, type SaveData } from '../storage/save.ts';
 
@@ -143,12 +143,20 @@ export function ProgressScreen({
 }) {
   const stage = wingStage(save.totalStars);
   const remaining = starsUntilNextWing(save.totalStars);
+  const next = nextStarSticker(stickers, save.stickers, save.totalStars);
   const title = sessionStars == null ? 'הַהִתְקַדְּמוּת' : sessionStars >= 8 ? 'וָאוּ, אֵיזֶה סִבּוּב!' : sessionStars > 0 ? 'כָּל הַכָּבוֹד!' : 'נִסִּיתָ, וְזֶה מְעוּלֶה';
   return (
     <section className="screen progress-screen dressed" data-testid="progress">
       <ScreenDressing />
       {celebrate ? <GoalMoment /> : null}
       <h1 className="vowels">{title}</h1>
+      {sessionStars != null ? (
+        <div className="round-score" aria-label={`צִיּוּן ${roundScore(sessionStars)} מִתּוֹךְ 3`} data-testid="round-score">
+          {[1, 2, 3].map((place) => (
+            <span key={place} className={place <= roundScore(sessionStars) ? 'score-star on' : 'score-star'}><StarMark filled={place <= roundScore(sessionStars)} /></span>
+          ))}
+        </div>
+      ) : null}
       {sessionStars != null ? <p className="stars-line"><StarMark /> אִסַּפְתָּ {sessionStars} כּוֹכָבִים</p> : <p className="stars-line"><StarMark /> {save.totalStars} כּוֹכָבִים בְּסַךְ הַכֹּל</p>}
       {celebrate ? null : (
         <div className="wing-stage">
@@ -158,6 +166,7 @@ export function ProgressScreen({
       )}
       <p>{WING_COPY[stage]}</p>
       {remaining != null ? <p className="soft">עוֹד {remaining} כּוֹכָבִים וְהַכְּנָפַיִם גְּדֵלוֹת.</p> : null}
+      {remaining == null && next ? <p className="soft">עוֹד {next.remaining} כּוֹכָבִים לַמַּדְבֵּקָה הַבָּאָה: {next.def.name}</p> : null}
       {newStickers.length > 0 ? (
         <div className="new-stickers">
           <p>מַדְבֵּקָה חֲדָשָׁה!</p>
@@ -166,7 +175,7 @@ export function ProgressScreen({
               const sticker = stickers.find((item) => item.id === id);
               return (
                 <span key={id} className="sticker-badge">
-                  {sticker ? <StickerFace id={sticker.id} emoji={sticker.emoji} /> : null} {sticker?.name}
+                  {sticker ? <StickerFace id={sticker.id} emoji={sticker.emoji} art={sticker.art} /> : null} {sticker?.name}
                 </span>
               );
             })}
@@ -192,18 +201,31 @@ export function AlbumScreen({ save, onBack }: { save: SaveData; onBack: () => vo
         <h1 className="vowels">הַמַּדְבֵּקוֹת שֶׁלִּי</h1>
       </header>
       <Dini pose="idle" size={120} />
-      {owned.size === 0 ? <p>כָּל סִבּוּב מְקָרֵב מַדְבֵּקָה.</p> : null}
-      <div className="album-grid">
-        {stickers.map((sticker) => {
-          const open = owned.has(sticker.id);
-          return (
-            <article key={sticker.id} className={open ? 'sticker open' : 'sticker locked'}>
-              {open ? <StickerFace id={sticker.id} emoji={sticker.emoji} label={sticker.name} /> : <span>◌</span>}
-              <strong>{open ? sticker.name : sticker.hint}</strong>
-            </article>
-          );
-        })}
-      </div>
+      {owned.size === 0 ? <p>כָּל סִבּוּב מְקָרֵב מַדְבֵּקָה.</p> : <p className="soft">{owned.size} מִתּוֹךְ {stickers.length} מַדְבֵּקוֹת</p>}
+      {stickerSets.map((set) => {
+        const inSet = stickers.filter((sticker) => (sticker.set ?? 'adventure') === set.id);
+        const have = inSet.filter((sticker) => owned.has(sticker.id)).length;
+        const full = have === inSet.length;
+        return (
+          <section key={set.id} className={full ? 'sticker-set full' : 'sticker-set'} data-testid={`set-${set.id}`}>
+            <h2 className="vowels">
+              {set.name} <small>{have}/{inSet.length}</small>
+              {full ? <span className="set-done"> · הָאַלְבּוֹם מָלֵא! <StarMark filled /></span> : null}
+            </h2>
+            <div className="album-grid">
+              {inSet.map((sticker) => {
+                const open = owned.has(sticker.id);
+                return (
+                  <article key={sticker.id} className={open ? 'sticker open' : 'sticker locked'}>
+                    {open ? <StickerFace id={sticker.id} emoji={sticker.emoji} art={sticker.art} label={sticker.name} /> : <span>◌</span>}
+                    <strong>{open ? sticker.name : sticker.hint}</strong>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </section>
   );
 }

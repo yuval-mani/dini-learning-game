@@ -28,6 +28,9 @@ export type SaveData = {
   totalStars: number;
   stickers: string[];
   finishedAny: boolean;
+  /** Different days with at least one finished round, and the last such day (YYYY-MM-DD, local). */
+  daysPlayed: number;
+  lastDay: string;
   /** Progress in the grade each world is set to now. */
   worlds: Record<WorldId, WorldState>;
   /** The grade each world is set to. */
@@ -46,6 +49,8 @@ export function defaultSave(): SaveData {
     totalStars: 0,
     stickers: [],
     finishedAny: false,
+    daysPlayed: 0,
+    lastDay: '',
     worlds: { words: freshWorld(), syllables: freshWorld(), math: freshWorld() },
     grades: { words: 1, syllables: 1, math: 1 },
     shelf: {},
@@ -82,6 +87,8 @@ function normalize(raw: unknown): SaveData {
     totalStars: Math.max(0, Number(value.totalStars) || 0),
     stickers: Array.isArray(value.stickers) ? value.stickers.filter((id): id is string => typeof id === 'string') : [],
     finishedAny: Boolean(value.finishedAny),
+    daysPlayed: Math.max(0, Math.floor(Number(value.daysPlayed) || 0)),
+    lastDay: typeof value.lastDay === 'string' ? value.lastDay : '',
     worlds,
     grades,
     shelf,
@@ -148,11 +155,17 @@ export function writeSave(save: SaveData): void {
   }
 }
 
-function withNewStickers(save: SaveData, session?: { world: WorldId; stars: number } | null): SaveData {
+export function localDay(at: Date = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
+}
+
+function withNewStickers(save: SaveData, session?: { world: WorldId; stars: number; grade?: number } | null): SaveData {
   const unlocked = newlyUnlocked(stickers, {
     totalStars: save.totalStars,
     owned: save.stickers,
     finishedAny: save.finishedAny,
+    daysPlayed: save.daysPlayed,
     session,
   });
   if (unlocked.length === 0) return save;
@@ -170,19 +183,23 @@ export function recordAnswer(save: SaveData, world: WorldId, worldState: WorldSt
 export function recordSession(
   save: SaveData,
   summary: { world: WorldId; worldState: WorldState; stars: number; asked: number; level: number },
+  today: string = localDay(),
 ): { save: SaveData; newly: string[] } {
   const before = new Set(save.stickers);
+  const newDay = save.lastDay !== today;
   const next = withNewStickers(
     {
       ...save,
       finishedAny: true,
+      daysPlayed: save.daysPlayed + (newDay ? 1 : 0),
+      lastDay: today,
       worlds: { ...save.worlds, [summary.world]: summary.worldState },
       sessions: [
         ...save.sessions,
         { world: summary.world, stars: summary.stars, asked: summary.asked, level: summary.level, grade: save.grades[summary.world], at: Date.now() },
       ].slice(-12),
     },
-    { world: summary.world, stars: summary.stars },
+    { world: summary.world, stars: summary.stars, grade: save.grades[summary.world] },
   );
   return { save: next, newly: next.stickers.filter((id) => !before.has(id)) };
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { newlyUnlocked, starsUntilNextWing, wingStage, type StickerDef } from './rewards.ts';
+import { newlyUnlocked, roundScore, starsUntilNextWing, wingStage, type StickerDef } from './rewards.ts';
 
 const stickers: StickerDef[] = [
   { id: 'courage', emoji: '🌱', name: 'אומץ', hint: 'סיום', courage: true },
@@ -42,4 +42,19 @@ test('stickers unlock from stars and from a finished session', () => {
     }),
     ['courage'],
   );
+});
+
+test('new rules: days played, grade rounds and round score', () => {
+  const defs: StickerDef[] = [
+    { id: 'cat', emoji: '🐱', name: 'חתול', hint: '2', needDays: 2 },
+    { id: 'fly', emoji: '🦋', name: 'פרפר', hint: 'ב', world: 'words', grade: 2, minStars: 6 },
+  ];
+  assert.deepEqual(newlyUnlocked(defs, { totalStars: 0, owned: [], finishedAny: true, daysPlayed: 1 }), []);
+  assert.deepEqual(newlyUnlocked(defs, { totalStars: 0, owned: [], finishedAny: true, daysPlayed: 2 }), ['cat']);
+  assert.deepEqual(newlyUnlocked(defs, { totalStars: 0, owned: ['cat'], finishedAny: true, session: { world: 'words', stars: 9, grade: 1 } }), []);
+  assert.deepEqual(newlyUnlocked(defs, { totalStars: 0, owned: ['cat'], finishedAny: true, session: { world: 'words', stars: 9, grade: 2 } }), ['fly']);
+  assert.equal(roundScore(10), 3);
+  assert.equal(roundScore(9), 3);
+  assert.equal(roundScore(6), 2);
+  assert.equal(roundScore(0), 1);
 });
