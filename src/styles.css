@@ -592,3 +592,35 @@ img { max-width: 100%; }
   .world-stat { grid-template-columns: 44px 1fr; }
   .world-stat dl { grid-column: 1 / -1; justify-content: space-around; }
 }
+
+/* First screen: Dini or English with Dani. */
+.choose-screen { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 24px; }
+.choose-card {
+  flex: 1 1 300px; max-width: 420px; min-height: 340px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 32px; box-shadow: var(--shadow);
+  font: inherit; color: inherit; cursor: pointer; padding: 24px;
+}
+.choose-card strong { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+.choose-card span { color: var(--soft); font-size: 1.15rem; }
+.choose-card.english { border-color: var(--turquoise); }
+.brand-logo { max-width: min(80%, 320px); max-height: 180px; object-fit: contain; }
+.brand-text { display: block; font-family: "Rubik", "Heebo", sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 2.8rem); color: var(--turquoise-deep); line-height: 1.1; max-height: none; }
+.brand-text small { font-weight: 500; font-size: 0.6em; color: var(--soft); }
+.english-login, .english-home { align-items: center; gap: 14px; text-align: center; }
+.english-login .topbar { align-self: stretch; }
+.login-form { display: flex; flex-direction: column; gap: 14px; width: min(100%, 420px); }
+.login-form label { display: flex; flex-direction: column; gap: 6px; text-align: start; font-size: 1.15rem; }
+.login-form input {
+  min-height: 64px; border-radius: 18px; border: 2px solid var(--line); background: var(--paper);
+  font: inherit; font-size: 1.5rem; padding: 0 16px; text-align: center;
+}
+.login-form input:focus { outline: 3px solid var(--turquoise); outline-offset: 2px; }
+.login-form .start-cta { align-self: center; border: 0; cursor: pointer; }
+.login-form .start-cta:disabled { opacity: 0.5; cursor: default; }
+.login-error { margin: 0; color: #b4533a; font-size: 1.1rem; }
+.english-home .hello { font-size: 1.8rem; margin: 0; }
+.english-home p { margin: 0; }
+.leave-english { margin-top: 18px; font-size: 1rem; }
+.choose-card .brand-text { font-size: clamp(2.4rem, 6vw, 3.2rem); color: var(--turquoise-deep); }
+.choose-card .brand-text small { font-size: 0.55em; color: var(--soft); }

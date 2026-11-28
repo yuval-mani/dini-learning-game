@@ -143,9 +143,10 @@ export function cleanName(value: string): string {
   return value.replace(/[<>]/g, '').trim().slice(0, 16);
 }
 
-export function loadSave(): SaveData {
+/** Michael's game uses the main key; each English student gets a save of their own. */
+export function loadSave(key: string = KEY): SaveData {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return defaultSave();
     return normalize(JSON.parse(raw));
   } catch {
@@ -153,9 +154,9 @@ export function loadSave(): SaveData {
   }
 }
 
-export function writeSave(save: SaveData): void {
+export function writeSave(save: SaveData, key: string = KEY): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(save));
+    localStorage.setItem(key, JSON.stringify(save));
   } catch {
     /* Storage can be unavailable in private mode. */
   }

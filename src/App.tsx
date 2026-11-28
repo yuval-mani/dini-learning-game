@@ -3,11 +3,16 @@ import { greet } from './audio/audio.ts';
 import { AlbumScreen, GateScreen, MapScreen, ProgressScreen, SettingsScreen, StartScreen } from './screens/MapScreens.tsx';
 import { PlayScreen } from './screens/PlayScreen.tsx';
 import { ActivityScreen } from './screens/ActivityScreen.tsx';
+import { ChooseScreen, EnglishApp, EnglishLogin } from './english/EnglishScreens.tsx';
+import { rememberedLogin, type Login } from './english/roster.ts';
 import type { Grade } from './engine/grades.ts';
 import type { WorldId, WorldState } from './engine/types.ts';
 import { loadSave, recordAnswer, recordSession, speechRate, switchGrade, writeSave, type SaveData } from './storage/save.ts';
 
 type Screen =
+  | { name: 'choose' }
+  | { name: 'english-login' }
+  | { name: 'english'; login: Login }
   | { name: 'start' }
   | { name: 'map' }
   | { name: 'play'; world: WorldId }
@@ -19,7 +24,7 @@ type Screen =
 
 export default function App() {
   const [save, setSave] = useState<SaveData>(() => loadSave());
-  const [screen, setScreen] = useState<Screen>({ name: 'start' });
+  const [screen, setScreen] = useState<Screen>({ name: 'choose' });
   const saveRef = useRef(save);
   const gained = useRef<string[]>([]);
 
@@ -39,6 +44,20 @@ export default function App() {
 
   return (
     <main>
+      {screen.name === 'choose' ? (
+        <ChooseScreen
+          onDini={() => setScreen({ name: 'start' })}
+          onEnglish={() => {
+            // A student who signed in on this device before goes straight in.
+            const login = rememberedLogin();
+            setScreen(login ? { name: 'english', login } : { name: 'english-login' });
+          }}
+        />
+      ) : null}
+      {screen.name === 'english-login' ? (
+        <EnglishLogin onBack={() => setScreen({ name: 'choose' })} onIn={(login) => setScreen({ name: 'english', login })} />
+      ) : null}
+      {screen.name === 'english' ? <EnglishApp key={screen.login.child} login={screen.login} onLeave={() => setScreen({ name: 'choose' })} /> : null}
       {screen.name === 'start' ? (
         <StartScreen
           onStart={() => {
