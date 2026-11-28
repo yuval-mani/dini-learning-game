@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { greet } from './audio/audio.ts';
 import { AlbumScreen, GateScreen, MapScreen, ProgressScreen, SettingsScreen, StartScreen } from './screens/MapScreens.tsx';
 import { PlayScreen } from './screens/PlayScreen.tsx';
+import { ActivityScreen } from './screens/ActivityScreen.tsx';
 import type { Grade } from './engine/grades.ts';
 import type { WorldId, WorldState } from './engine/types.ts';
 import { loadSave, recordAnswer, recordSession, speechRate, switchGrade, writeSave, type SaveData } from './storage/save.ts';
@@ -12,6 +13,7 @@ type Screen =
   | { name: 'play'; world: WorldId }
   | { name: 'progress'; celebrate: boolean; world?: WorldId; sessionStars?: number; newStickers: string[] }
   | { name: 'album' }
+  | { name: 'activity' }
   | { name: 'gate' }
   | { name: 'settings' };
 
@@ -55,7 +57,7 @@ export default function App() {
             setSave(next);
             setScreen({ name: 'play', world });
           }}
-          onProgress={() => setScreen({ name: 'progress', celebrate: false, newStickers: [] })}
+          onProgress={() => setScreen({ name: 'activity' })}
           onAlbum={() => setScreen({ name: 'album' })}
           onParent={() => setScreen({ name: 'gate' })}
         />
@@ -92,6 +94,9 @@ export default function App() {
           onMap={() => setScreen({ name: 'map' })}
           onAgain={screen.world ? () => setScreen({ name: 'play', world: screen.world! }) : undefined}
         />
+      ) : null}
+      {screen.name === 'activity' ? (
+        <ActivityScreen save={save} onBack={() => setScreen({ name: 'map' })} onAlbum={() => setScreen({ name: 'album' })} />
       ) : null}
       {screen.name === 'album' ? <AlbumScreen save={save} onBack={() => setScreen({ name: 'map' })} /> : null}
       {screen.name === 'gate' ? (

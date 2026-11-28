@@ -8,7 +8,7 @@ import { nextStarSticker, roundScore, starsUntilNextWing, wingStage } from '../e
 import type { WorldId } from '../engine/types.ts';
 import { cleanName, resetProgress, setWorldLevel, type SaveData } from '../storage/save.ts';
 
-const WORLDS: { id: WorldId; title: string; blurb: string; icon: string; emoji?: string }[] = [
+export const WORLDS: { id: WorldId; title: string; blurb: string; icon: string; emoji?: string }[] = [
   { id: 'words', title: 'אִי הַמִּלִּים', blurb: 'קוֹרְאִים מִלָּה וּבוֹחֲרִים תְּמוּנָה', icon: 'world_words' },
   { id: 'syllables', title: 'הַר הַהֲבָרוֹת', blurb: 'שׁוֹמְעִים וּמַתְאִימִים נִיקּוּד', icon: 'world_syllables' },
   { id: 'math', title: 'חֲלַל הַמִּסְפָּרִים', blurb: 'מוֹנִים, חִבּוּר וְחִסּוּר', icon: 'world_numbers' },
@@ -56,7 +56,7 @@ export function MapScreen({
         <HeadIcon />
         <div>
           <p className="hello">{name ? `שָׁלוֹם, ${name}!` : 'שָׁלוֹם!'}</p>
-          <p className="stars-line"><StarMark /> {save.totalStars} כּוֹכָבִים</p>
+          <button type="button" className="stars-line stars-link" onClick={onProgress} data-testid="stars-link"><StarMark /> {save.totalStars} כּוֹכָבִים</button>
         </div>
       </header>
       <div className="map-hero">
@@ -118,7 +118,7 @@ export function MapScreen({
         </div>
       ) : null}
       <nav className="map-nav">
-        <button type="button" className="text-button" onClick={onProgress}>הַהִתְקַדְּמוּת</button>
+        <button type="button" className="text-button" data-testid="activity-button" onClick={onProgress}>הַפְּעִילוּת שֶׁלִּי</button>
         <button type="button" className="text-button" data-testid="stickers" onClick={onAlbum}>הַמַּדְבֵּקוֹת</button>
         <button type="button" className="text-button ghost parent-lock" data-testid="parent" onClick={onParent}><NavIcon name="parent_lock" /> לְמְבֻגָּרִים</button>
       </nav>
