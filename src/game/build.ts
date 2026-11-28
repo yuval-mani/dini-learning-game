@@ -91,6 +91,8 @@ export type BuildCtx = {
   soundOn: boolean;
   bias: 'easy' | 'hard' | 'any';
   grade?: number;
+  /** Item ids already asked in this round. Their words are not picked again while others are left. */
+  recent?: readonly string[];
 };
 
 export const VOWEL_META: Record<string, { name: string; sample: string }> = {
@@ -146,10 +148,13 @@ export function sample<T>(rng: () => number, items: readonly T[], count: number)
   return shuffle(rng, items).slice(0, count);
 }
 
-function allowed<T extends { id: string }>(items: readonly T[], avoidId: string | null, prefixes: string[]): T[] {
-  if (!avoidId) return [...items];
-  const filtered = items.filter((item) => !prefixes.some((prefix) => avoidId === `${prefix}${item.id}` || avoidId === item.id));
-  return filtered.length ? filtered : [...items];
+function allowed<T extends { id: string }>(items: readonly T[], avoidId: string | null, prefixes: string[], recent: readonly string[] = []): T[] {
+  const notLast = avoidId ? items.filter((item) => !prefixes.some((prefix) => avoidId === `${prefix}${item.id}` || avoidId === item.id)) : [...items];
+  const base = notLast.length ? notLast : [...items];
+  // The same word in another kind of question still counts: chair to read, then chair to hear, is a repeat.
+  const used = new Set(recent.map((itemId) => itemId.split(':').pop()));
+  const fresh = base.filter((item) => !used.has(item.id));
+  return fresh.length ? fresh : base;
 }
 
 export function pickFrom<T extends { id: string; difficulty: number }>(
@@ -157,7 +162,7 @@ export function pickFrom<T extends { id: string; difficulty: number }>(
   ctx: BuildCtx,
   prefixes: string[],
 ): T {
-  const pool = allowed(items, ctx.avoidId, prefixes);
+  const pool = allowed(items, ctx.avoidId, prefixes, ctx.recent);
   if (pool.length === 0) throw new Error('empty pool');
   return pickWeighted(pool, ctx.rng, ctx.bias);
 }
