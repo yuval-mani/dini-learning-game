@@ -1,4 +1,4 @@
-export type WorldId = 'words' | 'syllables' | 'math' | 'clock';
+export type WorldId = 'words' | 'syllables' | 'math' | 'clock' | 'english';
 
 export type LevelDir = 'up' | 'down' | 'none';
 
@@ -78,4 +78,4 @@ export type Outcome =
       level: number;
     };
 
-export const WORLD_IDS: WorldId[] = ['words', 'syllables', 'math', 'clock'];
+export const WORLD_IDS: WorldId[] = ['words', 'syllables', 'math', 'clock', 'english'];

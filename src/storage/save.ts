@@ -51,8 +51,8 @@ export function defaultSave(): SaveData {
     finishedAny: false,
     daysPlayed: 0,
     lastDay: '',
-    worlds: { words: freshWorld(), syllables: freshWorld(), math: freshWorld(), clock: freshWorld() },
-    grades: { words: 1, syllables: 1, math: 1, clock: 1 },
+    worlds: { words: freshWorld(), syllables: freshWorld(), math: freshWorld(), clock: freshWorld(), english: freshWorld() },
+    grades: { words: 1, syllables: 1, math: 1, clock: 1, english: 1 },
     shelf: {},
     sessions: [],
   };

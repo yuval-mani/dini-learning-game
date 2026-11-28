@@ -56,7 +56,7 @@ function Stimulus({ question }: { question: Question }) {
       <div className="stimulus paper">
         {stimulus.imageId ? <WordArt id={stimulus.imageId} alt="" /> : null}
         {!stimulus.imageId && stimulus.emoji ? <span className="word-emoji" aria-hidden="true">{stimulus.emoji}</span> : null}
-        <p className={stimulus.plain ? 'stimulus-word plain-word' : 'vowels stimulus-word'}>{stimulus.text}</p>
+        <p className={stimulus.plain ? 'stimulus-word plain-word' : 'vowels stimulus-word'} lang={stimulus.lang}>{stimulus.text}</p>
       </div>
     );
   }
@@ -172,6 +172,11 @@ function ChoiceButton({
             {choice.clusterIcon
               ? Array.from({ length: Number(choice.label) || 0 }, (_, token) => <CountToken key={token} name={choice.clusterIcon!} />)
               : choice.cluster}
+          </span>
+        ) : null}
+        {mode === 'latin' ? (
+          <span className="latin-label" dir="ltr" lang="en">
+            {choice.label}
           </span>
         ) : null}
         {mode === 'text' || mode === 'number' || mode === 'vowel' ? (

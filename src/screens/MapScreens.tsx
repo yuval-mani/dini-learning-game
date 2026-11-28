@@ -13,6 +13,7 @@ const WORLDS: { id: WorldId; title: string; blurb: string; icon: string; emoji?:
   { id: 'syllables', title: 'הַר הַהֲבָרוֹת', blurb: 'שׁוֹמְעִים וּמַתְאִימִים נִיקּוּד', icon: 'world_syllables' },
   { id: 'math', title: 'חֲלַל הַמִּסְפָּרִים', blurb: 'מוֹנִים, חִבּוּר וְחִסּוּר', icon: 'world_numbers' },
   { id: 'clock', title: 'מִגְדַּל הַשָּׁעוֹן', blurb: 'קוֹרְאִים שָׁעוֹן', icon: 'world_clock', emoji: '🕒' },
+  { id: 'english', title: 'אִי הָאַנְגְּלִית', blurb: 'מִלִּים רִאשׁוֹנוֹת בְּאַנְגְּלִית', icon: 'world_english', emoji: '🔤' },
 ];
 
 const WING_COPY = {

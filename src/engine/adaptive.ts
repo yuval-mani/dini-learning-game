@@ -45,6 +45,7 @@ const FAST_SEC: Record<WorldId, readonly number[]> = {
   syllables: [3, 4, 5, 6, 8, 10],
   math: [4, 5, 6, 7, 9, 11],
   clock: [5, 5, 6, 7, 8, 10],
+  english: [4, 5, 6, 7, 8, 9],
 };
 
 export function fastLimitMs(worldId: WorldId, level: number, grade: number = 1): number {

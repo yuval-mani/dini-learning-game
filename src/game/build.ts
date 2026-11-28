@@ -2,6 +2,7 @@ import { hasWordArt, wordsConflict } from '../content/pictures.ts';
 import { generateMathQuestion, rebuildMath, type MathQuestion } from '../engine/math.ts';
 import { generateGradeMath, rebuildGradeMath } from '../engine/mathGrades.ts';
 import { generateClock, rebuildClock, type ClockQuestion } from '../engine/clock.ts';
+import { englishActivity, rebuildEnglish } from './english.ts';
 import { pickWeighted } from '../engine/select.ts';
 import type { Plan } from '../engine/select.ts';
 import type { QuestionKind, WorldId } from '../engine/types.ts';
@@ -54,10 +55,11 @@ export type Choice = {
   clusterIcon?: string;
   speakText?: string;
   audioId?: string;
+  speakLang?: 'he' | 'en';
 };
 
 export type Stimulus =
-  | { type: 'word'; text: string; imageId?: string; emoji?: string; plain?: boolean }
+  | { type: 'word'; text: string; imageId?: string; emoji?: string; plain?: boolean; lang?: 'en' }
   | { type: 'picture'; imageId?: string; emoji?: string }
   | { type: 'clock'; hour: number; minute: number }
   | { type: 'syllable'; text: string; hidden: boolean }
@@ -73,11 +75,11 @@ export type Question = {
   level: number;
   itemId: string;
   prompt: string;
-  speak: { text: string; audioId?: string }[];
+  speak: { text: string; audioId?: string; lang?: 'he' | 'en' }[];
   stimulus: Stimulus;
   choices: Choice[];
   correctId: string;
-  choiceMode: 'image' | 'text' | 'number' | 'cluster' | 'vowel';
+  choiceMode: 'image' | 'text' | 'number' | 'cluster' | 'vowel' | 'latin';
   kind?: QuestionKind;
 };
 
@@ -522,6 +524,10 @@ function rebuild(itemId: string, ctx: BuildCtx): Question | null {
     if (syllable.level === 5) return homoQuestion(syllable, ctx) ?? hearQuestion(syllable, ctx, 'hard');
     return hearQuestion(syllable, ctx, syllable.level >= 2 ? 'hard' : 'easy');
   }
+  if (itemId.startsWith('en')) {
+    const english = rebuildEnglish(itemId, ctx);
+    if (english) return english;
+  }
   if (itemId.startsWith('ck:')) {
     const clock = rebuildClock(itemId, ctx.rng);
     return clock ? wrapClock(clock) : null;
@@ -567,7 +573,8 @@ export function buildFromPlan(world: WorldId, plan: Plan, ctx: BuildCtx): Questi
   let question: Question | null = null;
   if (plan.phase === 'mix' && plan.itemId) question = rebuild(plan.itemId, own);
   if (!question) {
-    if (world === 'clock') question = wrapClock(generateClock(grade, level, ctx.rng));
+    if (world === 'english') question = englishActivity(grade, level, ctx);
+    else if (world === 'clock') question = wrapClock(generateClock(grade, level, ctx.rng));
     else if (world === 'math') {
       // Grade א׳ mixes the classic questions with the newer kinds from mathGrades.ts.
       const newer = grade >= 2 || ctx.rng() < 0.35;

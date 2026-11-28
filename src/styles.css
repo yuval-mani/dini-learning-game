@@ -558,3 +558,5 @@ img { max-width: 100%; }
 .clock-stimulus { padding: 10px; }
 .clock-face { width: min(62vw, 46vh, 320px); height: auto; display: block; }
 .world-art:not(img) { display: grid; place-items: center; font-size: 56px; }
+.latin-label { font-family: "Rubik", "Heebo", sans-serif; font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 700; }
+.stimulus-word[lang="en"] { font-family: "Rubik", "Heebo", sans-serif; direction: ltr; }
