@@ -81,3 +81,21 @@ test('what letter comes next follows the alphabet', () => {
     assert.equal(order.indexOf(answer), order.indexOf(first) + 3, question.itemId);
   }
 });
+
+test('kindergarten also asks what comes before and how many are left', () => {
+  const seen = new Set<string>();
+  for (let seed = 1; seed < 400; seed += 1) {
+    for (const level of [4, 5, 6]) {
+      const question = generateGan(level, mulberry32(seed * 17 + level));
+      const kind = question.itemId.split(':')[2]!;
+      seen.add(kind);
+      if (kind === 'before' || kind === 'take') {
+        const answer = Number(question.correctId.slice(2));
+        assert.ok(answer >= 1 && answer <= 9, question.itemId);
+        assert.ok(question.choices.some((choice) => choice.id === question.correctId), question.itemId);
+        assert.equal(new Set(question.choices.map((choice) => choice.label)).size, question.choices.length);
+      }
+    }
+  }
+  assert.ok(seen.has('before') && seen.has('take'));
+});

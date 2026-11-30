@@ -388,7 +388,9 @@ function sayExpression(expression: string): string {
 function spokenMath(question: MathQuestion): string {
   // Kindergarten: pictures speak for themselves; say the prompt, and the number for what-comes-next.
   if (question.itemId.startsWith('gm:')) {
-    return question.itemId.includes(':next:') ? `${question.prompt} ${question.expression?.replace(' , __', '')}` : question.prompt;
+    if (question.itemId.includes(':next:')) return `${question.prompt} ${question.expression?.replace(' , __', '')}`;
+    if (question.itemId.includes(':before:')) return `${question.prompt} ${question.expression?.replace('__ , ', '')}`;
+    return question.prompt;
   }
   if (question.kind === 'sequence' && question.sequence) return `${question.prompt} ${question.sequence.join(', ')}`;
   if (question.itemId.startsWith('mg:') && question.kind === 'story') return question.prompt;

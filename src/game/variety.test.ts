@@ -58,3 +58,21 @@ test('every sentence has one blank and a single right answer', () => {
   assert.ok(sentences.length >= 56);
   assert.ok(sentences.filter((item) => item.grade === 1).length >= 8);
 });
+
+test('a round never asks the same sentence, opposite or plural twice', () => {
+  for (const grade of [1, 2, 3]) {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const recent: string[] = [];
+      const c = ctx(seed * 13, grade);
+      for (let index = 0; index < 10; index += 1) {
+        const question = buildFromPlan('words', { phase: 'mix', bucket: 'current', level: 1 + (seed % 6) }, { ...c, recent });
+        if (['sn', 'op', 'pl'].includes(question.itemId.split(':')[0]!)) {
+          const key = question.itemId.split(':').slice(0, 3).join(':').replace(/^op:\d+:/, 'op:').replace(/^pl:\d+:/, 'pl:');
+          assert.ok(!recent.some((id) => id.split(':').slice(0, 3).join(':').replace(/^op:\d+:/, 'op:').replace(/^pl:\d+:/, 'pl:') === key), `grade ${grade} repeated ${question.itemId}`);
+        }
+        recent.push(question.itemId);
+      }
+    }
+  }
+  assert.ok(sentences.length > 0);
+});
