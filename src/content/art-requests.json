@@ -1,107 +1,7 @@
 {
   "style": "Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-  "count": 210,
+  "count": 188,
   "requests": [
-    {
-      "id": "karit",
-      "word": "כָּרִית",
-      "full": "כרית",
-      "grade": 1,
-      "category": "home",
-      "draw": "pillow",
-      "prompt": "pillow. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/karit.png"
-    },
-    {
-      "id": "smicha",
-      "word": "שְׂמִיכָה",
-      "full": "שמיכה",
-      "grade": 1,
-      "category": "home",
-      "draw": "blanket",
-      "prompt": "blanket. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/smicha.png"
-    },
-    {
-      "id": "mivreshet",
-      "word": "מִבְרֶשֶׁת",
-      "full": "מברשת",
-      "grade": 1,
-      "category": "home",
-      "draw": "brush",
-      "prompt": "brush. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/mivreshet.png"
-    },
-    {
-      "id": "sabon",
-      "word": "סַבּוֹן",
-      "full": "סבון",
-      "grade": 1,
-      "category": "home",
-      "draw": "soap",
-      "prompt": "soap. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/sabon.png"
-    },
-    {
-      "id": "magevet",
-      "word": "מַגֶּבֶת",
-      "full": "מגבת",
-      "grade": 1,
-      "category": "home",
-      "draw": "towel",
-      "prompt": "towel. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/magevet.png"
-    },
-    {
-      "id": "masrek",
-      "word": "מַסְרֵק",
-      "full": "מסרק",
-      "grade": 1,
-      "category": "home",
-      "draw": "comb",
-      "prompt": "comb. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/masrek.png"
-    },
-    {
-      "id": "mitriya",
-      "word": "מִטְרִיָּה",
-      "full": "מטרייה",
-      "grade": 1,
-      "category": "objects",
-      "draw": "umbrella",
-      "prompt": "umbrella. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/mitriya.png"
-    },
-    {
-      "id": "machberet",
-      "word": "מַחְבֶּרֶת",
-      "full": "מחברת",
-      "grade": 1,
-      "category": "school",
-      "draw": "notebook",
-      "prompt": "notebook. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/machberet.png"
-    },
-    {
-      "id": "machded",
-      "word": "מְחַדֵּד",
-      "full": "מחדד",
-      "grade": 1,
-      "category": "school",
-      "draw": "pencil sharpener",
-      "prompt": "pencil sharpener. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/machded.png"
-    },
-    {
-      "id": "sargel",
-      "word": "סַרְגֵּל",
-      "full": "סרגל",
-      "grade": 1,
-      "category": "school",
-      "draw": "ruler",
-      "prompt": "ruler. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/sargel.png"
-    },
     {
       "id": "luach",
       "word": "לוּחַ",
@@ -111,56 +11,6 @@
       "draw": "blackboard",
       "prompt": "blackboard. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
       "file": "public/assets/words/luach.png"
-    },
-    {
-      "id": "machshev",
-      "word": "מַחְשֵׁב",
-      "full": "מחשב",
-      "grade": 1,
-      "category": "objects",
-      "draw": "computer",
-      "prompt": "computer. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/machshev.png"
-    },
-    {
-      "id": "telefon",
-      "word": "טֶלֶפוֹן",
-      "full": "טלפון",
-      "grade": 1,
-      "category": "objects",
-      "draw": "telephone",
-      "prompt": "telephone. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/telefon.png"
-    },
-    {
-      "id": "paamon",
-      "word": "פַּעֲמוֹן",
-      "full": "פעמון",
-      "grade": 1,
-      "category": "objects",
-      "draw": "bell",
-      "prompt": "bell. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/paamon.png"
-    },
-    {
-      "id": "melafefon",
-      "word": "מְלָפְפוֹן",
-      "full": "מלפפון",
-      "grade": 1,
-      "category": "food",
-      "draw": "cucumber",
-      "prompt": "cucumber. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/melafefon.png"
-    },
-    {
-      "id": "pilpel",
-      "word": "פִּלְפֵּל",
-      "full": "פלפל",
-      "grade": 1,
-      "category": "food",
-      "draw": "bell pepper",
-      "prompt": "bell pepper. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/pilpel.png"
     },
     {
       "id": "tapuz",
@@ -281,56 +131,6 @@
       "draw": "screwdriver",
       "prompt": "screwdriver. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
       "file": "public/assets/words/mavreg.png"
-    },
-    {
-      "id": "masor",
-      "word": "מַסּוֹר",
-      "full": "מסור",
-      "grade": 1,
-      "category": "tools",
-      "draw": "saw",
-      "prompt": "saw. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/masor.png"
-    },
-    {
-      "id": "shoter",
-      "word": "שׁוֹטֵר",
-      "full": "שוטר",
-      "grade": 1,
-      "category": "people",
-      "draw": "police officer",
-      "prompt": "police officer. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/shoter.png"
-    },
-    {
-      "id": "kabai",
-      "word": "כַּבַּאי",
-      "full": "כבאי",
-      "grade": 1,
-      "category": "people",
-      "draw": "firefighter",
-      "prompt": "firefighter. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/kabai.png"
-    },
-    {
-      "id": "tinok",
-      "word": "תִּינוֹק",
-      "full": "תינוק",
-      "grade": 1,
-      "category": "people",
-      "draw": "baby",
-      "prompt": "baby. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/tinok.png"
-    },
-    {
-      "id": "pe",
-      "word": "פֶּה",
-      "full": "פה",
-      "grade": 1,
-      "category": "body",
-      "draw": "mouth",
-      "prompt": "mouth. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/words/pe.png"
     },
     {
       "id": "etsba",
@@ -2081,26 +1881,6 @@
       "draw": "a roller coaster",
       "prompt": "a roller coaster. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
       "file": "public/assets/words/rakevet-harim.png"
-    },
-    {
-      "id": "world_clock",
-      "word": "",
-      "full": "",
-      "grade": 0,
-      "category": "icon",
-      "draw": "a round wall clock tower icon for the clock world",
-      "prompt": "a round wall clock tower icon for the clock world. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/icons/world_clock.png"
-    },
-    {
-      "id": "world_english",
-      "word": "",
-      "full": "",
-      "grade": 0,
-      "category": "icon",
-      "draw": "an open book with the letters A B C for the English world",
-      "prompt": "an open book with the letters A B C for the English world. Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.",
-      "file": "public/assets/icons/world_english.png"
     }
   ]
 }

@@ -33,6 +33,13 @@ export const CONFUSABLE_PAIRS: readonly (readonly [string, string])[] = [
   ['gananet', 'mora'],
   ['chaver', 'talmid'],
   ['shazif', 'duvdevan'],
+  // Second batch of drawings: pairs that look alike at a glance.
+  ['smicha', 'magevet'],
+  ['machberet', 'sefer'],
+  ['machshev', 'televizya'],
+  ['pe', 'shinayim'],
+  ['shoter', 'chayal'],
+  ['tinok', 'yeled'],
   ['kaf', 'kapit'],
   ['kad', 'kankan'],
   ['barvaz', 'efroach'],
