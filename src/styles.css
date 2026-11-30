@@ -730,7 +730,7 @@ img { max-width: 100%; }
   .question { flex: none; gap: 8px; }
   .stimulus { flex: none; min-height: 0; padding: 10px 12px; }
   .stimulus-word { font-size: clamp(2.2rem, 11vw, 3rem); }
-  .word-art { height: 96px; }
+  .word-art { height: 120px; }
   .prompt { font-size: 1.2rem; }
   .choices { flex: none; grid-auto-rows: minmax(76px, auto); gap: 10px; }
   .choice { height: auto; min-height: 76px; }
