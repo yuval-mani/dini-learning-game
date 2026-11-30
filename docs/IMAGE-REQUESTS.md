@@ -4,26 +4,11 @@
 
 סגנון: Children's book illustration matching public/assets/words: soft colored pencil and light watercolor texture, warm pastel palette, gentle shading, no hard black outlines. Objects and animals get a small cute face (two shiny black eyes, small smile, pink cheeks) where it suits, like the apple, book and truck. One subject only, centered, slight three-quarter view, filling about 80% of the frame. Transparent background, no shadow on the ground, no text or letters. 512x512 PNG.
 
-סך הכול: 210
+סך הכול: 188
 
 | id | מילה | כיתה | מה לצייר | קובץ |
 | --- | --- | --- | --- | --- |
-| karit | כָּרִית | 1 | pillow | `public/assets/words/karit.png` |
-| smicha | שְׂמִיכָה | 1 | blanket | `public/assets/words/smicha.png` |
-| mivreshet | מִבְרֶשֶׁת | 1 | brush | `public/assets/words/mivreshet.png` |
-| sabon | סַבּוֹן | 1 | soap | `public/assets/words/sabon.png` |
-| magevet | מַגֶּבֶת | 1 | towel | `public/assets/words/magevet.png` |
-| masrek | מַסְרֵק | 1 | comb | `public/assets/words/masrek.png` |
-| mitriya | מִטְרִיָּה | 1 | umbrella | `public/assets/words/mitriya.png` |
-| machberet | מַחְבֶּרֶת | 1 | notebook | `public/assets/words/machberet.png` |
-| machded | מְחַדֵּד | 1 | pencil sharpener | `public/assets/words/machded.png` |
-| sargel | סַרְגֵּל | 1 | ruler | `public/assets/words/sargel.png` |
 | luach | לוּחַ | 1 | blackboard | `public/assets/words/luach.png` |
-| machshev | מַחְשֵׁב | 1 | computer | `public/assets/words/machshev.png` |
-| telefon | טֶלֶפוֹן | 1 | telephone | `public/assets/words/telefon.png` |
-| paamon | פַּעֲמוֹן | 1 | bell | `public/assets/words/paamon.png` |
-| melafefon | מְלָפְפוֹן | 1 | cucumber | `public/assets/words/melafefon.png` |
-| pilpel | פִּלְפֵּל | 1 | bell pepper | `public/assets/words/pilpel.png` |
 | tapuz | תַּפּוּז | 1 | orange | `public/assets/words/tapuz.png` |
 | uga | עוּגָה | 1 | cake | `public/assets/words/uga.png` |
 | lechem | לֶחֶם | 1 | bread | `public/assets/words/lechem.png` |
@@ -36,11 +21,6 @@
 | robot | רוֹבּוֹט | 1 | robot | `public/assets/words/robot.png` |
 | masmer | מַסְמֵר | 1 | nail | `public/assets/words/masmer.png` |
 | mavreg | מַבְרֵג | 1 | screwdriver | `public/assets/words/mavreg.png` |
-| masor | מַסּוֹר | 1 | saw | `public/assets/words/masor.png` |
-| shoter | שׁוֹטֵר | 1 | police officer | `public/assets/words/shoter.png` |
-| kabai | כַּבַּאי | 1 | firefighter | `public/assets/words/kabai.png` |
-| tinok | תִּינוֹק | 1 | baby | `public/assets/words/tinok.png` |
-| pe | פֶּה | 1 | mouth | `public/assets/words/pe.png` |
 | etsba | אֶצְבַּע | 1 | finger | `public/assets/words/etsba.png` |
 | safam | שָׂפָם | 1 | mustache | `public/assets/words/safam.png` |
 | beten | בֶּטֶן | 1 | belly | `public/assets/words/beten.png` |
@@ -216,5 +196,3 @@
 | bumerang | בּוּמֶרַנְג | 3 | a boomerang | `public/assets/words/bumerang.png` |
 | galgal-anak | גַּלְגַּל עֲנָק | 3 | a Ferris wheel | `public/assets/words/galgal-anak.png` |
 | rakevet-harim | רַכֶּבֶת הָרִים | 3 | a roller coaster | `public/assets/words/rakevet-harim.png` |
-| world_clock |  | 0 | a round wall clock tower icon for the clock world | `public/assets/icons/world_clock.png` |
-| world_english |  | 0 | an open book with the letters A B C for the English world | `public/assets/icons/world_english.png` |

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { FULL_SPELLING, GRADE1_WORDS, GRADE2_WORDS, GRADE3_WORDS, OPPOSITES, PLURALS, SENTENCES } from './grade-content-source.mjs';
 
 const here = (path) => new URL(`../${path}`, import.meta.url);
@@ -147,7 +147,9 @@ const requests = everyone
   }));
 // The two newer worlds also need a map icon, in the style of public/assets/icons/world_*.png.
 for (const [id, draw] of [['world_clock', 'a round wall clock tower icon for the clock world'], ['world_english', 'an open book with the letters A B C for the English world']]) {
-  requests.push({ id, word: '', full: '', grade: 0, category: 'icon', draw, prompt: `${draw}. ${style}`, file: `public/assets/icons/${id}.png` });
+  const file = `public/assets/icons/${id}.png`;
+  if (existsSync(here(file))) continue;
+  requests.push({ id, word: '', full: '', grade: 0, category: 'icon', draw, prompt: `${draw}. ${style}`, file });
 }
 write('src/content/art-requests.json', { style, count: requests.length, requests });
 
