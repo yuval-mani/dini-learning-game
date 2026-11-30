@@ -6,7 +6,7 @@ import { COUNTERS, type MathChoice, type MathQuestion } from './math.ts';
  * with pictures. Item ids `gm:<level>:<kind>:<numbers>` rebuild the same question.
  */
 
-type Kind = 'count' | 'more' | 'less' | 'match' | 'bigger' | 'smaller' | 'next' | 'add';
+type Kind = 'count' | 'more' | 'less' | 'match' | 'bigger' | 'smaller' | 'next' | 'add' | 'before' | 'take';
 type Spec = { kind: Kind; params: number[] };
 
 const TOKENS = COUNTERS.filter((token) => token.id !== 'ten_rod' && token.id !== 'unit_cube');
@@ -55,9 +55,9 @@ const PLAN: Record<number, ((rng: () => number) => Spec)[]> = {
   1: [(r) => ({ kind: 'count', params: [integer(r, 1, 3), integer(r, 0, TOKENS.length - 1)] }), (r) => ({ kind: 'more', params: [...apart(r, 4, 2), integer(r, 0, TOKENS.length - 1)] })],
   2: [(r) => ({ kind: 'count', params: [integer(r, 1, 5), integer(r, 0, TOKENS.length - 1)] }), (r) => ({ kind: 'more', params: [...apart(r, 5, 1), integer(r, 0, TOKENS.length - 1)] }), (r) => ({ kind: 'less', params: [...apart(r, 5, 2), integer(r, 0, TOKENS.length - 1)] })],
   3: [(r) => ({ kind: 'match', params: [integer(r, 1, 5), integer(r, 0, TOKENS.length - 1)] }), (r) => ({ kind: 'bigger', params: apart(r, 5, 1) })],
-  4: [(r) => ({ kind: 'smaller', params: apart(r, 5, 1) }), (r) => ({ kind: 'next', params: [integer(r, 1, 4)] }), (r) => ({ kind: 'less', params: [...apart(r, 5, 1), integer(r, 0, TOKENS.length - 1)] })],
-  5: [(r) => { const a = integer(r, 1, 4); return { kind: 'add', params: [a, integer(r, 1, 5 - a), integer(r, 0, TOKENS.length - 1)] }; }, (r) => ({ kind: 'bigger', params: apart(r, 10, 1) }), (r) => ({ kind: 'match', params: [integer(r, 1, 6), integer(r, 0, TOKENS.length - 1)] })],
-  6: [(r) => { const a = integer(r, 1, 4); return { kind: 'add', params: [a, integer(r, 1, 5 - a), integer(r, 0, TOKENS.length - 1)] }; }, (r) => ({ kind: 'next', params: [integer(r, 1, 9)] }), (r) => ({ kind: 'count', params: [integer(r, 4, 8), integer(r, 0, TOKENS.length - 1)] })],
+  4: [(r) => ({ kind: 'smaller', params: apart(r, 5, 1) }), (r) => ({ kind: 'next', params: [integer(r, 1, 4)] }), (r) => ({ kind: 'less', params: [...apart(r, 5, 1), integer(r, 0, TOKENS.length - 1)] }), (r) => ({ kind: 'before', params: [integer(r, 2, 5)] })],
+  5: [(r) => { const a = integer(r, 1, 4); return { kind: 'add', params: [a, integer(r, 1, 5 - a), integer(r, 0, TOKENS.length - 1)] }; }, (r) => ({ kind: 'bigger', params: apart(r, 10, 1) }), (r) => ({ kind: 'match', params: [integer(r, 1, 6), integer(r, 0, TOKENS.length - 1)] }), (r) => { const a = integer(r, 2, 5); return { kind: 'take', params: [a, integer(r, 1, a - 1), integer(r, 0, TOKENS.length - 1)] }; }],
+  6: [(r) => { const a = integer(r, 1, 4); return { kind: 'add', params: [a, integer(r, 1, 5 - a), integer(r, 0, TOKENS.length - 1)] }; }, (r) => ({ kind: 'next', params: [integer(r, 1, 9)] }), (r) => ({ kind: 'count', params: [integer(r, 4, 8), integer(r, 0, TOKENS.length - 1)] }), (r) => ({ kind: 'before', params: [integer(r, 2, 10)] }), (r) => { const a = integer(r, 3, 6); return { kind: 'take', params: [a, integer(r, 1, Math.min(3, a - 1)), integer(r, 0, TOKENS.length - 1)] }; }],
 };
 
 export function buildGan(level: number, spec: Spec, rng: () => number): MathQuestion | null {
@@ -116,6 +116,21 @@ export function buildGan(level: number, spec: Spec, rng: () => number): MathQues
         itemId, level, kind: 'missing', prompt: 'אֵיזֶה מִסְפָּר בָּא אַחֲרָיו?', expression: `${a} , __`,
         choices: cards(a + 1, 10, rng), correctId: `n:${a + 1}`,
       };
+    case 'before':
+      if (a < 2) return null;
+      return {
+        itemId, level, kind: 'missing', prompt: 'אֵיזֶה מִסְפָּר בָּא לִפְנָיו?', expression: `__ , ${a}`,
+        choices: cards(a - 1, 10, rng), correctId: `n:${a - 1}`,
+      };
+    case 'take': {
+      // "Take away" with the same pictures: all of them, minus the ones that went away.
+      if (b < 1 || b >= a) return null;
+      const icon = token(c);
+      return {
+        itemId, level, kind: 'add', prompt: 'כַּמָּה נִשְׁאֲרוּ?', expression: `${icon.emoji.repeat(a)} − ${icon.emoji.repeat(b)}`,
+        choices: cards(a - b, 6, rng), correctId: `n:${a - b}`,
+      };
+    }
     case 'add': {
       const icon = token(c);
       return {

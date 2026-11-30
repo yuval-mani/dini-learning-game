@@ -475,7 +475,9 @@ export function gradeOneWordActivity(level: number, ctx: BuildCtx): Question {
   const pic = () => retag(pictureWordQuestion(pickFrom(nearby(pictured.filter(single), level), ctx, ['wp:1:']), 1, ctx), level);
   const sen = () => {
     const pool = sentences.filter((item) => item.grade === 1);
-    return retag(sentenceQuestion(pool[Math.floor(ctx.rng() * pool.length)]!, ctx), level);
+    const fresh = pool.filter((item) => !askedItem(ctx, 'sn:', 1, item.id));
+    const from = fresh.length ? fresh : pool;
+    return retag(sentenceQuestion(from[Math.floor(ctx.rng() * from.length)]!, ctx), level);
   };
   const menu: Record<number, (() => Question)[]> = {
     1: [read, read, letterPic],
@@ -522,20 +524,38 @@ function retag(question: Question, level: number): Question {
   return { ...question, level };
 }
 
+/**
+ * Picks an item near the level that was not asked yet this round. If every item at the nearest
+ * level was asked, it moves one level away, and only when all of them were asked does it repeat.
+ */
+function pickFresh<T extends { level: number }>(items: readonly T[], level: number, ctx: BuildCtx, asked: (item: T) => boolean): T {
+  for (const delta of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) {
+    const fresh = items.filter((item) => item.level === level + delta && !asked(item));
+    if (fresh.length) return fresh[Math.floor(ctx.rng() * fresh.length)]!;
+  }
+  const pool = nearby(items, level);
+  return pool[Math.floor(ctx.rng() * pool.length)]!;
+}
+
+/** True when this round already asked an item whose id has `key` at position `index` (op:2:<id>:a → index 2). */
+function askedItem(ctx: BuildCtx, prefix: string, index: number, key: string): boolean {
+  return (ctx.recent ?? []).some((itemId) => itemId.startsWith(prefix) && itemId.split(':')[index] === key);
+}
+
 export function gradeWordActivity(grade: number, level: number, ctx: BuildCtx): Question {
   const roll = ctx.rng();
   const pictured = (word: Word) => hasPicture(word) && single(word);
   const readable = (word: Word) => single(word) || grade >= 3;
   const opp = () => {
-    const pool = nearby(opposites.filter((item) => item.grade <= grade), grade === 2 ? level : Math.min(6, level + 1));
-    const pair = pool[Math.floor(ctx.rng() * pool.length)]!;
+    const items = opposites.filter((item) => item.grade <= grade);
+    const pair = pickFresh(items, grade === 2 ? level : Math.min(6, level + 1), ctx, (item) => askedItem(ctx, 'op:', 2, item.id));
     return retag(oppositeQuestion(pair, ctx.rng() < 0.5 ? 0 : 1, grade, ctx), level);
   };
   const plu = () => {
     // Without nikud a plural needs two wrong forms that still look wrong, so a few grade ב׳ items stay in grade ב׳.
     const readable = (item: Plural) => grade < 3 || item.wrongFull.filter(Boolean).length >= 2;
-    const pool = nearby(plurals.filter((item) => item.grade <= grade && readable(item)), level);
-    return retag(pluralQuestion(pool[Math.floor(ctx.rng() * pool.length)]!, grade, ctx), level);
+    const items = plurals.filter((item) => item.grade <= grade && readable(item));
+    return retag(pluralQuestion(pickFresh(items, level, ctx, (item) => askedItem(ctx, 'pl:', 2, item.id)), grade, ctx), level);
   };
   const read = () => retag(readPictureQuestion(pickFrom(gradePool(ctx, grade, level, (word) => pictured(word) && readable(word)), ctx, [`wr:${grade}:`]), grade, ctx), level);
   const pic = () => retag(pictureWordQuestion(pickFrom(gradePool(ctx, grade, level, pictured), ctx, [`wp:${grade}:`]), grade, ctx), level);
@@ -545,8 +565,8 @@ export function gradeWordActivity(grade: number, level: number, ctx: BuildCtx): 
   };
   const sen = () => {
     // Grade ג׳ reads its own sentences, written without nikud; grade ב׳ reads the vowelled ones.
-    const pool = nearby(sentences.filter((item) => (grade >= 3 ? item.grade === 3 : item.grade <= grade)), level);
-    return retag(sentenceQuestion(pool[Math.floor(ctx.rng() * pool.length)]!, ctx), level);
+    const items = sentences.filter((item) => (grade >= 3 ? item.grade === 3 : item.grade <= grade));
+    return retag(sentenceQuestion(pickFresh(items, level, ctx, (item) => askedItem(ctx, 'sn:', 1, item.id)), ctx), level);
   };
   const menu: Record<number, (() => Question)[]> =
     grade >= 3
